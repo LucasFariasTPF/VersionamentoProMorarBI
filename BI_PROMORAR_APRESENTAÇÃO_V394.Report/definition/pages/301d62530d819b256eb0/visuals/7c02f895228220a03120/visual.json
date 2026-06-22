@@ -1,0 +1,2393 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "7c02f895228220a03120",
+  "position": {
+    "x": 1141.1103714551991,
+    "y": 255.82958327785917,
+    "z": 21000,
+    "height": 649.696711489815,
+    "width": 760.12674743709238,
+    "tabOrder": 21000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PWA_ELEGIBILIDADE"
+                    }
+                  },
+                  "Property": "TítulodoProjeto_Tratado"
+                }
+              },
+              "queryRef": "PWA_ELEGIBILIDADE.TítulodoProjeto_Tratado",
+              "nativeQueryRef": "Ações",
+              "active": true,
+              "displayName": "Ações"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PWA_ELEGIBILIDADE_TAREFAS"
+                    }
+                  },
+                  "Property": "Id da Tarefa e Pacote"
+                }
+              },
+              "queryRef": "PWA_ELEGIBILIDADE_TAREFAS.Id da Tarefa e Pacote",
+              "nativeQueryRef": "Pacote de trabalho",
+              "active": false,
+              "displayName": "Pacote de trabalho"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PWA_ELEGIBILIDADE_TAREFAS"
+                        }
+                      },
+                      "Property": "DatadeIníciodaTarefa"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(PWA_ELEGIBILIDADE_TAREFAS.DatadeIníciodaTarefa)",
+              "nativeQueryRef": "DatadeIníciodaTarefa",
+              "displayName": "DatadeIníciodaTarefa"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PWA_ELEGIBILIDADE_TAREFAS"
+                        }
+                      },
+                      "Property": "DatadeTérminodaTarefa"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Min(PWA_ELEGIBILIDADE_TAREFAS.DatadeTérminodaTarefa)",
+              "nativeQueryRef": "DatadeTérminodaTarefa",
+              "displayName": "DatadeTérminodaTarefa"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PWA_ELEGIBILIDADE_TAREFAS"
+                    }
+                  },
+                  "Property": "SVG_Gantt_Elegibilidade_N2"
+                }
+              },
+              "queryRef": "PWA_ELEGIBILIDADE_TAREFAS.SVG_Gantt_Elegibilidade_N2",
+              "nativeQueryRef": "  ",
+              "displayName": "  "
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "PWA_ELEGIBILIDADE"
+                  }
+                },
+                "Property": "TítulodoProjeto_Tratado"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "PWA_ELEGIBILIDADE.TítulodoProjeto_Tratado"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PWA_ELEGIBILIDADE"
+                    }
+                  },
+                  "Property": "TítulodoProjeto_Tratado"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "PWA_ELEGIBILIDADE_TAREFAS.Id da Tarefa e Pacote"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00284D'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineWeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridVerticalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "gridVerticalWeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "gridHorizontalWeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "imageHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "30D"
+                }
+              }
+            },
+            "imageWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "512D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Bold'', wf_segoe-ui_bold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00284D'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.1
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Bold'', wf_segoe-ui_bold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00284D'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "outlineWeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00284D'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00284D'"
+                    }
+                  }
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "PWA_ELEGIBILIDADE"
+                                    }
+                                  },
+                                  "Property": "Situação Elegibilidade Ação e N1 Matrix"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'X'"
+                                }
+                              }
+                            },
+                            "Annotations": {
+                              "PowerBI.SQExprEvaluationKind": 1,
+                              "PowerBI.SQExprTextOperatorOption": 2
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#E044A7'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "PWA_ELEGIBILIDADE"
+                                    }
+                                  },
+                                  "Property": "Situação Elegibilidade Ação e N1 Matrix"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'Em Andamento'"
+                                }
+                              }
+                            },
+                            "Annotations": {
+                              "PowerBI.SQExprEvaluationKind": 1,
+                              "PowerBI.SQExprTextOperatorOption": 2
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#0D996D'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "PWA_ELEGIBILIDADE"
+                                    }
+                                  },
+                                  "Property": "Situação Elegibilidade Ação e N1 Matrix"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'Concluído'"
+                                }
+                              }
+                            },
+                            "Annotations": {
+                              "PowerBI.SQExprEvaluationKind": 1,
+                              "PowerBI.SQExprTextOperatorOption": 2
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#094780'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "PWA_ELEGIBILIDADE"
+                                    }
+                                  },
+                                  "Property": "Situação Elegibilidade Ação e N1 Matrix"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'Atrasado'"
+                                }
+                              }
+                            },
+                            "Annotations": {
+                              "PowerBI.SQExprEvaluationKind": 1,
+                              "PowerBI.SQExprTextOperatorOption": 2
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#E22B38'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "PWA_ELEGIBILIDADE"
+                                    }
+                                  },
+                                  "Property": "Situação Elegibilidade Ação e N1 Matrix"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'A Iniciar'"
+                                }
+                              }
+                            },
+                            "Annotations": {
+                              "PowerBI.SQExprEvaluationKind": 1,
+                              "PowerBI.SQExprTextOperatorOption": 2
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#B3B3B3'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "PWA_ELEGIBILIDADE.Situação Elegibilidade Ação e N1 Matrix"
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(PWA_ELEGIBILIDADE_TAREFAS.PorcFisicaPlanejada)"
+          }
+        },
+        {
+          "properties": {
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(PWA_ELEGIBILIDADE_TAREFAS.PorcFisicaRealizada)"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(PWA_ELEGIBILIDADE_TAREFAS.Pacote com inicio real atrasado)"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(PWA_ELEGIBILIDADE_TAREFAS.Em Dia)"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PWA_ELEGIBILIDADE_TAREFAS_N1.SVG_Gantt_Elegibilidade_N1"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PWA_ELEGIBILIDADE_TAREFAS_N1.Data_Inicio_LB_Elegibilidade_N1_Medida"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PWA_ELEGIBILIDADE_TAREFAS_N1.Data_Termino_LB_Elegibilidade_N1_Medida"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PWA_ELEGIBILIDADE_TAREFAS_N1.Data_Inicio_Elegibilidade_N1_Medida"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PWA_ELEGIBILIDADE_TAREFAS_N1.Data_Termino_Elegibilidade_N1_Medida"
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "145.78684586270654D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AQ_PECAS_EQUIP.Nome_Aba"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "53.63497516745076D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(AQ_PECAS_EQUIP.Índice)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "57D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ETAPAS.FASE"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "79D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ETAPAS.INICIO"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "79D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ETAPAS.TERMINO"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "139D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(ETAPAS.Avanço Previsto %)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "148D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(ETAPAS.Avanço Realizado %)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "41.307126111819706D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(TAREFAS_FINAL.ID TAREFA)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "369.28176406842454D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TAREFAS_FINAL.NOME TAREFA"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "40D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TAREFAS_FINAL.TERMINO.Variation.Hierarquia de datas.Ano"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "79D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TAREFAS_FINAL.TERMINO.Variation.Hierarquia de datas.Trimestre"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "63D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TAREFAS_FINAL.TERMINO.Variation.Hierarquia de datas.Mês"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "33D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TAREFAS_FINAL.TERMINO.Variation.Hierarquia de datas.Dia"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "154.3674070645729D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(TAREFAS_FINAL.PREVISTO %)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "148.93472916073168D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(TAREFAS_FINAL.AVANCO %)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "47D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TAREFAS_FINAL.TERMINO CRONOGRAMA.Variation.Hierarquia de datas.Ano"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "85D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TAREFAS_FINAL.TERMINO CRONOGRAMA.Variation.Hierarquia de datas.Trimestre"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "85D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TAREFAS_FINAL.TERMINO CRONOGRAMA.Variation.Hierarquia de datas.Mês"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "36D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TAREFAS_FINAL.TERMINO CRONOGRAMA.Variation.Hierarquia de datas.Dia"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "110.80885704728291D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TAREFAS_FINAL.TERMINO CRONOGRAMA"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "147.85624680352652D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TAREFAS_FINAL.ESTADO"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "185.94318031344375D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TAREFAS_FINAL.SemanaAtual ou ProximaSemana?"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "326D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "TAREFAS_FINAL.Estrutura_Pais_Tarefa"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "36.03344246440493D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(AQ_PECAS_EQUIP.ID_Aba)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "303.5510117816827D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(AQ_PECAS_EQUIP.Avanco_Aba)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "194.10036003633243D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AQ_PECAS_EQUIP.Etapa"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "273.77999229036317D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AQ_PECAS_EQUIP.Componente"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "530.3009319070221D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AQ_PECAS_EQUIP.DESCRIÇÃO"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "144D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(AQ_PECAS_EQUIP.Avanco_do_Pacote)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "141D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AQ_PECAS_EQUIP.PREVISÃO DE ENTREGA"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "85D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AQ_PECAS_EQUIP.Prazo"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "144.2107177007717D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AQ_PECAS_EQUIP.Estado"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "255.83594110035875D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(PA_.Tipo de Seleção)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "209.4448114799738D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(PA_.Estado)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "134.06689537658022D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(PA_.Data Estimada)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "120.10031957136334D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(PA_.Data Real)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "47D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PA.Data Real.Variation.Hierarquia de datas.Ano"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "85D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PA.Data Real.Variation.Hierarquia de datas.Trimestre"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PA.Data Real.Variation.Hierarquia de datas.Mês"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "35D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PA.Data Real.Variation.Hierarquia de datas.Dia"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "47D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PA.Data Estimada.Variation.Hierarquia de datas.Ano"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "85D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PA.Data Estimada.Variation.Hierarquia de datas.Trimestre"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "85D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PA.Data Estimada.Variation.Hierarquia de datas.Mês"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "36D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PA.Data Estimada.Variation.Hierarquia de datas.Dia"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "224.39998412148057D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PEP.SubComponentes"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "416.2043118459193D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PEP.Produtos"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "233.57794460639963D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PA.Componentes"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "131.89175442862665D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PA.Tipo de Seleção"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "126.98208902878451D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PA.Método de Aquisição"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "115.22256639370659D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PA.Estado"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "112.2262064566151D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PA.Etapas Aquisição Numeradas"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "108.29935029834357D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PA.Data Estimada"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "100.11963902698389D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PA.Data Real"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "137.6964048749321D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PA.Etapas Vencidas Método Aquisição"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "439.19722882132294D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PA.ID + Processo"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "121.13036897244315D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PA.Situação"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.73180214252147D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(PA.Dias_para_o_Prazo_Metodo_Aquisicao)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PA.Proc. Id"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "309.6287173491739D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PA_Expandida.ID + Processo"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "152.5942009048164D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PA_Expandida.Componentes"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "127.72258054217988D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PA_Expandida.Estado"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "113.07690844436829D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PEP.Previsto Inicial Geral"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "108.421437436655D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PEP.Previsto Final Geral"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "174.16749095679126D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PEP.PREVISTO % LB Geral"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "167.8402108673689D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PEP.REALIZADO % Financeiro Produto"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "114.00000526165094D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PEP.ProMorar Recife"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "110.72241141066483D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PEP.Prazo Geral"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "67.94703265164497D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(PEP.id)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "217.7402134487295D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PEP.Componentes Título"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(PWA_ELEGIBILIDADE_TAREFAS.DatadeIníciodaTarefa)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(PWA_ELEGIBILIDADE_TAREFAS.DatadeTérminodaTarefa)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "69.95841909346781D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(PWA_ELEGIBILIDADE_TAREFAS.PorcFisicaPlanejada)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "71.58537188651711D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(PWA_ELEGIBILIDADE_TAREFAS.PorcFisicaRealizada)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PWA_ELEGIBILIDADE_TAREFAS.Índice"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "203.62715831281486D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PWA_ELEGIBILIDADE.TítulodoProjeto_Tratado"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "266.5854834036294D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PWA_ELEGIBILIDADE_TAREFAS.NomedaTarefa"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "128.62359837076662D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(PWA_ELEGIBILIDADE_TAREFAS.Situação Elegibilidade N1)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "55.542120634483595D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(PWA_ELEGIBILIDADE_TAREFAS.Pacote com inicio real atrasado)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "39.18646898658862D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Min(PWA_ELEGIBILIDADE_TAREFAS.Em Dia)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "573.3435055613813D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PWA_ELEGIBILIDADE_TAREFAS_N1.SVG_Gantt_Elegibilidade_N1"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "47D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PWA_ELEGIBILIDADE_TAREFAS_N1.DatadeIníciodeLinhadeBasedeTarefa.Variation.Hierarquia de datas.Ano"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "85D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PWA_ELEGIBILIDADE_TAREFAS_N1.DatadeIníciodeLinhadeBasedeTarefa.Variation.Hierarquia de datas.Trimestre"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "79D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PWA_ELEGIBILIDADE_TAREFAS_N1.DatadeIníciodeLinhadeBasedeTarefa.Variation.Hierarquia de datas.Mês"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "36D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PWA_ELEGIBILIDADE_TAREFAS_N1.DatadeIníciodeLinhadeBasedeTarefa.Variation.Hierarquia de datas.Dia"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116.01004159110069D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PWA_ELEGIBILIDADE_TAREFAS_N1.Avanço Planejado Total"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "117.36217244431938D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PWA_ELEGIBILIDADE_TAREFAS_N1.Avanço Realizado Total"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "105.67089431858467D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PWA_ELEGIBILIDADE_TAREFAS_N1.Data_Inicio_LB_Elegibilidade_N1_Medida"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "110.0533449781459D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PWA_ELEGIBILIDADE_TAREFAS_N1.Data_Termino_Elegibilidade_N1_Medida"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "106.81945872525407D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PWA_ELEGIBILIDADE_TAREFAS_N1.Data_Inicio_Elegibilidade_N1_Medida"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "106.27614986391762D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PWA_ELEGIBILIDADE_TAREFAS_N1.Data_Termino_LB_Elegibilidade_N1_Medida"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "137.63529381103706D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "PWA_ELEGIBILIDADE.Situação Elegibilidade Ação e N1 Matrix"
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnTotal": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00284D'"
+                    }
+                  }
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gráfico de Gantt'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'None'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "be872e4340729966420c",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "PWA_ELEGIBILIDADE_TAREFAS"
+                  }
+                },
+                "Property": "DatadeIníciodaTarefa"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p2",
+              "Entity": "PWA_ELEGIBILIDADE_TAREFAS",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "Comparison": {
+                      "ComparisonKind": 0,
+                      "Left": {
+                        "Aggregation": {
+                          "Expression": {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "p2"
+                                }
+                              },
+                              "Property": "DatadeIníciodaTarefa"
+                            }
+                          },
+                          "Function": 3
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "null"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "dfcac77fd4aa644a52ec",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PWA_ELEGIBILIDADE"
+              }
+            },
+            "Property": "Tipo_Proj_2"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "PWA_ELEGIBILIDADE",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "p"
+                          }
+                        },
+                        "Property": "Tipo_Proj_2"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Ativas ou Finalizadas'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

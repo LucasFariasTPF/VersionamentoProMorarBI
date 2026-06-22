@@ -1,0 +1,128 @@
+table Grafico_Barras_Visao_Geral_Acoes
+	lineageTag: c580fb56-abc4-4651-8e46-78dd06d6f557
+
+	column IddeProjeto
+		dataType: string
+		lineageTag: 17ca5c01-80d9-48e9-adf9-b27b0b45a38f
+		summarizeBy: none
+		sourceColumn: IddeProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedoProjeto_Tratado
+		dataType: string
+		lineageTag: a194e5da-a613-4643-a374-2c8f750f5b52
+		summarizeBy: none
+		sourceColumn: NomedoProjeto_Tratado
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedeTarefaPai
+		dataType: string
+		lineageTag: 52b54e48-9a47-4e64-9540-0e8207e0083e
+		summarizeBy: none
+		sourceColumn: NomedeTarefaPai
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedaTarefa
+		dataType: string
+		lineageTag: 1e265a29-0734-4487-8b3a-7755bdafdb7c
+		summarizeBy: none
+		sourceColumn: NomedaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatadeInícioRealdaTarefa
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: afc818e5-4675-4afb-8279-ac9fd5158887
+		summarizeBy: none
+		sourceColumn: DatadeInícioRealdaTarefa
+
+		variation Variation
+			isDefault
+			relationship: 374c2894-13ab-48cc-8da7-c08b827247d8
+			defaultHierarchy: LocalDateTable_c1e03e39-f60a-4702-b76c-f6ba85d35032.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status
+		dataType: string
+		lineageTag: bf2c5613-8265-4125-870c-23ab021d94f3
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatadeTérminoRealdaTarefa
+		dataType: string
+		lineageTag: 46d0f439-4608-45dd-9c7d-d064e56bee30
+		summarizeBy: none
+		sourceColumn: DatadeTérminoRealdaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Grafico_Barras_Visao_Geral_Acoes = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+		source =
+				let
+				    Fonte = PWA_ELEGIBILIDADE_TAREFAS_BASE,
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"IddeProjeto", "NomedoProjeto_Tratado", "NomedeTarefaPai", "NomedaTarefa", "DatadeInícioRealdaTarefa", "DatadeTérminoRealdaTarefa", "NíveldaEstruturadeTópicosdaTarefa"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Outras Colunas Removidas",{{"DatadeInícioRealdaTarefa", type date}, {"DatadeTérminoRealdaTarefa", type date}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each (([NomedaTarefa] <> "2. Elegibilidade BID" and ([NomedaTarefa] <> "3. Aprovação" and [NomedaTarefa] <> "4. Licitação" and [NomedaTarefa] <> "5. Documentos Socioambientais" and [NomedaTarefa] <> "6. NO para OS") and ([NíveldaEstruturadeTópicosdaTarefa] <> 0) and ([NomedeTarefaPai] <> "8. Execução da Obra")))),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Linhas Filtradas", each ([NomedeTarefaPai] <> "3. Aprovação" and [NomedeTarefaPai] <> "5. Documentos Socioambientais" and [NomedeTarefaPai] <> "6. NO para OS")),
+				    #"Linhas Filtradas3" = Table.SelectRows(#"Linhas Filtradas1", each Text.Contains([NomedaTarefa], "1. Projeto") or Text.Contains([NomedaTarefa], "Pacote de Projetos para Licitação") or Text.Contains([NomedaTarefa], "Aprovação BID - Documentos Elegibilidade") or Text.Contains([NomedaTarefa], "Publicação do Edital de Licitação") or ([NomedaTarefa] =  "Contrato") or (Text.Contains([NomedaTarefa], "Emissão") and Text.Contains([NomedaTarefa], "OS")) or Text.Contains([NomedaTarefa], "8. Execução da Obra")),
+				    #"Linhas Filtradas2" = Table.SelectRows(#"Linhas Filtradas3", each ([NomedaTarefa] <> "Emissão da OS - Parcial")),
+				    #"-----" = #"Linhas Filtradas2",
+				    #"Linhas Agrupadas" = Table.Group(#"-----", {"NomedoProjeto_Tratado", "NomedeTarefaPai"}, {{"MaxDataTerminoReal", each List.Max([DatadeTérminoRealdaTarefa]), type nullable date}, {"Linhas", each _, type table [IddeProjeto=text, NomedoProjeto_Tratado=nullable text, NomedeTarefaPai=nullable text, NomedaTarefa=nullable text, DatadeInícioRealdaTarefa=nullable date, DatadeTérminoRealdaTarefa=nullable date, NíveldaEstruturadeTópicosdaTarefa=nullable number]}}),
+				    #"Personalização Adicionada3" = Table.AddColumn(#"Linhas Agrupadas", "Filtrar fora", each if [NomedeTarefaPai] = "7. Emissão OS" and [MaxDataTerminoReal] = null then 0 else 1),
+				    #"Linhas Filtradas6" = Table.SelectRows(#"Personalização Adicionada3", each ([Filtrar fora] = 1)),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Linhas Filtradas6",{"Filtrar fora"}),
+				    #"Linhas Expandido" = Table.ExpandTableColumn(#"Colunas Removidas1", "Linhas", {"IddeProjeto", "NomedaTarefa", "DatadeInícioRealdaTarefa", "DatadeTérminoRealdaTarefa", "NíveldaEstruturadeTópicosdaTarefa"}, {"IddeProjeto", "NomedaTarefa", "DatadeInícioRealdaTarefa", "DatadeTérminoRealdaTarefa", "NíveldaEstruturadeTópicosdaTarefa"}),
+				    #"Consultas Mescladas1" = Table.NestedJoin(#"Linhas Expandido", {"NomedoProjeto_Tratado", "NomedaTarefa"}, #"Linhas Expandido", {"NomedoProjeto_Tratado", "NomedeTarefaPai"}, "Linhas Expandido", JoinKind.LeftOuter),
+				    #"Linhas Expandido Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas1", "Linhas Expandido", {"MaxDataTerminoReal"}, {"MaxDataTerminoReal.1"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Linhas Expandido Expandido"),
+				    #"Linhas Filtradas7" = Table.SelectRows(#"Duplicatas Removidas", each ([NomedeTarefaPai] <> "7. Emissão OS")),
+				    #"Colunas Removidas2" = Table.RemoveColumns(#"Linhas Filtradas7",{"MaxDataTerminoReal"}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Colunas Removidas2",{"IddeProjeto", "NomedoProjeto_Tratado", "NomedeTarefaPai", "NomedaTarefa", "DatadeInícioRealdaTarefa", "DatadeTérminoRealdaTarefa", "NíveldaEstruturadeTópicosdaTarefa", "MaxDataTerminoReal.1"}),
+				    #"Personalização Adicionada4" = Table.AddColumn(#"Colunas Reordenadas", "Personalizar", each if [NomedaTarefa] = "7. Emissão OS" then [MaxDataTerminoReal.1] else [DatadeTérminoRealdaTarefa]),
+				    #"Colunas Removidas3" = Table.RemoveColumns(#"Personalização Adicionada4",{"MaxDataTerminoReal.1", "DatadeTérminoRealdaTarefa"}),
+				    #"Colunas Reordenadas1" = Table.ReorderColumns(#"Colunas Removidas3",{"IddeProjeto", "NomedoProjeto_Tratado", "NomedeTarefaPai", "NomedaTarefa", "DatadeInícioRealdaTarefa", "Personalizar", "NíveldaEstruturadeTópicosdaTarefa"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Colunas Reordenadas1",{{"Personalizar", "DatadeTérminoRealdaTarefa"}}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Colunas Renomeadas1",{{"DatadeTérminoRealdaTarefa", type date}}),
+				    #"----" = #"Tipo Alterado2",
+				    #"Personalização Adicionada1" = Table.AddColumn(#"----", "Personalizar", each "Pacote de Projetos para Licitação"),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Personalização Adicionada1", {"NomedoProjeto_Tratado", "Personalizar"}, #"Personalização Adicionada1", {"NomedoProjeto_Tratado", "NomedaTarefa"}, "Personalização Adicionada1", JoinKind.LeftOuter),
+				    #"Personalização Adicionada1 Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "Personalização Adicionada1", {"DatadeTérminoRealdaTarefa"}, {"DatadeTérminoRealdaTarefa.1"}),
+				    #"Personalização Adicionada2" = Table.AddColumn(#"Personalização Adicionada1 Expandido", "Personalizar.1", each if [NomedaTarefa] = "1. Projeto" then [DatadeTérminoRealdaTarefa.1] else [DatadeTérminoRealdaTarefa]),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Personalização Adicionada2",{"NíveldaEstruturadeTópicosdaTarefa", "Personalizar", "DatadeTérminoRealdaTarefa.1", "DatadeTérminoRealdaTarefa"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas",{{"Personalizar.1", "DatadeTérminoRealdaTarefa"}}),
+				    #"Linhas Filtradas5" = Table.SelectRows(#"Colunas Renomeadas", each ([NomedaTarefa] <> "Pacote de Projetos para Licitação")),
+				    #"------" = #"Linhas Filtradas5",
+				    #"Personalização Adicionada" = Table.AddColumn(#"------", "Status", each if ([NomedaTarefa] = "1. Projeto") and (([DatadeInícioRealdaTarefa] <> null) and ([DatadeTérminoRealdaTarefa] = null)) then "Projeto em Andamento"
+				
+				else if ([NomedaTarefa] = "1. Projeto") and ([DatadeTérminoRealdaTarefa] <> null) then "Projeto Concluído"
+				
+				else if Text.Contains([NomedaTarefa],"Aprovação BID - Documentos Elegibilidade") and ([DatadeTérminoRealdaTarefa] <> null) then "Elegível pelo BID"
+				
+				else if ([NomedaTarefa] = "Publicação do Edital de Licitação") and ([DatadeTérminoRealdaTarefa] <> null) then "Edital Publicado"
+				
+				else if ([NomedaTarefa] = "Contrato") and ([DatadeTérminoRealdaTarefa] <> null) then "Contrato Assinado"
+				
+				else if Text.Contains([NomedaTarefa],"Emissão OS") and ([DatadeTérminoRealdaTarefa] <> null) then "OS Emitida"
+				
+				else if Text.Contains([NomedaTarefa],"Execução da Obra") and ([DatadeTérminoRealdaTarefa] <> null) then "Obra Concluída"
+				
+				else "x"),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"Status", type text}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

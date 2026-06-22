@@ -1,0 +1,823 @@
+table PWA_OBRA
+	lineageTag: e61a7de7-babb-4bbe-9e7e-f05c18209be6
+
+	measure Situação_OBRA_(medida) = ```
+			
+			
+			--IF(
+			--    SUM(PWA_OBRA[PorcFisicaRealizadaProj]) = 100, "Concluído", 
+			--    IF(AND(AND(SUM(PWA_OBRA[PorcFisicaRealizadaProj])>0, SUM(PWA_OBRA[PorcFisicaRealizadaProj])<100),SUM(PWA_OBRA[PorcFisicaRealizadaProj])>=SUM(PWA_OBRA[PorcFisicaPlanejadaProj])),"Em Dia", 
+			--    IF(AND(AND(SUM(PWA_OBRA[PorcFisicaRealizadaProj])>0, SUM(PWA_OBRA[PorcFisicaRealizadaProj])<100),SUM(PWA_OBRA[PorcFisicaPlanejadaProj])>SUM(PWA_OBRA[PorcFisicaRealizadaProj])),"Atrasado",
+			--    IF(AND(SUM(PWA_OBRA[PorcFisicaRealizadaProj]) = 0, SUM(PWA_OBRA[PorcFisicaPlanejadaProj]) = 0),"Iniciada / Sem Medição",
+			--    IF(AND(SUM(PWA_OBRA[PorcFisicaRealizadaProj]) = 0, SUM(PWA_OBRA[PorcFisicaPlanejadaProj]) <> 0),"Atrasado","X")))))
+			
+			IF(
+			    OR(SUM(PWA_OBRA[PorcFisicaRealizadaProj]) = 100,MIN(PWA_OBRA[Status Contrato]) = "Concluído"), "Concluído", 
+			    IF(AND(AND(SUM(PWA_OBRA[PorcFisicaRealizadaProj])>0, SUM(PWA_OBRA[PorcFisicaRealizadaProj])<100),SUM(PWA_OBRA[PorcFisicaRealizadaProj])>=SUM(PWA_OBRA[PorcFisicaPlanejadaProj_V2])),"Em Dia", 
+			    IF(AND(AND(SUM(PWA_OBRA[PorcFisicaRealizadaProj])>0, SUM(PWA_OBRA[PorcFisicaRealizadaProj])<100),SUM(PWA_OBRA[PorcFisicaPlanejadaProj_V2])>SUM(PWA_OBRA[PorcFisicaRealizadaProj])),"Atrasado",
+			    IF(AND(SUM(PWA_OBRA[PorcFisicaRealizadaProj]) = 0, SUM(PWA_OBRA[PorcFisicaPlanejadaProj_V2]) = 0),"Iniciada / Sem Medição",
+			    IF(AND(SUM(PWA_OBRA[PorcFisicaRealizadaProj]) = 0, SUM(PWA_OBRA[PorcFisicaPlanejadaProj_V2]) <> 0),"Atrasado","X")))))
+			```
+		lineageTag: 8cc6fa72-ac41-40a2-b64c-d1d60b1dfc63
+
+	measure %Realizado = MAX(PWA_OBRA[PorcFisicaRealizadaProj])/100
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: df8823ef-1394-4623-8f23-7af318e076cf
+
+	measure 'Avanço Planejado Total Obras' =
+			
+			
+			CALCULATE(SUM(PWA_OBRA[PorcPlan_x_Duracao LB]))/CALCULATE(SUM(PWA_OBRA[Duração LB]))/100
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 419b90b9-99f0-4a4d-9404-2e5757ad3444
+
+	measure 'Avanço Realizado Total Obras' =
+			
+			
+			CALCULATE(SUM(PWA_OBRA[PorcReal_x_Duracao LB]))/CALCULATE(SUM(PWA_OBRA[Duração LB]))/100
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 52d2b900-4e2f-4599-98d0-53426a388694
+
+	measure Situação_OBRA_Geral = ```
+			
+			
+			IF(
+			    [Avanço Realizado Total Obras] = 100, "Concluído", 
+			    IF(AND(AND([Avanço Realizado Total Obras]>0, [Avanço Realizado Total Obras]<100),[Avanço Realizado Total Obras]>=[Avanço Planejado Total Obras]),"Em Dia", 
+			    IF(AND(AND([Avanço Realizado Total Obras]>0, [Avanço Realizado Total Obras]<100),[Avanço Planejado Total Obras]>[Avanço Realizado Total Obras]),"Atrasado",
+			    IF(AND([Avanço Realizado Total Obras] = 0, [Avanço Planejado Total Obras] = 0),"Iniciada / Sem Medição",
+			    IF(AND([Avanço Realizado Total Obras] = 0, [Avanço Planejado Total Obras] <> 0),"Atrasado","X")))))
+			```
+		lineageTag: ca3831aa-c2b1-4496-901e-4b38220362f4
+
+	measure 'IDP Geral Obras' =
+			
+			
+			[Avanço Realizado Total Obras]/ [Avanço Planejado Total Obras]
+		lineageTag: 7bf5b993-67a4-4d40-afd6-59ec8ad404a5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Obras Concluídas' =
+			
+			
+			CALCULATE(COUNT(PWA_OBRA[IddeProjeto]),PWA_OBRA[Situação_OBRA_(tabela)] = "Concluído") + 0
+		formatString: 0
+		lineageTag: 601e9f44-2730-49ff-8994-46d7aa1a82f2
+
+	measure 'Obras Atrasadas' =
+			
+			
+			CALCULATE(COUNT(PWA_OBRA[IddeProjeto]),PWA_OBRA[Situação_OBRA_(tabela)] = "Atrasado") + 0
+		formatString: 0
+		lineageTag: 4ca3f4c5-227e-44c2-9857-eee7d700fb7f
+
+	measure 'Obras Em Dia' =
+			
+			
+			CALCULATE(COUNT(PWA_OBRA[IddeProjeto]),PWA_OBRA[Situação_OBRA_(tabela)] = "Em Dia") + 0
+		formatString: 0
+		lineageTag: 93ee77b0-9bc0-4fd9-9ead-afbc49aa1d51
+
+	measure Duração_LB_Obra_Medida =
+			
+			VAR DataInicial = MIN(PWA_OBRA[DatadeIníciodeLinhadeBasedeProjeto])
+			VAR DataFinal = MAX(PWA_OBRA[DatadeTérminodeLinhadeBasedeProjeto])
+			RETURN
+			CALCULATE(
+			    COUNTROWS('PWA_Calendario_ProMorar'),
+			    'PWA_Calendario_ProMorar'[Date] >= DataInicial &&
+			    'PWA_Calendario_ProMorar'[Date] <= DataFinal
+			)
+		lineageTag: bd5d920e-9390-4190-aa59-e7b9bdb4aba5
+
+		formatStringDefinition = DAY([Data_Termino_LB_Obra_Medida]) & "/" & MONTH([Data_Termino_LB_Obra_Medida]) & "/" & LEFT(YEAR([Data_Termino_LB_Obra_Medida]),1) & "O" & RIGHT(YEAR([Data_Termino_LB_Obra_Medida]),2)
+
+	measure Tempo_Decorrido_Obra_Medida =
+			
+			
+			VAR DataInicial = MIN(PWA_OBRA[DatadeIníciodoProjeto])
+			VAR DataHoje = TODAY()
+			VAR DataFinal = MAX(PWA_OBRA[DatadeTérminodoProjeto])
+			VAR Duracao = [Duração_Obra_Medida]
+			RETURN
+			IF(
+			    ISBLANK(DataInicial) || ISBLANK(DataFinal),
+			    BLANK(),
+			IF(AND(DataHoje>=DataInicial,DataHoje<=DataFinal),
+			    CALCULATE(
+			        COUNTROWS('PWA_Calendario_ProMorar'),
+			        'PWA_Calendario_ProMorar'[Date] >= DataInicial &&
+			        'PWA_Calendario_ProMorar'[Date] <= DataHoje
+			    ) + 0, Duracao
+			))
+		formatString: 0
+		lineageTag: d68435e8-0b0e-4cbd-999b-3df63a2b8663
+
+	measure TEPT =
+			
+			
+			IFERROR([Duração_Obra_Medida]/[IDP Geral Obras] - [Tempo_Decorrido_Obra_Medida],[Duração_Obra_Medida]- [Tempo_Decorrido_Obra_Medida])
+		lineageTag: fe5a6f70-a8f9-4d95-ab7a-82e7a6aa44de
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Data_TEPT = ```
+			
+			
+			-- Obtém a data de hoje
+			VAR Hoje = TODAY()  
+			
+			-- Obtém a data de hoje ou a próxima disponível no calendário
+			VAR DataInicial = 
+			    MINX(
+			        FILTER(
+			            PWA_Calendario_ProMorar,
+			            PWA_Calendario_ProMorar[Date] >= Hoje
+			        ),
+			        PWA_Calendario_ProMorar[Date]
+			    )
+			
+			-- Quantidade de dias a adicionar
+			VAR DiasAdicionar = INT([TEPT])
+			
+			-- Filtra apenas as datas disponíveis a partir da data inicial
+			VAR TabelaComDatas = 
+			    FILTER(
+			        PWA_Calendario_ProMorar,
+			        PWA_Calendario_ProMorar[Date] >= DataInicial
+			    ) 
+			
+			-- Encontra a última data útil considerando o número de dias
+			VAR DataFinal = 
+			    MAXX(
+			        TOPN(
+			            -- Considera as N datas úteis (dias úteis calculados + 1 para incluir a data inicial)
+			            DiasAdicionar + 1,
+			            TabelaComDatas,
+			            PWA_Calendario_ProMorar[Date], ASC
+			        ),
+			        PWA_Calendario_ProMorar[Date]
+			    ) 
+			    
+			RETURN
+			    DataFinal
+			```
+		formatString: Short Date
+		lineageTag: 6cdab69f-1795-4eca-8ec1-ffb5a057fef3
+
+	measure IDTP(p) = ```
+			
+			
+			(1.0 - [Avanço Realizado Total Obras])/(1.0 - [Avanço Planejado Total Obras])
+			
+			```
+		formatString: 0.00
+		lineageTag: 2f389a18-d82d-4b93-823d-f66448c5d1d9
+
+	measure %_Tempo_Decorrido_Obra_Medida =
+			
+			
+			VAR fracao = [Tempo_Decorrido_Obra_Medida]/[Duração_Obra_Medida]
+			
+			RETURN
+			
+			IF(fracao > 1, 1, fracao)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 9aa86abb-3d01-4f69-8f3c-d8d5c824a9d4
+
+	measure 'T. Replan. (Medida)' =
+			
+			
+			MAX(PWA_OBRA[T. Replan])
+		formatString: General Date
+		lineageTag: 8c105136-a8ee-4008-b16b-130c80dab373
+
+	measure 'Duração Estimada Obra (medida)' =
+			
+			
+			[TEPT] + [Tempo_Decorrido_Obra_Medida]
+		lineageTag: 04820e48-1009-415c-8bb7-ab33bc5b51c1
+
+		formatStringDefinition = DAY([Data_TEPT]) & "/" & MONTH([Data_TEPT]) & "/" & LEFT(YEAR([Data_TEPT]),1) & "O" & SUBSTITUTE(RIGHT(YEAR([Data_TEPT]),2),"0","O")
+
+	measure 'Duração Replanejada Obra' =
+			
+			
+			IF([T. Replan. (Medida)] = BLANK(), 0, [Duração_Obra_Medida])
+		lineageTag: 49b8d767-e7f2-4d6d-97d5-5a22f5b0f6dc
+
+		formatStringDefinition = IF([Duração Replanejada Obra] <> 0,DAY([Data_Termino_Obra_Medida]) & "/" & MONTH([Data_Termino_Obra_Medida]) & "/" & LEFT(YEAR([Data_Termino_Obra_Medida]),1) & "O" & RIGHT(YEAR([Data_Termino_Obra_Medida]),2)," - ")
+
+	measure Duração_Obra_Medida =
+			
+			VAR DataInicial = MIN(PWA_OBRA[DatadeIníciodoProjeto])
+			VAR DataFinal = MAX(PWA_OBRA[DatadeTérminodoProjeto])
+			RETURN
+			CALCULATE(
+			    COUNTROWS('PWA_Calendario_ProMorar'),
+			    'PWA_Calendario_ProMorar'[Date] >= DataInicial &&
+			    'PWA_Calendario_ProMorar'[Date] <= DataFinal
+			)
+		formatString: 0
+		lineageTag: 777cb438-4371-4c71-bf6d-f0c0690d72c5
+
+	measure Data_Termino_LB_Obra_Medida =
+			
+			
+			MAX(PWA_OBRA[DatadeTérminodeLinhadeBasedeProjeto])
+		formatString: General Date
+		lineageTag: 3707d987-b8bf-4a57-aa96-f4f5869f39db
+
+	measure Data_Termino_Obra_Medida =
+			
+			
+			MAX(PWA_OBRA[DatadeTérminodoProjeto])
+		formatString: General Date
+		lineageTag: f399524e-319f-430d-b100-cfc4e19c1578
+
+	column Componente
+		dataType: string
+		lineageTag: c10321c7-a5ce-413f-a1c4-c29a4c8074a4
+		summarizeBy: none
+		sourceColumn: Componente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcomponente
+		dataType: string
+		lineageTag: 1d7a22fe-d8ea-47e4-a7a7-950c1538c02b
+		summarizeBy: none
+		sourceColumn: Subcomponente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: a759317b-7cbf-44f3-a8c0-bd786ef5841d
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fasedaação
+		dataType: string
+		lineageTag: 25885631-5c09-4ae4-be13-26f11381c987
+		summarizeBy: none
+		sourceColumn: Fasedaação
+
+		annotation SummarizationSetBy = Automatic
+
+	column IddeProjetoPai
+		dataType: string
+		lineageTag: f1ada0d4-d590-4d2e-a3da-486346567075
+		summarizeBy: none
+		sourceColumn: IddeProjetoPai
+
+		annotation SummarizationSetBy = Automatic
+
+	column IddeProjeto
+		dataType: string
+		lineageTag: 0c002ac6-4d8c-435e-8c0b-bd5a3dec7dfb
+		summarizeBy: none
+		sourceColumn: IddeProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column TítulodoProjeto
+		dataType: string
+		lineageTag: 672c4426-7684-46f7-b228-52aa9f0ae90e
+		summarizeBy: none
+		sourceColumn: TítulodoProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column NúmerodeLinhadeBase
+		dataType: string
+		lineageTag: c50cbc5a-65b0-44fe-83dd-c2a6c70ce46c
+		summarizeBy: none
+		sourceColumn: NúmerodeLinhadeBase
+
+		annotation SummarizationSetBy = Automatic
+
+	column DuraçãodeLinhadeBasedeProjeto
+		dataType: double
+		lineageTag: 5a04e7bf-643a-484f-9462-93f3df8c60f3
+		summarizeBy: sum
+		sourceColumn: DuraçãodeLinhadeBasedeProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DatadeIníciodeLinhadeBasedeProjeto
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 0b1feed0-41f7-4443-90e3-c0baab1cbb81
+		summarizeBy: none
+		sourceColumn: DatadeIníciodeLinhadeBasedeProjeto
+
+		variation Variation
+			isDefault
+			relationship: efda1347-c7e7-44f6-9b01-7f1026dbccbb
+			defaultHierarchy: LocalDateTable_f99b4c17-36f9-4ab7-8d71-cf95bcbc7296.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DatadeTérminodeLinhadeBasedeProjeto
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a89f8ffa-d2eb-42fd-8f13-a8c01f7da8a6
+		summarizeBy: none
+		sourceColumn: DatadeTérminodeLinhadeBasedeProjeto
+
+		variation Variation
+			isDefault
+			relationship: bec5ce8e-0a9b-4d7e-933d-c26d01952f2e
+			defaultHierarchy: LocalDateTable_9ada72ca-3483-4d83-9f87-91cb920f762e.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DuraçãodoProjeto
+		dataType: double
+		lineageTag: e344ad72-d619-424a-8ef0-09efc4f2dc6c
+		summarizeBy: sum
+		sourceColumn: DuraçãodoProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DatadeIníciodoProjeto
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 5738e8d5-c01e-413b-979e-dda4589ba14f
+		summarizeBy: none
+		sourceColumn: DatadeIníciodoProjeto
+
+		variation Variation
+			isDefault
+			relationship: 4a9a52c7-c7b3-40a6-b20e-3a2a3edb1da3
+			defaultHierarchy: LocalDateTable_4ad6f4ca-2141-4643-979b-4d0d637ebe3b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DatadeTérminodoProjeto
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ad5c3dae-e074-4ac9-b506-8da663f564ba
+		summarizeBy: none
+		sourceColumn: DatadeTérminodoProjeto
+
+		variation Variation
+			isDefault
+			relationship: d32a3180-37be-4fad-b6a5-5875b7411fe9
+			defaultHierarchy: LocalDateTable_bd5ccd6f-e245-4117-93e0-d069de50d7fa.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column VariaçãodaDuraçãodoProjeto
+		dataType: double
+		lineageTag: 7464f442-6a65-4f4d-bd81-9aaa54e75f7c
+		summarizeBy: sum
+		sourceColumn: VariaçãodaDuraçãodoProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VariaçãoFinaldoProjeto
+		dataType: double
+		lineageTag: 7ef6d938-c7f1-4ecc-8c8f-bffb065f6214
+		summarizeBy: sum
+		sourceColumn: VariaçãoFinaldoProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PorcFisicaPlanejadaProj
+		dataType: double
+		formatString: 0.00
+		lineageTag: 9bb5473d-47d7-4527-89ff-f04c15124e43
+		summarizeBy: sum
+		sourceColumn: PorcFisicaPlanejadaProj
+
+		annotation SummarizationSetBy = Automatic
+
+	column PorcFisicaRealizadaProj
+		dataType: double
+		lineageTag: 8eec6ff2-9bd8-42b4-922f-836290186cf8
+		summarizeBy: sum
+		sourceColumn: PorcFisicaRealizadaProj
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PorcRsobrePdoProj
+		dataType: double
+		lineageTag: 256c9c67-665e-4e7a-9ab8-eb06a88bac12
+		summarizeBy: sum
+		sourceColumn: PorcRsobrePdoProj
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PorcDesvioPrazoProj
+		dataType: double
+		lineageTag: 04b393d0-a5aa-4142-86a3-3517deb35394
+		summarizeBy: sum
+		sourceColumn: PorcDesvioPrazoProj
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ClassificaçãodaAção
+		dataType: string
+		lineageTag: bb87337a-46c8-45a8-b247-81428b2ea355
+		summarizeBy: none
+		sourceColumn: ClassificaçãodaAção
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdentificadorDoProjeto
+		dataType: string
+		lineageTag: fd572f8a-04c0-4cb9-8611-b100c17867f0
+		summarizeBy: none
+		sourceColumn: IdentificadorDoProjeto
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_Proj
+		dataType: string
+		lineageTag: ab5239d7-a0b6-4f32-8801-037881944050
+		summarizeBy: none
+		sourceColumn: Tipo_Proj
+
+		annotation SummarizationSetBy = Automatic
+
+	column TítulodoProjeto_Tratado
+		dataType: string
+		lineageTag: b9f5a656-4012-49ec-87b4-4decc1ea825f
+		summarizeBy: none
+		sourceColumn: TítulodoProjeto_Tratado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Link_PWA
+		dataType: string
+		lineageTag: 22125287-7a8f-4ddf-bd7c-8094b2f1c942
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Link_PWA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor de Contrato'
+		dataType: double
+		lineageTag: 21168161-6dda-4676-a89f-9172c25f19a3
+		summarizeBy: sum
+		sourceColumn: Valor de Contrato
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Valor Aditivos'
+		dataType: double
+		lineageTag: 85efac6c-c7de-4fbf-a960-77727a4a7a4b
+		summarizeBy: sum
+		sourceColumn: Valor Aditivos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IddeTarefa
+		dataType: string
+		lineageTag: 056499c7-eb5b-4d64-a24f-4e4ea317016d
+		summarizeBy: none
+		sourceColumn: IddeTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Medições Acumuladas'
+		dataType: double
+		lineageTag: 61fdd748-e759-4031-972e-a7741dc181f1
+		summarizeBy: sum
+		sourceColumn: Medições Acumuladas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'T. Replan' =
+			
+			
+			IF(PWA_OBRA[DatadeTérminodeLinhadeBasedeProjeto] = PWA_OBRA[DatadeTérminodoProjeto], BLANK(),PWA_OBRA[DatadeTérminodoProjeto])
+		formatString: General Date
+		lineageTag: be668774-1a9f-4557-9842-a3a6750f4314
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 585ffae0-61c3-4ad7-a192-01048c95ddee
+			defaultHierarchy: LocalDateTable_ec28f4bc-db2b-4c18-97db-a9f2db68e430.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Link_Bloco_de_Notas
+		dataType: string
+		lineageTag: f0053956-7fac-4fa6-ae40-8113ea5695ec
+		summarizeBy: none
+		sourceColumn: Link_Bloco_de_Notas
+
+		annotation SummarizationSetBy = Automatic
+
+	column Situação_OBRA_(tabela) = ```
+			
+			
+			--IF(
+			--    PWA_OBRA[PorcFisicaRealizadaProj] = 100, "Concluído", 
+			--    IF(AND(AND(PWA_OBRA[PorcFisicaRealizadaProj]>0, PWA_OBRA[PorcFisicaRealizadaProj]<100),PWA_OBRA[PorcFisicaRealizadaProj]>=PWA_OBRA[PorcFisicaPlanejadaProj]),"Em Dia", 
+			--    IF(AND(AND(PWA_OBRA[PorcFisicaRealizadaProj]>0, PWA_OBRA[PorcFisicaRealizadaProj]<100),PWA_OBRA[PorcFisicaPlanejadaProj]>PWA_OBRA[PorcFisicaRealizadaProj]),"Atrasado",
+			--    IF(AND(PWA_OBRA[PorcFisicaRealizadaProj] = 0, PWA_OBRA[PorcFisicaPlanejadaProj] = 0),"A Iniciar",
+			--    IF(AND(PWA_OBRA[PorcFisicaRealizadaProj] = 0, PWA_OBRA[PorcFisicaPlanejadaProj] <> 0),"Atrasado","X")))))
+			
+			--IF(
+			--    PWA_OBRA[PorcFisicaRealizadaProj] = 100, "Concluído", 
+			--    IF(AND(AND(PWA_OBRA[PorcFisicaRealizadaProj]>0, PWA_OBRA[PorcFisicaRealizadaProj]<100),PWA_OBRA[PorcFisicaRealizadaProj]>=PWA_OBRA[PorcFisicaPlanejadaProj]),"Em Dia", 
+			--    IF(AND(AND(PWA_OBRA[PorcFisicaRealizadaProj]>0, PWA_OBRA[PorcFisicaRealizadaProj]<100),PWA_OBRA[PorcFisicaPlanejadaProj]>PWA_OBRA[PorcFisicaRealizadaProj]),"Atrasado",
+			--    IF(AND(PWA_OBRA[PorcFisicaRealizadaProj] = 0, PWA_OBRA[PorcFisicaPlanejadaProj] = 0),"Iniciada / Sem Medição",
+			--    IF(AND(PWA_OBRA[PorcFisicaRealizadaProj] = 0, PWA_OBRA[PorcFisicaPlanejadaProj] <> 0),"Atrasado","X")))))
+			
+			IF(
+			    OR(PWA_OBRA[PorcFisicaRealizadaProj] = 100, PWA_OBRA[Status Contrato] = "Concluído"), "Concluído", 
+			    IF(AND(AND(PWA_OBRA[PorcFisicaRealizadaProj]>0, PWA_OBRA[PorcFisicaRealizadaProj]<100),PWA_OBRA[PorcFisicaRealizadaProj]>=PWA_OBRA[PorcFisicaPlanejadaProj_V2]),"Em Dia", 
+			    IF(AND(AND(PWA_OBRA[PorcFisicaRealizadaProj]>0, PWA_OBRA[PorcFisicaRealizadaProj]<100),PWA_OBRA[PorcFisicaPlanejadaProj_V2]>PWA_OBRA[PorcFisicaRealizadaProj]),"Atrasado",
+			    IF(AND(PWA_OBRA[PorcFisicaRealizadaProj] = 0, PWA_OBRA[PorcFisicaPlanejadaProj_V2] = 0),"Iniciada / Sem Medição",
+			    IF(AND(PWA_OBRA[PorcFisicaRealizadaProj] = 0, PWA_OBRA[PorcFisicaPlanejadaProj_V2] <> 0),"Atrasado","X")))))
+			```
+		lineageTag: 8ebc51c4-f52d-4ae2-9f4a-0115ac533741
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Duração LB' =
+			
+			
+			PWA_OBRA[DuraçãodeLinhadeBasedeProjeto]/8.0
+		lineageTag: 6c7e646d-5cc1-4bb0-a9ea-b386583a3282
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'PorcPlan_x_Duracao LB' =
+			
+			
+			--PWA_OBRA[PorcFisicaPlanejadaProj]*PWA_OBRA[Duração LB]
+			
+			PWA_OBRA[PorcFisicaPlanejadaProj_V2]*PWA_OBRA[Duração LB]
+		lineageTag: 3b6dea30-b4cd-4cac-bf52-65be6fbf235a
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'PorcReal_x_Duracao LB' =
+			
+			
+			PWA_OBRA[PorcFisicaRealizadaProj]*PWA_OBRA[Duração LB]
+		lineageTag: 79c0afef-d7f9-4efa-a4a7-237fac678d5d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'I. Replan' = ```
+			
+			
+			IF(PWA_OBRA[DatadeIníciodeLinhadeBasedeProjeto] = PWA_OBRA[DatadeIníciodoProjeto], BLANK(),PWA_OBRA[DatadeIníciodoProjeto])
+			
+			```
+		formatString: General Date
+		lineageTag: 761a967f-26b0-4464-ad33-e74a502ff723
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 8b810f9e-4709-4e92-b6fd-acc8a2540806
+			defaultHierarchy: LocalDateTable_d4dc5590-6b47-4141-8a90-c82b81aaa9a1.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'T. Replan Cartão' =
+			
+			
+			--IF(PWA_OBRA[DatadeTérminodeLinhadeBasedeProjeto] = PWA_OBRA[DatadeTérminodoProjeto], BLANK(),PWA_OBRA[DatadeTérminodoProjeto])
+			
+			IF(PWA_OBRA[DatadeTérminodeLinhadeBasedeProjeto] = PWA_OBRA[DatadeTérminodoProjeto], " - ",FORMAT(PWA_OBRA[DatadeTérminodoProjeto], "dd/MM/yyyy"))
+		lineageTag: 31ad736d-31fb-4e8a-b0f6-9229a0553382
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'I. Replan Cartão' =
+			
+			
+			--IF(PWA_OBRA[DatadeIníciodeLinhadeBasedeProjeto] = PWA_OBRA[DatadeIníciodoProjeto], BLANK(),PWA_OBRA[DatadeIníciodoProjeto])
+			
+			IF(PWA_OBRA[DatadeIníciodeLinhadeBasedeProjeto] = PWA_OBRA[DatadeIníciodoProjeto], "",FORMAT(PWA_OBRA[DatadeIníciodoProjeto], "dd/MM/yyyy"))
+		lineageTag: 391a49b2-960b-45e6-a69d-5a9bad8f3e2c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DuraçãoRealdoProjeto
+		dataType: double
+		lineageTag: bd4461fa-2f28-4ebe-a96b-6528a1d1bbba
+		summarizeBy: sum
+		sourceColumn: DuraçãoRealdoProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DatadeInícioRealdoProjeto
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f43f7ae9-3958-4129-842d-5fb1ef476275
+		summarizeBy: none
+		sourceColumn: DatadeInícioRealdoProjeto
+
+		variation Variation
+			isDefault
+			relationship: 62125598-dfa0-4246-94d0-6d4cec989a2b
+			defaultHierarchy: LocalDateTable_829d7806-135b-4d97-abba-304cc8afa7db.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DatadeTérminoRealdoProjeto
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d1d9327f-6cca-48d0-afc7-57afbdf2c7f8
+		summarizeBy: none
+		sourceColumn: DatadeTérminoRealdoProjeto
+
+		variation Variation
+			isDefault
+			relationship: 52744030-cea0-470b-8dea-b299798bc542
+			defaultHierarchy: LocalDateTable_43f180cc-6d67-4a12-866f-d7efc460e628.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column UrlIntrnadeEspaçodeTrabalhodeProjeto
+		dataType: string
+		lineageTag: 071f9455-c777-4c53-bb51-f5d89776ce6e
+		summarizeBy: none
+		sourceColumn: UrlIntrnadeEspaçodeTrabalhodeProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor de Contrato Atual da Obra' =
+			
+			
+			LOOKUPVALUE(Dados_Contratuais[Valor_Atual],Dados_Contratuais[NContrato],PWA_OBRA[IdentificadorDoProjeto])
+		formatString: 0.00
+		lineageTag: f128ceca-b801-4acb-aacc-5118befda022
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column PorcFisicaPlanejadaProj_V2 =
+			
+			
+			PWA_OBRA[OBRA_Planejado_Financeiro_Valor_Acum]/PWA_OBRA[Valor de Contrato Atual da Obra]*100
+		lineageTag: 81864194-f084-490c-a6fc-c70291e56747
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Data Inicio LB Obra Cartão' =
+			
+			
+			"Data de Início: " & FORMAT(PWA_OBRA[DatadeIníciodeLinhadeBasedeProjeto], "dd/mm/yyyy")
+		lineageTag: e8154680-891b-4bd4-8ed3-facf589c0e93
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DescriçãodoProjeto
+		dataType: string
+		lineageTag: 9c45cee3-13d2-4fa2-bb35-f3bcbec76547
+		summarizeBy: none
+		sourceColumn: DescriçãodoProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column ÚltimaDataDePublicaçãoDoProjeto
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 26327a7c-f946-46d2-ba08-cb2931ee9a2f
+		summarizeBy: none
+		sourceColumn: ÚltimaDataDePublicaçãoDoProjeto
+
+		variation Variation
+			isDefault
+			relationship: 862687f9-0962-438f-87b7-df548b5431c7
+			defaultHierarchy: LocalDateTable_c6b89d6a-fa3d-4a51-907e-c3bc6cb8eba8.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Link Drive Imagens'
+		dataType: string
+		lineageTag: 66c7b186-bbc9-4ef4-98d2-1e0ded193d64
+		summarizeBy: none
+		sourceColumn: Link Drive Imagens
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Contrato' = ```
+			
+			
+			LOOKUPVALUE(Contratos[Status],Contratos[Nº Contrato],PWA_OBRA[IdentificadorDoProjeto])
+			
+			```
+		lineageTag: 61d0c80d-a4a2-4673-854d-2f9df26c5a9b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column OBRA_Planejado_Financeiro_Valor_Acum
+		dataType: double
+		lineageTag: 276bacf8-181f-4fd2-934b-0dd59ff3e3d2
+		summarizeBy: sum
+		sourceColumn: OBRA_Planejado_Financeiro_Valor_Acum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition PWA_OBRA = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\OBRA
+		source =
+				let
+				    Fonte = PWA_PROJETOS,
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Tipo_Proj] = "Obra")),
+				    #"Coluna Duplicada" = Table.DuplicateColumn(#"Linhas Filtradas", "TítulodoProjeto", "TítulodoProjeto - Copiar"),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Coluna Duplicada",{{"TítulodoProjeto - Copiar", "TítulodoProjeto_Tratado"}}),
+				    #"Dividir Coluna por Delimitador" = Table.SplitColumn(#"Colunas Renomeadas", "TítulodoProjeto_Tratado", Splitter.SplitTextByEachDelimiter({" - "}, QuoteStyle.Csv, false), {"TítulodoProjeto_Tratado.1", "TítulodoProjeto_Tratado.2"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Dividir Coluna por Delimitador",{"TítulodoProjeto_Tratado.1"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Colunas Removidas",{{"TítulodoProjeto_Tratado.2", "TítulodoProjeto_Tratado"}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Colunas Renomeadas1", "Link_PWA", each "https://tpfecombr.sharepoint.com/sites/pwad/project%20detail%20pages/schedule.aspx?projuid=" & [IddeProjeto] & "&ret=0"),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"Link_PWA", type text}}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Tipo Alterado", {"IddeProjeto"}, PWA_LB_PROJETO, {"IddeProjeto"}, "PWA_LB_PROJETO", JoinKind.LeftOuter),
+				    #"PWA_LB_PROJETO Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "PWA_LB_PROJETO", {"Valor de Contrato", "Valor Aditivos", "IddeTarefa"}, {"Valor de Contrato", "Valor Aditivos", "IddeTarefa"}),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"PWA_LB_PROJETO Expandido",{{"CustoFixodoProjeto", "Medições Acumuladas"}}),
+				    #"Consultas Mescladas1" = Table.NestedJoin(#"Colunas Renomeadas2", {"IddeProjeto"}, Info_Extras_Obras_Definitivo, {"IddeProjeto"}, "Info_Extras_Obras", JoinKind.LeftOuter),
+				    #"Info_Extras_Obras Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas1", "Info_Extras_Obras", {"Localização", "Link_Bloco_de_Notas", "Link Drive Imagens"}, {"Localização", "Link_Bloco_de_Notas", "Link Drive Imagens"}),
+				    #"Consultas Mescladas2" = Table.NestedJoin(#"Info_Extras_Obras Expandido", {"IdentificadorDoProjeto"}, PWA_Planejado_Financeiro_OBRAS, {"Contrato"}, "PWA_Planejado_Financeiro_OBRAS", JoinKind.LeftOuter),
+				    #"PWA_Planejado_Financeiro_OBRAS Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas2", "PWA_Planejado_Financeiro_OBRAS", {"Valor"}, {"PWA_Planejado_Financeiro_OBRAS.Valor"}),
+				    #"Colunas Renomeadas3" = Table.RenameColumns(#"PWA_Planejado_Financeiro_OBRAS Expandido",{{"PWA_Planejado_Financeiro_OBRAS.Valor", "OBRA_Planejado_Financeiro_Valor_Acum"}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Colunas Renomeadas3",null,0,Replacer.ReplaceValue,{"OBRA_Planejado_Financeiro_Valor_Acum"}),
+				    #"Colunas Renomeadas4" = Table.RenameColumns(#"Valor Substituído",{{"Localização", "DescriçãodoProjeto__"}}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Colunas Renomeadas4",{"Componente", "Subcomponente", "Produto", "Fasedaação", "IddeProjetoPai", "IddeProjeto", "TítulodoProjeto", "NúmerodeLinhadeBase", "DuraçãodeLinhadeBasedeProjeto", "DatadeIníciodeLinhadeBasedeProjeto", "DatadeTérminodeLinhadeBasedeProjeto", "DuraçãodoProjeto", "DatadeIníciodoProjeto", "DatadeTérminodoProjeto", "VariaçãodaDuraçãodoProjeto", "VariaçãoFinaldoProjeto", "PorcFisicaPlanejadaProj", "PorcFisicaRealizadaProj", "Medições Acumuladas", "DescriçãodoProjeto", "DescriçãodoProjeto__", "DuraçãoRealdoProjeto", "DatadeInícioRealdoProjeto", "DatadeTérminoRealdoProjeto", "UrlIntrnadeEspaçodeTrabalhodeProjeto", "PorcRsobrePdoProj", "PorcDesvioPrazoProj", "ClassificaçãodaAção", "IdentificadorDoProjeto", "Tipo_Proj", "TítulodoProjeto_Tratado", "Link_PWA", "Valor de Contrato", "Valor Aditivos", "IddeTarefa", "Link_Bloco_de_Notas", "OBRA_Planejado_Financeiro_Valor_Acum"}),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Colunas Reordenadas",{"DescriçãodoProjeto"}),
+				    #"Colunas Renomeadas5" = Table.RenameColumns(#"Colunas Removidas1",{{"DescriçãodoProjeto__", "DescriçãodoProjeto"}}),
+				    #"AJUSTE USF COM DO BEM" = Table.AddColumn(#"Colunas Renomeadas5", "Personalizar", each if [IdentificadorDoProjeto] = "0301.4017/2023" then 10458081.67 else [OBRA_Planejado_Financeiro_Valor_Acum]),
+				    #"Colunas Removidas2" = Table.RemoveColumns(#"AJUSTE USF COM DO BEM",{"OBRA_Planejado_Financeiro_Valor_Acum"}),
+				    #"Colunas Renomeadas6" = Table.RenameColumns(#"Colunas Removidas2",{{"Personalizar", "OBRA_Planejado_Financeiro_Valor_Acum"}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Renomeadas6",{{"OBRA_Planejado_Financeiro_Valor_Acum", type number}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

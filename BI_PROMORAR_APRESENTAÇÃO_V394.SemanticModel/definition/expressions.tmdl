@@ -1,0 +1,816 @@
+expression DB_PWA =
+		let
+		    Fonte = OData.Feed("https://tpfecombr.sharepoint.com/sites/pwad/_api/Projectdata/", null, [Implementation="2.0"])
+		in
+		    Fonte
+	lineageTag: 936c3b39-4589-41a2-b0e8-2af9358ea8f0
+	queryGroup: PWA_PROMORAR\FONTE_PWA
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression Projetos_Desconsiderar =
+		let
+		    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMgCC5DRzU920JEMjXZO0tGTdRBMDE93E1GSTNGMjU4tEy2Sl2FgA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [IddeProjeto = _t])
+		in
+		    Fonte
+	lineageTag: c3fc4919-29b8-4cec-b43d-d36459cd1569
+	queryGroup: 'PWA_PROMORAR\MODELO_PWA\OBRA\CONSULTAS AUXILIARES'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression PWA_LB_PROJETO =
+		let
+		    Fonte = DB_PWA,
+		    LinhasdeBasedeProjeto_table = Fonte{[Name="LinhasdeBasedeProjeto",Signature="table"]}[Data],
+		    #"Linhas Filtradas1" = Table.SelectRows(LinhasdeBasedeProjeto_table, each ([NúmerodeLinhadeBase] = 0)),
+		    #"Consultas Mescladas" = Table.NestedJoin(#"Linhas Filtradas1", {"IddeProjeto"}, Projetos_Desconsiderar, {"IddeProjeto"}, "Projetos_Desconsiderar", JoinKind.LeftOuter),
+		    #"Projetos_Desconsiderar Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "Projetos_Desconsiderar", {"IddeProjeto"}, {"Projetos_Desconsiderar.IddeProjeto"}),
+		    #"Linhas Filtradas" = Table.SelectRows(#"Projetos_Desconsiderar Expandido", each ([Projetos_Desconsiderar.IddeProjeto] = null)),
+		    #"Colunas Removidas" = Table.RemoveColumns(#"Linhas Filtradas",{"Projetos_Desconsiderar.IddeProjeto", "Projeto"}),
+		    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas",{{"CustodeLinhadeBasedeProjeto", "Valor de Contrato"}, {"CustoFixodeLinhadeBasedeProjeto", "Valor Aditivos"}}),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"DatadeTérminodeLinhadeBasedeProjeto", type date}}),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado",{"IddeProjeto", "Valor de Contrato", "DuraçãodeLinhadeBasedeProjeto", "DatadeTérminodeLinhadeBasedeProjeto", "Valor Aditivos", "ProjectBaselineModifiedDate", "DatadeIníciodeLinhadeBasedeProjeto", "NomedoProjeto", "IddeTarefa"}),
+		    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Outras Colunas Removidas",{{"DatadeIníciodeLinhadeBasedeProjeto", type date}})
+		in
+		    #"Tipo Alterado1"
+	lineageTag: 8408724b-2820-4f20-bdc2-283f24bc6c64
+	queryGroup: 'PWA_PROMORAR\MODELO_PWA\OBRA\CONSULTAS AUXILIARES'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression PWA_LB_TAREFA =
+		let
+		    Fonte = DB_PWA,
+		    LinhasdeBasedeTarefa_table = Fonte{[Name="LinhasdeBasedeTarefa",Signature="table"]}[Data],
+		    #"Linhas Filtradas" = Table.SelectRows(LinhasdeBasedeTarefa_table, each ([NúmerodeLinhadeBase] = 0)),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas",{"IddeProjeto", "IddeTarefa", "NúmerodeLinhadeBase", "NomedoProjeto", "DuraçãodeLinhadeBasedeTarefa", "DatadeTérminodeLinhadeBasedeTarefa", "DatadeIníciodeLinhadeBasedeTarefa", "NomedaTarefa","CustodeLinhadeBasedeTarefa","CustoFixodeLinhadeBasedeTarefa"}),
+		    #"Colunas Renomeadas" = Table.RenameColumns(#"Outras Colunas Removidas",{{"CustodeLinhadeBasedeTarefa", "Valor Contrato"}, {"CustoFixodeLinhadeBasedeTarefa", "Valor Aditivos"}})
+		in
+		    #"Colunas Renomeadas"
+	lineageTag: 8e51898f-545b-4353-a17b-69385db87471
+	queryGroup: 'PWA_PROMORAR\MODELO_PWA\OBRA\CONSULTAS AUXILIARES'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression PWA_PROJETOS =
+		let
+		    Fonte = #"DB_PWA",
+		    Projetos_table = Fonte{[Name="Projetos",Signature="table"]}[Data],
+		    #"Consultas Mescladas" = Table.NestedJoin(Projetos_table, {"IddeProjeto"}, #"Projetos_Desconsiderar", {"IddeProjeto"}, "Projetos_Desconsiderar", JoinKind.LeftOuter),
+		    #"Projetos_Desconsiderar Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "Projetos_Desconsiderar", {"IddeProjeto"}, {"Projetos_Desconsiderar.IddeProjeto"}),
+		    #"Linhas Filtradas" = Table.SelectRows(#"Projetos_Desconsiderar Expandido", each ([Projetos_Desconsiderar.IddeProjeto] = null)),
+		    #"Colunas Removidas" = Table.RemoveColumns(#"Linhas Filtradas",{"Projetos_Desconsiderar.IddeProjeto"}),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Colunas Removidas",{"IddeProjeto","IddeProjetoPai", "DuraçãodoProjeto", "VariaçãodaDuraçãodoProjeto", "DatadeTérminodoProjeto", "VariaçãoFinaldoProjeto", "IdentificadorDoProjeto", "DatadeIníciodoProjeto", "TítulodoProjeto", "Componente", "Subcomponente", "Produto", "Fasedaação", "PorcFisicaPlanejadaProj", "PorcFisicaRealizadaProj", "PorcRsobrePdoProj", "PorcDesvioPrazoProj", "ClassificaçãodaAção", "Tarefas", "InformaçõesdeEstágios", "Riscos", "Problemas", "Dependências", "Resultados_Finais", "Atribuições", "LinhasdeBasedeAtribuição", "CustoFixodoProjeto","DescriçãodoProjeto","DuraçãoRealdoProjeto","DatadeInícioRealdoProjeto","DatadeTérminoRealdoProjeto","UrlIntrnadeEspaçodeTrabalhodeProjeto","ÚltimaDataDePublicaçãoDoProjeto"}),
+		    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Outras Colunas Removidas",{{"DatadeInícioRealdoProjeto", type date}, {"DatadeTérminoRealdoProjeto", type date}}),
+		    #"Colunas Removidas1" = Table.RemoveColumns(#"Tipo Alterado1",{"Tarefas", "InformaçõesdeEstágios", "Riscos", "Problemas", "Dependências", "Resultados_Finais", "Atribuições", "LinhasdeBasedeAtribuição"}),
+		    #"Consultas Mescladas1" = Table.NestedJoin(#"Colunas Removidas1", {"IddeProjeto"}, #"PWA_LB_PROJETO", {"IddeProjeto"}, "PWA_LB_PROJETO", JoinKind.LeftOuter),
+		    #"PWA_LB_PROJETO Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas1", "PWA_LB_PROJETO", {"NúmerodeLinhadeBase", "DuraçãodeLinhadeBasedeProjeto", "DatadeTérminodeLinhadeBasedeProjeto", "DatadeIníciodeLinhadeBasedeProjeto"}, {"NúmerodeLinhadeBase", "DuraçãodeLinhadeBasedeProjeto", "DatadeTérminodeLinhadeBasedeProjeto", "DatadeIníciodeLinhadeBasedeProjeto"}),
+		    #"Colunas Reordenadas" = Table.ReorderColumns(#"PWA_LB_PROJETO Expandido",{"Componente", "Subcomponente", "Produto", "Fasedaação", "IddeProjetoPai", "IddeProjeto", "TítulodoProjeto", "NúmerodeLinhadeBase", "DuraçãodeLinhadeBasedeProjeto", "DatadeIníciodeLinhadeBasedeProjeto", "DatadeTérminodeLinhadeBasedeProjeto", "DuraçãodoProjeto", "DatadeIníciodoProjeto", "DatadeTérminodoProjeto", "VariaçãodaDuraçãodoProjeto", "VariaçãoFinaldoProjeto", "PorcFisicaPlanejadaProj", "PorcFisicaRealizadaProj", "PorcRsobrePdoProj", "PorcDesvioPrazoProj", "ClassificaçãodaAção", "IdentificadorDoProjeto"}),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Reordenadas",{{"DatadeIníciodeLinhadeBasedeProjeto", type date}, {"DatadeTérminodeLinhadeBasedeProjeto", type date}, {"DatadeIníciodoProjeto", type date}, {"DatadeTérminodoProjeto", type date}}),
+		    #"Coluna Duplicada" = Table.DuplicateColumn(#"Tipo Alterado", "TítulodoProjeto", "TítulodoProjeto - Copiar"),
+		    #"Dividir Coluna por Delimitador" = Table.SplitColumn(#"Coluna Duplicada", "TítulodoProjeto - Copiar", Splitter.SplitTextByEachDelimiter({" - "}, QuoteStyle.Csv, false), {"TítulodoProjeto - Copiar.1", "TítulodoProjeto - Copiar.2"}),
+		    #"Colunas Removidas2" = Table.RemoveColumns(#"Dividir Coluna por Delimitador",{"TítulodoProjeto - Copiar.2"}),
+		    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas2",{{"TítulodoProjeto - Copiar.1", "Tipo_Proj"}}),
+		    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"ÚltimaDataDePublicaçãoDoProjeto", type date}})
+		in
+		    #"Tipo Alterado2"
+	lineageTag: dee3a7eb-0cb9-4e04-a245-e8ab275f73d1
+	queryGroup: PWA_PROMORAR\FONTE_PWA
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression De_Para_Geometria_PWA =
+		let
+		    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("bY5LasMwFEW3IjxqIQLJsWtr2M+kUGgIbScmgyfpKahYlpHTUrKdDrqALMEbq53WjhMMGume+84tiug2BFTWYBMtomcZgFAyfpF77z4qq0Ej0Z7coesgBTxPkCM1UgmKhnMqpQbKGE9TneQiYTzaLIror3zW/Re8BgmV3UP70377WUkMKDHjGeVC6RkJ3LBkkNQlfnnStUvYYyBvtoT+0ApqLE/OKfg0C/Ilz0XKTWdSODrV6FSGxUfn+fzLM/3rqRUG00UOq53v82A9ecF3W9v2cJr1EGALW3RkPYnJVZ4yd91RAjMFJo1pDpNNctgkGGfLo22NDYZP2LWHztOQRydtsBJtgGHS5hc=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [NomedaObra_Geometria = _t, NomedaObra_PWA = _t, idproj = _t]),
+		    #"Índice Adicionado" = Table.AddIndexColumn(Fonte, "Índice", 0, 1, Int64.Type),
+		    #"Personalização Adicionada" = Table.AddColumn(#"Índice Adicionado", "idproj_", each if [idproj] = "" then [Índice] else [idproj]),
+		    #"Colunas Reordenadas" = Table.ReorderColumns(#"Personalização Adicionada",{"NomedaObra_Geometria", "NomedaObra_PWA", "idproj", "idproj_", "Índice"}),
+		    #"Colunas Removidas" = Table.RemoveColumns(#"Colunas Reordenadas",{"idproj"}),
+		    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas",{{"idproj_", "idproj"}}),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"idproj", type text}})
+		in
+		    #"Tipo Alterado"
+	lineageTag: 3e22b9bf-7e77-4f6f-8980-3938ad4bb9fc
+	queryGroup: PWA_PROMORAR\MODELO_PWA\OBRA\GEOMETRIA
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression Info_Extras_Obras =
+		let
+		    Fonte = Excel.Workbook(Web.Contents("https://tpfecombr.sharepoint.com/sites/PMRecife-GerenciamnetoPROMORAR/Shared%20Documents/General/Em%20Elabora%C3%A7%C3%A3o%20Colaborativa/Plug/DB_PWA_PROMORAR/Cadastro_Info_Extras_Contratos_ProMorar.xlsx"), null, true),
+		    Info_Extras_Obras_Table = Fonte{[Item="Info_Extras_Obras",Kind="Table"]}[Data],
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Info_Extras_Obras_Table,{{"IddeProjeto", type text}, {"Contrato", type text}, {"TítulodoProjeto", type text}, {"TítulodoProjeto_Tratado", type text}, {"Link_Bloco_de_Notas", type text}})
+		in
+		    #"Tipo Alterado"
+	lineageTag: 475be972-c58d-4172-9fdb-53316d393d41
+	queryGroup: 'PWA_PROMORAR\MODELO_PWA\OBRA\CONSULTAS AUXILIARES'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Localizacao_Obras (2)' =
+		let
+		    Fonte = Csv.Document(Web.Contents("https://tpfecombr.sharepoint.com/sites/DesenvolvimentodeSistemas/Documentos%20Compartilhados/General/06%20PLUG%20Flex/Memoria/Produtos/PROMORAR/02_M%C3%B3dulos/04_BI/Geometria/Localizacao_Obras.csv"),[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+		    #"Consultas Mescladas" = Table.NestedJoin(#"Cabeçalhos Promovidos", {"NomedaObra"}, De_Para_Geometria_PWA, {"NomedaObra_Geometria"}, "De_Para_Geometria_PWA", JoinKind.LeftOuter),
+		    #"De_Para_Geometria_PWA Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "De_Para_Geometria_PWA", {"NomedaObra_PWA", "idproj"}, {"NomedaObra_PWA", "idproj"}),
+		    #"Valor Substituído" = Table.ReplaceValue(#"De_Para_Geometria_PWA Expandido","",null,Replacer.ReplaceValue,{"NomedaObra_PWA"}),
+		    #"Coluna Duplicada" = Table.DuplicateColumn(#"Valor Substituído", "NomedaObra_PWA", "NomedaObra_PWA - Copiar"),
+		    #"Dividir Coluna por Delimitador" = Table.SplitColumn(#"Coluna Duplicada", "NomedaObra_PWA - Copiar", Splitter.SplitTextByDelimiter(" - ", QuoteStyle.Csv), {"NomedaObra_PWA - Copiar.1", "NomedaObra_PWA - Copiar.2"}),
+		    #"Colunas Removidas" = Table.RemoveColumns(#"Dividir Coluna por Delimitador",{"NomedaObra_PWA - Copiar.1"}),
+		    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas",{{"NomedaObra_PWA - Copiar.2", "NomedaObra_PWA_Tratado"}})
+		in
+		    #"Colunas Renomeadas"
+	lineageTag: 11ab2a57-1bea-4b02-8ce9-b4313e36fa64
+	queryGroup: PWA_PROMORAR\MODELO_PWA\OBRA\GEOMETRIA
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression PWA_BACKLOG_TAREFAS =
+		let
+		    Fonte = DB_PWA,
+		    Tarefas_table = Fonte{[Name="Tarefas",Signature="table"]}[Data],
+		    #"Colunas Removidas" = Table.RemoveColumns(Tarefas_table,{"Atribuições", "LinhasdeBasedeAtribuições", "DadosDivididosemFasesdeLinhadeBasedeAtribuiçãos", "LinhasdeBase", "ConjuntodeDadosDivididoemFasesdeLinhasdeBase", "Problemas", "Projeto", "Riscos", "InformaçõesDivididasemFases"}),
+		    #"Colunas Reordenadas" = Table.ReorderColumns(#"Colunas Removidas",{"IddeProjeto", "NomedoProjeto", "IddeTarefa", "IddeTarefaPai", "NomedeTarefaPai", "CustoRealdaTarefa", "DuraçãoRealdaTarefa", "DatadeTérminoRealdaTarefa", "CustoFixoRealdaTarefa", "CustoRealdeHorasExtrasdaTarefa", "TrabalhoRealdeHorasExtrasdaTarefa", "CustoRegularRealdaTarefa", "TrabalhoRegularRealdaTarefa", "DatadeInícioRealdaTarefa", "TrabalhoRealdaTarefa", "CRdaTarefa", "VAdaTarefa", "BCWSdaTarefa", "CustodeOrçamentodaTarefa", "TrabalhodeOrçamentodaTarefa", "IDExclusivadoClientedaTarefa", "CustodaTarefa", "VariaçãodeCustodaTarefa", "CPIdaTarefa", "DatadeCriaçãodaTarefa", "ContadordeRevisãoCriadoPelaTarefa", "CVdaTarefa", "CVPdaTarefa", "DataLimitedaTarefa", "DatadeTérminodaEntregadaTarefa", "DatadeIníciodaEntregadaTarefa", "DuraçãodaTarefa", "DuraçãodaTarefaÉEstimada", "CadeiadeDuraçãodaTarefa", "VariaçãodeDuraçãodaTarefa", "EACdaTarefa", "TérminoAntecipadodaTarefa", "InícioAntecipadodaTarefa", "DatadeTérminodaTarefa", "CadeiadaDatadeTérminodaTarefa", "VariaçãodeTérminodaTarefa", "CustoFixodaTarefa", "IddeAtribuiçãodeCustoFixodeTarefa", "MargemdeAtrasoPermitidadaTarefa", "EndereçodoHiperLinkdaTarefa", "NomeAmigáveldoHiperLinkdaTarefa", "SubendereçodoHiperLinkdaTarefa", "TarefaIgnoraCalendáriodoRecurso", "ÍndicedaTarefa", "TarefaEstáAtiva", "TarefaÉCrítica", "TarefaÉControladaPeloEmpenho", "TarefaÉExterna", "TarefaAgendadaManualmente", "TarefaEstáMarcada", "TarefaÉMarco", "TarefaEstáSuperalocada", "TarefaÉResumodoProjeto", "TarefaÉRecorrente", "TarefaÉResumo", "TérminoAtrasadodaTarefa", "InícioAtrasadodaTarefa", "AtrasodoNivelamentodaTarefa", "DatadeModificaçãodaTarefa", "ContadordeRevisãoModificadodaTarefa", "NomedaTarefa", "NíveldaEstruturadeTópicosdaTarefa", "NúmerodaEstruturadeTópicosdaTarefa", "CustodeHorasExtrasdaTarefa", "TrabalhodeHorasExtrasdaTarefa", "PorcentagemdaTarefaConcluída", "TrabalhoPercentualdaTarefaConcluído", "PorcentagemFísicadaTarefaConcluída", "PrioridadedaTarefa", "CustoRegulardaTarefa", "TrabalhoRegulardaTarefa", "CustoRestantedaTarefa", "DuraçãoRestantedaTarefa", "CustoRestantedeHorasExtrasdaTarefa", "TrabalhoRestantedeHorasExtrasdaTarefa", "CustoRegularRestantedaTarefa", "TrabalhoRegularRestantedaTarefa", "TrabalhoRestantedaTarefa", "TrabalhodoPlanodeRecursodaTarefa", "SPIdaTarefa", "DatadeIníciodaTarefa", "CadeiadeDatadeIníciodaTarefa", "VariaçãoInicialdaTarefa", "TaskStatusManagerUID", "VCdaTarefa", "SVPdaTarefa", "TCPIdaTarefa", "MargemdeAtrasoTotaldaTarefa", "VACdaTarefa", "WBSdaTarefa", "TrabalhodaTarefa", "VariaçãodeTrabalhodaTarefa", "Integridade", "StatusdoSinalizador", "Peso", "PorcFisicaPlanejada", "PorcFisicaRealizada", "IndicadorSituacao", "IndicadorTendencia"}),
+		    #"Consultas Mescladas" = Table.NestedJoin(#"Colunas Reordenadas", {"IddeProjeto"}, #"Projetos_Desconsiderar", {"IddeProjeto"}, "Projetos_Desconsiderar", JoinKind.LeftOuter),
+		    #"Projetos_Desconsiderar Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "Projetos_Desconsiderar", {"IddeProjeto"}, {"Projetos_Desconsiderar.IddeProjeto"}),
+		    #"Linhas Filtradas" = Table.SelectRows(#"Projetos_Desconsiderar Expandido", each ([Projetos_Desconsiderar.IddeProjeto] = null)),
+		    #"Colunas Removidas1" = Table.RemoveColumns(#"Linhas Filtradas",{"Projetos_Desconsiderar.IddeProjeto"}),
+		    #"Colunas Reordenadas1" = Table.ReorderColumns(#"Colunas Removidas1",{"IddeProjeto", "NomedoProjeto", "IddeTarefa","NomedaTarefa","IddeTarefaPai", "NomedeTarefaPai", "CustoRealdaTarefa", "DuraçãoRealdaTarefa", "DatadeTérminoRealdaTarefa", "CustoFixoRealdaTarefa", "CustoRealdeHorasExtrasdaTarefa", "TrabalhoRealdeHorasExtrasdaTarefa", "CustoRegularRealdaTarefa", "TrabalhoRegularRealdaTarefa", "DatadeInícioRealdaTarefa", "TrabalhoRealdaTarefa", "CRdaTarefa", "VAdaTarefa", "BCWSdaTarefa", "CustodeOrçamentodaTarefa", "TrabalhodeOrçamentodaTarefa", "IDExclusivadoClientedaTarefa", "CustodaTarefa", "VariaçãodeCustodaTarefa", "CPIdaTarefa", "DatadeCriaçãodaTarefa", "ContadordeRevisãoCriadoPelaTarefa", "CVdaTarefa", "CVPdaTarefa", "DataLimitedaTarefa", "DatadeTérminodaEntregadaTarefa", "DatadeIníciodaEntregadaTarefa", "DuraçãodaTarefa", "DuraçãodaTarefaÉEstimada", "CadeiadeDuraçãodaTarefa", "VariaçãodeDuraçãodaTarefa", "EACdaTarefa", "TérminoAntecipadodaTarefa", "InícioAntecipadodaTarefa", "DatadeTérminodaTarefa", "CadeiadaDatadeTérminodaTarefa", "VariaçãodeTérminodaTarefa", "CustoFixodaTarefa", "IddeAtribuiçãodeCustoFixodeTarefa", "MargemdeAtrasoPermitidadaTarefa", "EndereçodoHiperLinkdaTarefa", "NomeAmigáveldoHiperLinkdaTarefa", "SubendereçodoHiperLinkdaTarefa", "TarefaIgnoraCalendáriodoRecurso", "ÍndicedaTarefa", "TarefaEstáAtiva", "TarefaÉCrítica", "TarefaÉControladaPeloEmpenho", "TarefaÉExterna", "TarefaAgendadaManualmente", "TarefaEstáMarcada", "TarefaÉMarco", "TarefaEstáSuperalocada", "TarefaÉResumodoProjeto", "TarefaÉRecorrente", "TarefaÉResumo", "TérminoAtrasadodaTarefa", "InícioAtrasadodaTarefa", "AtrasodoNivelamentodaTarefa", "DatadeModificaçãodaTarefa", "ContadordeRevisãoModificadodaTarefa", "NíveldaEstruturadeTópicosdaTarefa", "NúmerodaEstruturadeTópicosdaTarefa", "CustodeHorasExtrasdaTarefa", "TrabalhodeHorasExtrasdaTarefa", "PorcentagemdaTarefaConcluída", "TrabalhoPercentualdaTarefaConcluído", "PorcentagemFísicadaTarefaConcluída", "PrioridadedaTarefa", "CustoRegulardaTarefa", "TrabalhoRegulardaTarefa", "CustoRestantedaTarefa", "DuraçãoRestantedaTarefa", "CustoRestantedeHorasExtrasdaTarefa", "TrabalhoRestantedeHorasExtrasdaTarefa", "CustoRegularRestantedaTarefa", "TrabalhoRegularRestantedaTarefa", "TrabalhoRestantedaTarefa", "TrabalhodoPlanodeRecursodaTarefa", "SPIdaTarefa", "DatadeIníciodaTarefa", "CadeiadeDatadeIníciodaTarefa", "VariaçãoInicialdaTarefa", "TaskStatusManagerUID", "VCdaTarefa", "SVPdaTarefa", "TCPIdaTarefa", "MargemdeAtrasoTotaldaTarefa", "VACdaTarefa", "WBSdaTarefa", "TrabalhodaTarefa", "VariaçãodeTrabalhodaTarefa", "Integridade", "StatusdoSinalizador", "Peso", "PorcFisicaPlanejada", "PorcFisicaRealizada", "IndicadorSituacao", "IndicadorTendencia"}),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Colunas Reordenadas1",{"IddeProjeto", "NomedoProjeto", "IddeTarefa", "NomedaTarefa", "IddeTarefaPai", "NomedeTarefaPai", "DuraçãodaTarefa", "DatadeTérminodaTarefa", "ÍndicedaTarefa", "TarefaÉResumo", "TarefaÉResumodoProjeto", "TarefaÉMarco", "TarefaÉExterna", "TarefaÉCrítica", "TarefaEstáAtiva", "NíveldaEstruturadeTópicosdaTarefa", "DatadeInícioRealdaTarefa",  "DatadeTérminoRealdaTarefa", "DuraçãoRealdaTarefa","NúmerodaEstruturadeTópicosdaTarefa", "DatadeIníciodaTarefa", "WBSdaTarefa", "Peso", "PorcFisicaPlanejada", "PorcFisicaRealizada", "VariaçãodeDuraçãodaTarefa", "VariaçãodeTérminodaTarefa"}),
+		    #"Consultas Mescladas1" = Table.NestedJoin(#"Outras Colunas Removidas", {"IddeTarefa"}, #"PWA_LB_TAREFA", {"IddeTarefa"}, "PWA_LB_TAREFA", JoinKind.LeftOuter),
+		    #"PWA_LB_TAREFA Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas1", "PWA_LB_TAREFA", {"NúmerodeLinhadeBase", "DuraçãodeLinhadeBasedeTarefa", "DatadeTérminodeLinhadeBasedeTarefa", "DatadeIníciodeLinhadeBasedeTarefa", "Valor Contrato", "Valor Aditivos"}, {"NúmerodeLinhadeBase", "DuraçãodeLinhadeBasedeTarefa", "DatadeTérminodeLinhadeBasedeTarefa", "DatadeIníciodeLinhadeBasedeTarefa", "Valor Contrato", "Valor Aditivos"}),
+		    #"Colunas Reordenadas2" = Table.ReorderColumns(#"PWA_LB_TAREFA Expandido",{"IddeProjeto", "NomedoProjeto", "IddeTarefa", "NomedaTarefa", "IddeTarefaPai", "NomedeTarefaPai", "NúmerodeLinhadeBase", "DuraçãodeLinhadeBasedeTarefa", "DatadeTérminodeLinhadeBasedeTarefa", "DatadeIníciodeLinhadeBasedeTarefa", "DuraçãodaTarefa", "DatadeIníciodaTarefa", "DatadeTérminodaTarefa", "ÍndicedaTarefa", "TarefaÉResumo", "TarefaÉResumodoProjeto", "TarefaÉMarco", "TarefaÉExterna", "TarefaÉCrítica", "TarefaEstáAtiva", "NíveldaEstruturadeTópicosdaTarefa", "NúmerodaEstruturadeTópicosdaTarefa", "WBSdaTarefa", "Peso", "PorcFisicaPlanejada", "PorcFisicaRealizada", "VariaçãodeDuraçãodaTarefa", "VariaçãodeTérminodaTarefa"}),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Reordenadas2",{{"DatadeTérminodeLinhadeBasedeTarefa", type date}, {"DatadeIníciodeLinhadeBasedeTarefa", type date}}),
+		    #"Colunas Reordenadas3" = Table.ReorderColumns(#"Tipo Alterado",{"IddeProjeto", "NomedoProjeto", "IddeTarefa", "NomedaTarefa", "IddeTarefaPai", "NomedeTarefaPai", "NúmerodeLinhadeBase", "DuraçãodeLinhadeBasedeTarefa", "DatadeIníciodeLinhadeBasedeTarefa", "DatadeTérminodeLinhadeBasedeTarefa", "DuraçãodaTarefa", "DatadeIníciodaTarefa", "DatadeTérminodaTarefa", "ÍndicedaTarefa", "TarefaÉResumo", "TarefaÉResumodoProjeto", "TarefaÉMarco", "TarefaÉExterna", "TarefaÉCrítica", "TarefaEstáAtiva", "NíveldaEstruturadeTópicosdaTarefa", "NúmerodaEstruturadeTópicosdaTarefa", "WBSdaTarefa", "Peso", "PorcFisicaPlanejada", "PorcFisicaRealizada", "VariaçãodeDuraçãodaTarefa", "VariaçãodeTérminodaTarefa"}),
+		    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Reordenadas3",{{"DatadeIníciodaTarefa", type date}, {"DatadeTérminodaTarefa", type date}}),
+		    #"Consultas Mescladas2" = Table.NestedJoin(#"Tipo Alterado1", {"IddeProjeto"}, PWA_ELEGIBILIDADE, {"IddeProjeto"}, "PWA_ELEGIBILIDADE", JoinKind.LeftOuter),
+		    #"PWA_ELEGIBILIDADE Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas2", "PWA_ELEGIBILIDADE", {"IddeProjeto"}, {"PWA_ELEGIBILIDADE.IddeProjeto"}),
+		    #"Linhas Filtradas1" = Table.SelectRows(#"PWA_ELEGIBILIDADE Expandido", each ([PWA_ELEGIBILIDADE.IddeProjeto] <> null)),
+		    #"Coluna Duplicada" = Table.DuplicateColumn(#"Linhas Filtradas1", "NomedoProjeto", "NomedoProjeto - Copiar"),
+		    #"Dividir Coluna por Delimitador" = Table.SplitColumn(#"Coluna Duplicada", "NomedoProjeto - Copiar", Splitter.SplitTextByEachDelimiter({" - "}, QuoteStyle.Csv, false), {"NomedoProjeto - Copiar.1", "NomedoProjeto - Copiar.2"}),
+		    #"Colunas Renomeadas" = Table.RenameColumns(#"Dividir Coluna por Delimitador",{{"NomedoProjeto - Copiar.2", "NomedoProjeto_Tratado"}, {"NomedoProjeto - Copiar.1", "Tipo_Proj"}}),
+		    #"Linhas Filtradas2" = Table.SelectRows(#"Colunas Renomeadas", each ([Tipo_Proj] = "Backlog"))
+		in
+		    #"Linhas Filtradas2"
+	lineageTag: 7c91bf02-01bf-4977-ab51-1fe4156a0699
+	queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression PWA_BACKLOG_TAREFAS_N1 =
+		let
+		    Fonte = PWA_BACKLOG_TAREFAS,
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([NíveldaEstruturadeTópicosdaTarefa] = 1)),
+		    #"Valor Substituído" = Table.ReplaceValue(#"Linhas Filtradas",null,0,Replacer.ReplaceValue,{"PorcFisicaRealizada"}),
+		    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído",null,0,Replacer.ReplaceValue,{"PorcFisicaPlanejada"}),
+		    #"Coluna Duplicada" = Table.DuplicateColumn(#"Valor Substituído1", "DatadeIníciodaTarefa", "DatadeIníciodaTarefa - Copiar"),
+		    #"Coluna Duplicada1" = Table.DuplicateColumn(#"Coluna Duplicada", "DatadeTérminodaTarefa", "DatadeTérminodaTarefa - Copiar"),
+		    #"Colunas Renomeadas" = Table.RenameColumns(#"Coluna Duplicada1",{{"DatadeIníciodaTarefa - Copiar", "DatadeIníciodaTarefa_aux"}, {"DatadeTérminodaTarefa - Copiar", "DatadeTérminodaTarefa_aux"}}),
+		    #"Colunas Removidas" = Table.RemoveColumns(#"Colunas Renomeadas",{"DuraçãodeLinhadeBasedeTarefa", "DatadeIníciodeLinhadeBasedeTarefa", "DatadeTérminodeLinhadeBasedeTarefa", "DuraçãodaTarefa", "DatadeIníciodaTarefa", "DatadeTérminodaTarefa", "DatadeInícioRealdaTarefa", "DatadeTérminoRealdaTarefa", "DuraçãoRealdaTarefa"})
+		in
+		    #"Colunas Removidas"
+	lineageTag: 87e3ca46-a6e6-4bf7-97f5-0747d03d91fb
+	queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression Info_Extras_Ações =
+		let
+		    Fonte = Excel.Workbook(Web.Contents("https://tpfecombr.sharepoint.com/sites/PMRecife-GerenciamnetoPROMORAR/Shared%20Documents/General/Em%20Elabora%C3%A7%C3%A3o%20Colaborativa/Plug/DB_PWA_PROMORAR/Cadastro_Info_Extras_Contratos_ProMorar.xlsx"), null, true),
+		    Info_Extras_Ações_Table = Fonte{[Item="Info_Extras_Ações",Kind="Table"]}[Data],
+		    #"Erros Substituídos" = Table.ReplaceErrorValues(Info_Extras_Ações_Table, {{"TítulodoProjeto", null}}),
+		    #"Valor Substituído" = Table.ReplaceValue(#"Erros Substituídos",null,0,Replacer.ReplaceValue,{"AçãoUrgente"}),
+		    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído",null,0,Replacer.ReplaceValue,{"AçãoPrioritária"}),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Valor Substituído1",{{"Indice", Int64.Type}, {"auxiliar", Int64.Type}, {"TítulodoProjeto", type text}, {"Localização", type text}, {"AçãoUrgente", Int64.Type}, {"AçãoPrioritária", type number}, {"Projetista", type text}, {"Comunidade", Int64.Type}, {"Prioridade", Int64.Type}}),
+		    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([TítulodoProjeto] <> null)),
+		    #"Colunas Renomeadas" = Table.RenameColumns(#"Linhas Filtradas",{{"AçãoUrgente", "Ação Urgente"}, {"AçãoPrioritária", "Ação Prioritária"}}),
+		    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"OS do Prefeito", type date}})
+		in
+		    #"Tipo Alterado1"
+	lineageTag: 9fcdccda-896a-439e-a7de-2b36a16e8abb
+	queryGroup: 'PWA_PROMORAR\MODELO_PWA\OBRA\CONSULTAS AUXILIARES'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression PWA_ELEGIBILIDADE_TAREFAS_N1_etapa_obra =
+		let
+		    Fonte = OData.Feed("https://tpfecombr.sharepoint.com/sites/pwad/_api/Projectdata/", null, [Implementation="2.0"]),
+		    #"Linhas Filtradas0" = Table.SelectRows(Fonte, each ([Name] = "Tarefas")),
+		    Tarefas_table = #"Linhas Filtradas0"{[Name="Tarefas",Signature="table"]}[Data],
+		    #"Linhas Filtradas" = Table.SelectRows(Tarefas_table, each ([NíveldaEstruturadeTópicosdaTarefa] = 1)),
+		    #"Valor Substituído" = Table.ReplaceValue(#"Linhas Filtradas",null,0,Replacer.ReplaceValue,{"PorcFisicaRealizada"}),
+		    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído",null,0,Replacer.ReplaceValue,{"PorcFisicaPlanejada"}),
+		    #"Personalização Adicionada3" = Table.AddColumn(#"Valor Substituído1", "É Obra", each if [NomedaTarefa] = "8. Execução da Obra" and [DatadeInícioRealdaTarefa] <> null then 1 else 0),
+		    #"Linhas Filtradas1" = Table.SelectRows(#"Personalização Adicionada3", each ([É Obra] = 1)),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas1",{"IddeProjeto", "NomedoProjeto", "É Obra"}),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Outras Colunas Removidas",{{"É Obra", type text}})
+		in
+		    #"Tipo Alterado"
+	lineageTag: 3995c501-5e93-468e-ad7b-9e5ef7319ffc
+	queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression Parâmetro1 = #"Arquivo de Amostra" meta [IsParameterQuery=true, BinaryIdentifier=#"Arquivo de Amostra", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 49f6dd39-70b5-48c0-86f0-79d3ab7632f4
+	queryGroup: 'PWA_PROMORAR\MODELO_PWA\OBRA\CONSULTAS AUXILIARES\Transformar Arquivo de PWA_Planejado_Financeiro\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transformar o Arquivo de Exemplo' =
+		let
+		    Fonte = Excel.Workbook(Parâmetro1, null, true),
+		    PLAN_FIN_DB_Table = Fonte{[Item="PLAN_FIN_DB",Kind="Table"]}[Data]
+		in
+		    PLAN_FIN_DB_Table
+	lineageTag: 235e1c87-773e-40c6-ac9d-e126c176f920
+	queryGroup: 'PWA_PROMORAR\MODELO_PWA\OBRA\CONSULTAS AUXILIARES\Transformar Arquivo de PWA_Planejado_Financeiro'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression PWA_Planejado_Financeiro =
+		let
+		    Fonte = PWA_Planejado_Financeiro_,
+		    #"Personalização Adicionada" = Table.AddColumn(Fonte, "Somar", each if Date.From(DateTime.LocalNow()) >= [Data] then 1 else 0),
+		    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"Somar", Int64.Type}})
+		in
+		    #"Tipo Alterado1"
+	lineageTag: de64a205-e539-44e2-8a82-5fbb6ef48ae5
+	queryGroup: 'PWA_PROMORAR\MODELO_PWA\OBRA\CONSULTAS AUXILIARES\Transformar Arquivo de PWA_Planejado_Financeiro'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Arquivo de Amostra' =
+		let
+		    Fonte = SharePoint.Contents("https://tpfecombr.sharepoint.com/sites/DesenvolvimentodeSistemas", [ApiVersion = 15]),
+		    #"Documentos Compartilhados" = Fonte{[Name="Documentos Compartilhados"]}[Content],
+		    General = #"Documentos Compartilhados"{[Name="General"]}[Content],
+		    #"06 PLUG Flex" = General{[Name="06 PLUG Flex"]}[Content],
+		    Memoria = #"06 PLUG Flex"{[Name="Memoria"]}[Content],
+		    Produtos = Memoria{[Name="Produtos"]}[Content],
+		    PROMORAR = Produtos{[Name="PROMORAR"]}[Content],
+		    #"02_Módulos" = PROMORAR{[Name="02_Módulos"]}[Content],
+		    #"04_BI" = #"02_Módulos"{[Name="04_BI"]}[Content],
+		    #"Planejamento Financeiro" = #"04_BI"{[Name="Planejamento Financeiro"]}[Content],
+		    #"Content Expandido" = Table.ExpandTableColumn(#"Planejamento Financeiro", "Content", {"Content", "Name", "Extension", "Date accessed", "Date modified", "Date created", "Attributes", "Folder Path"}, {"Content.Content", "Content.Name", "Content.Extension", "Content.Date accessed", "Content.Date modified", "Content.Date created", "Content.Attributes", "Content.Folder Path"}),
+		    #"Linhas Filtradas" = Table.SelectRows(#"Content Expandido", each ([Content.Extension] = ".xlsx")),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas",{"Content.Content", "Content.Name"}),
+		    #"Colunas Reordenadas" = Table.ReorderColumns(#"Outras Colunas Removidas",{"Content.Name", "Content.Content"}),
+		    Navegação1 = #"Colunas Reordenadas"{0}[Content.Content]
+		in
+		    Navegação1
+	lineageTag: b2038095-d57b-4c89-b571-b6d2c428b59e
+	queryGroup: 'PWA_PROMORAR\MODELO_PWA\OBRA\CONSULTAS AUXILIARES\Transformar Arquivo de PWA_Planejado_Financeiro\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transformar Arquivo' =
+		let
+		    Fonte = (Parâmetro1 as binary) => let
+		    Fonte = Excel.Workbook(Parâmetro1, null, true),
+		    PLAN_FIN_DB_Table = Fonte{[Item="PLAN_FIN_DB",Kind="Table"]}[Data]
+		in
+		    PLAN_FIN_DB_Table
+		in
+		    Fonte
+	lineageTag: 8f1e9cb3-a406-47ce-9f3a-e75b80923604
+	queryGroup: 'PWA_PROMORAR\MODELO_PWA\OBRA\CONSULTAS AUXILIARES\Transformar Arquivo de PWA_Planejado_Financeiro\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Function
+
+expression PWA_Planejado_Financeiro_OBRAS_TAREFAS_N1 =
+		let
+		    Fonte = PWA_Planejado_Financeiro_OBRAS_TAREFAS,
+		    #"Coluna Duplicada" = Table.DuplicateColumn(Fonte, "Id PWA", "Id PWA - Copiar"),
+		    #"Dividir Coluna por Delimitador" = Table.SplitColumn(#"Coluna Duplicada", "Id PWA - Copiar", Splitter.SplitTextByEachDelimiter({"."}, QuoteStyle.Csv, false), {"Id PWA - Copiar.1", "Id PWA - Copiar.2"}),
+		    #"Linhas Filtradas" = Table.SelectRows(#"Dividir Coluna por Delimitador", each ([#"Id PWA - Copiar.2"] = null)),
+		    #"Colunas Removidas" = Table.RemoveColumns(#"Linhas Filtradas",{"Id PWA - Copiar.1", "Id PWA - Copiar.2"})
+		in
+		    #"Colunas Removidas"
+	lineageTag: 10789867-a5f8-4cb1-bf58-6fac1c51d6d1
+	queryGroup: 'PWA_PROMORAR\MODELO_PWA\OBRA\CONSULTAS AUXILIARES\Transformar Arquivo de PWA_Planejado_Financeiro'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression PWA_Planejado_Financeiro_OBRAS =
+		let
+		    Fonte = PWA_Planejado_Financeiro_OBRAS_TAREFAS_N1,
+		    #"Linhas Agrupadas" = Table.Group(Fonte, {"Contrato"}, {{"Valor", each List.Sum([Valor]), type nullable number}})
+		in
+		    #"Linhas Agrupadas"
+	lineageTag: 2d7bb901-8445-4209-b534-32361703413b
+	queryGroup: 'PWA_PROMORAR\MODELO_PWA\OBRA\CONSULTAS AUXILIARES\Transformar Arquivo de PWA_Planejado_Financeiro'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression PWA_Planejado_Financeiro_ =
+		let
+		    Fonte = SharePoint.Contents("https://tpfecombr.sharepoint.com/sites/DesenvolvimentodeSistemas", [ApiVersion = 15]),
+		    #"Documentos Compartilhados" = Fonte{[Name="Documentos Compartilhados"]}[Content],
+		    General = #"Documentos Compartilhados"{[Name="General"]}[Content],
+		    #"06 PLUG Flex" = General{[Name="06 PLUG Flex"]}[Content],
+		    Memoria = #"06 PLUG Flex"{[Name="Memoria"]}[Content],
+		    Produtos = Memoria{[Name="Produtos"]}[Content],
+		    PROMORAR = Produtos{[Name="PROMORAR"]}[Content],
+		    #"02_Módulos" = PROMORAR{[Name="02_Módulos"]}[Content],
+		    #"04_BI" = #"02_Módulos"{[Name="04_BI"]}[Content],
+		    #"Planejamento Financeiro" = #"04_BI"{[Name="Planejamento Financeiro"]}[Content],
+		    #"Content Expandido" = Table.ExpandTableColumn(#"Planejamento Financeiro", "Content", {"Content", "Name", "Extension", "Date accessed", "Date modified", "Date created", "Attributes", "Folder Path"}, {"Content.Content", "Content.Name", "Content.Extension", "Content.Date accessed", "Content.Date modified", "Content.Date created", "Content.Attributes", "Content.Folder Path"}),
+		    #"Linhas Filtradas" = Table.SelectRows(#"Content Expandido", each ([Content.Extension] = ".xlsx")),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas",{"Content.Content", "Content.Name"}),
+		    #"Colunas Reordenadas" = Table.ReorderColumns(#"Outras Colunas Removidas",{"Content.Name", "Content.Content"}),
+		    #"Arquivos Ocultos Filtrados1" = Table.SelectRows(#"Colunas Reordenadas", each [Attributes]?[Hidden]? <> true),
+		    #"Invocar Função Personalizada1" = Table.AddColumn(#"Arquivos Ocultos Filtrados1", "Transformar Arquivo", each #"Transformar Arquivo"([Content.Content])),
+		    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Invocar Função Personalizada1", {"Transformar Arquivo"}),
+		    #"Coluna de Tabela Expandida1" = Table.ExpandTableColumn(#"Outras Colunas Removidas1", "Transformar Arquivo", Table.ColumnNames(#"Transformar Arquivo"(#"Arquivo de Amostra"))),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna de Tabela Expandida1",{{"Contrato", type text}, {"Id", type text}, {"Id PWA", type text}, {"Atividade", type text}, {"Data", type date}, {"Valor", type number}})
+		in
+		    #"Tipo Alterado"
+	lineageTag: c5a7b8d5-d5af-417b-91d0-ed54745f9208
+	queryGroup: 'PWA_PROMORAR\MODELO_PWA\OBRA\CONSULTAS AUXILIARES\Transformar Arquivo de PWA_Planejado_Financeiro'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression PWA_Planejado_Financeiro_Totais =
+		let
+		    Fonte = PWA_Planejado_Financeiro_,
+		    #"Linhas Agrupadas" = Table.Group(Fonte, {"Contrato", "Id PWA", "Id"}, {{"Valor", each List.Sum([Valor]), type nullable number}}),
+		    #"Colunas Reordenadas" = Table.ReorderColumns(#"Linhas Agrupadas",{"Contrato", "Id", "Id PWA", "Valor"})
+		in
+		    #"Colunas Reordenadas"
+	lineageTag: 1bf019f1-c7a8-450a-a9b0-27fc825e6c55
+	queryGroup: 'PWA_PROMORAR\MODELO_PWA\OBRA\CONSULTAS AUXILIARES\Transformar Arquivo de PWA_Planejado_Financeiro'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression PWA_Planejado_Financeiro_OBRAS_TAREFAS =
+		let
+		    Fonte = PWA_Planejado_Financeiro,
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Somar] = 1)),
+		    #"Linhas Agrupadas" = Table.Group(#"Linhas Filtradas", {"Contrato", "Id", "Id PWA"}, {{"Valor", each List.Sum([Valor]), type nullable number}}),
+		    #"Personalização Adicionada" = Table.AddColumn(#"Linhas Agrupadas", "Contrato_Id", each [Contrato] & "-" & [Id]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"Contrato_Id", type text}})
+		in
+		    #"Tipo Alterado"
+	lineageTag: 2f6336f6-91c1-408b-919f-0602cb6438fe
+	queryGroup: 'PWA_PROMORAR\MODELO_PWA\OBRA\CONSULTAS AUXILIARES\Transformar Arquivo de PWA_Planejado_Financeiro'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression Info_Extras_Obras_Definitivo_aux =
+		let
+		    Fonte = Excel.Workbook(Web.Contents("https://tpfecombr.sharepoint.com/sites/PMRecife-GerenciamnetoPROMORAR/Shared%20Documents/General/Em%20Elabora%C3%A7%C3%A3o%20Colaborativa/Plug/DB_PWA_PROMORAR/Cadastro_Info_Extras_Contratos_ProMorar.xlsx"), null, true),
+		    PWA_LISTA_OBRAS_Table = Fonte{[Item="PWA_LISTA_OBRAS",Kind="Table"]}[Data]
+		in
+		    PWA_LISTA_OBRAS_Table
+	lineageTag: 2299b9d1-c2a9-4054-bab5-129a097b9fe8
+	queryGroup: 'PWA_PROMORAR\MODELO_PWA\OBRA\CONSULTAS AUXILIARES'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression Info_Extras_Obras_Definitivo =
+		let
+		    Fonte = Excel.Workbook(Web.Contents("https://tpfecombr.sharepoint.com/sites/PMRecife-GerenciamnetoPROMORAR/Shared%20Documents/General/Em%20Elabora%C3%A7%C3%A3o%20Colaborativa/Plug/DB_PWA_PROMORAR/Cadastro_Info_Extras_Contratos_ProMorar.xlsx"), null, true),
+		    Info_Extras_Obras_Definitivo_Table = Fonte{[Item="Info_Extras_Obras_Definitivo",Kind="Table"]}[Data],
+		    #"Erros Substituídos" = Table.ReplaceErrorValues(Info_Extras_Obras_Definitivo_Table, {{"TítulodoProjeto", null}}),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Erros Substituídos",{{"Indice", Int64.Type}, {"auxiliar", Int64.Type}, {"TítulodoProjeto", type text}, {"Localização", type text}}),
+		    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([TítulodoProjeto] <> null)),
+		    #"Consultas Mescladas" = Table.NestedJoin(#"Linhas Filtradas", {"TítulodoProjeto"}, Info_Extras_Obras_Definitivo_aux, {"TítulodoProjeto"}, "Info_Extras_Obras_Definitivo_aux", JoinKind.LeftOuter),
+		    #"Info_Extras_Obras_Definitivo_aux Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "Info_Extras_Obras_Definitivo_aux", {"IddeProjeto"}, {"IddeProjeto"}),
+		    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Info_Extras_Obras_Definitivo_aux Expandido",{{"IddeProjeto", type text}}),
+		    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado1",{{"LinkDriveImagens", "Link Drive Imagens"}})
+		in
+		    #"Colunas Renomeadas"
+	lineageTag: 1042d4b4-11dd-446f-a085-a43990ce255b
+	queryGroup: 'PWA_PROMORAR\MODELO_PWA\OBRA\CONSULTAS AUXILIARES'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression PWA_ELEGIBILIDADE_TAREFAS_CS_Plan_Replan_BASE =
+		let
+		    // Tabela interna 1: A, B com 3 linhas vazias
+		    TabelaPreCalculo = #table({"IddeProjeto","Data Minima LB Proj","Data Maxima LB Proj","Data Minima Replan Proj","Data Maxima Replan Proj","NomedoProjeto","IddeTarefa","NomedaTarefa","IddeTarefaPai","NomedeTarefaPai","NúmerodeLinhadeBase","ÍndicedaTarefa","TarefaÉResumo","TarefaÉResumodoProjeto","TarefaÉMarco","TarefaÉExterna","TarefaÉCrítica","TarefaEstáAtiva","NíveldaEstruturadeTópicosdaTarefa","NúmerodaEstruturadeTópicosdaTarefa","WBSdaTarefa","Observação","DatadeModificaçãodaTarefa","Peso","VariaçãodeDuraçãodaTarefa","VariaçãodeTérminodaTarefa","Valor Contrato","Valor Aditivos","PWA_ELEGIBILIDADE.IddeProjeto","Tipo_Proj","NomedoProjeto_Tratado","Índice","ÚltimaDataDePublicaçãoDoProjeto","PWA_ELEGIBILIDADE.IdentificadorDoProjeto","Contrato Obra","DuraçãodeLinhadeBasedeTarefa","DatadeIníciodeLinhadeBasedeTarefa","DatadeTérminodeLinhadeBasedeTarefa","DuraçãodaTarefa","DatadeIníciodaTarefa","DatadeTérminodaTarefa","DuraçãoRealdaTarefa","DatadeInícioRealdaTarefa","DatadeTérminoRealdaTarefa","PorcFisicaPlanejada","PorcFisicaRealizada","Lista_Inicio_Termino_LB","Lista_Inicio_Termino","Tabela_Correcao_LB","Tabela_Correcao_Replan"}, {
+		    }),
+		
+		    // Tabela interna 2: C, D com 4 linhas vazias
+		    TabelaPreCalculoAcao = #table({"IddeProjeto","Data Minima LB Proj","Data Maxima LB Proj","Data Minima Replan Proj","Data Maxima Replan Proj","NomedoProjeto","IddeTarefa","NomedaTarefa","IddeTarefaPai","NomedeTarefaPai","NúmerodeLinhadeBase","ÍndicedaTarefa","TarefaÉResumo","TarefaÉResumodoProjeto","TarefaÉMarco","TarefaÉExterna","TarefaÉCrítica","TarefaEstáAtiva","NíveldaEstruturadeTópicosdaTarefa","NúmerodaEstruturadeTópicosdaTarefa","WBSdaTarefa","Observação","DatadeModificaçãodaTarefa","Peso","VariaçãodeDuraçãodaTarefa","VariaçãodeTérminodaTarefa","Valor Contrato","Valor Aditivos","PWA_ELEGIBILIDADE.IddeProjeto","Tipo_Proj","NomedoProjeto_Tratado","Índice","ÚltimaDataDePublicaçãoDoProjeto","PWA_ELEGIBILIDADE.IdentificadorDoProjeto","Contrato Obra","DuraçãodeLinhadeBasedeTarefa","DatadeIníciodeLinhadeBasedeTarefa","DatadeTérminodeLinhadeBasedeTarefa","DuraçãodaTarefa","DatadeIníciodaTarefa","DatadeTérminodaTarefa","DuraçãoRealdaTarefa","DatadeInícioRealdaTarefa","DatadeTérminoRealdaTarefa","PorcFisicaPlanejada","PorcFisicaRealizada","Atributo","Data","Correcao"}, {
+		    }),
+		
+		    // Monta tabela principal com 1 linha e 2 colunas
+		    Resultado = #table(
+		        {"Pre_Calculo", "Pre_Calculo_por_Acao"},
+		        {
+		            {TabelaPreCalculo, TabelaPreCalculoAcao}
+		        }
+		    )
+		in
+		    Resultado
+	lineageTag: ee255acb-b0b4-4ca7-9794-63bae3ae7ffe
+	queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression PWA_ELEGIBILIDADE_TAREFAS_CS_Real_BASE =
+		let
+		    // Tabela interna 1: A, B com 3 linhas vazias
+		    TabelaPreCalculo = #table({"IddeProjeto","Data Minima Replan Proj","Data Maxima Replan Proj","NomedoProjeto","IddeTarefa","NomedaTarefa","IddeTarefaPai","NomedeTarefaPai","NúmerodeLinhadeBase","ÍndicedaTarefa","TarefaÉResumo","TarefaÉResumodoProjeto","TarefaÉMarco","TarefaÉExterna","TarefaÉCrítica","TarefaEstáAtiva","NíveldaEstruturadeTópicosdaTarefa","NúmerodaEstruturadeTópicosdaTarefa","WBSdaTarefa","Observação","DatadeModificaçãodaTarefa","Peso","VariaçãodeDuraçãodaTarefa","VariaçãodeTérminodaTarefa","Valor Contrato","Valor Aditivos","PWA_ELEGIBILIDADE.IddeProjeto","Tipo_Proj","NomedoProjeto_Tratado","Índice","ÚltimaDataDePublicaçãoDoProjeto","PWA_ELEGIBILIDADE.IdentificadorDoProjeto","Contrato Obra","DuraçãodeLinhadeBasedeTarefa","DatadeIníciodeLinhadeBasedeTarefa","DatadeTérminodeLinhadeBasedeTarefa","DuraçãodaTarefa","DatadeIníciodaTarefa","DatadeTérminodaTarefa","DuraçãoRealdaTarefa","DatadeInícioRealdaTarefa","DatadeTérminoRealdaTarefa","PorcFisicaPlanejada","PorcFisicaRealizada","Lista_Inicio_Termino_LB","Lista_Inicio_Termino","Lista_PorcFisicaRealizada","Tabela_Correcao_Real"}, {
+		    }),
+		
+		    // Tabela interna 2: C, D com 4 linhas vazias
+		    TabelaPreCalculoAcao = #table({"IddeProjeto","Data Minima Replan Proj","Data Maxima Replan Proj","NomedoProjeto","IddeTarefa","NomedaTarefa","IddeTarefaPai","NomedeTarefaPai","NúmerodeLinhadeBase","ÍndicedaTarefa","TarefaÉResumo","TarefaÉResumodoProjeto","TarefaÉMarco","TarefaÉExterna","TarefaÉCrítica","TarefaEstáAtiva","NíveldaEstruturadeTópicosdaTarefa","NúmerodaEstruturadeTópicosdaTarefa","WBSdaTarefa","Observação","DatadeModificaçãodaTarefa","Peso","VariaçãodeDuraçãodaTarefa","VariaçãodeTérminodaTarefa","Valor Contrato","Valor Aditivos","PWA_ELEGIBILIDADE.IddeProjeto","Tipo_Proj","NomedoProjeto_Tratado","Índice","ÚltimaDataDePublicaçãoDoProjeto","PWA_ELEGIBILIDADE.IdentificadorDoProjeto","Contrato Obra","DuraçãodeLinhadeBasedeTarefa","DatadeIníciodeLinhadeBasedeTarefa","DatadeTérminodeLinhadeBasedeTarefa","DuraçãodaTarefa","DatadeIníciodaTarefa","DatadeTérminodaTarefa","DuraçãoRealdaTarefa","DatadeInícioRealdaTarefa","DatadeTérminoRealdaTarefa","PorcFisicaPlanejada","PorcFisicaRealizada","Lista_Inicio_Termino_LB","Lista_Inicio_Termino","Lista_PorcFisicaRealizada","Tabela_Correcao_Real","Atributo","Data","Correcao"}, {
+		    }),
+		
+		    // Monta tabela principal com 1 linha e 2 colunas
+		    Resultado = #table(
+		        {"Pre_Calculo", "Pre_Calculo_por_Acao"},
+		        {
+		            {TabelaPreCalculo, TabelaPreCalculoAcao}
+		        }
+		    )
+		in
+		    Resultado
+	lineageTag: 3a2a5f27-60f8-4de7-a454-86eb8d429235
+	queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression ExcelSerialToDate =
+		// Função simples: trata null e textos numéricos, usa só a parte inteira do serial
+		let
+		    ExcelSerialToDate = (serial as nullable any) as nullable date =>
+		        let
+		            // tenta converter para número; se falhar, fica null
+		            s = if serial = null then null else try Number.From(serial) otherwise null,
+		            base = #datetime(1899, 12, 30, 0, 0, 0),
+		            result = if s = null then null else Date.From(base + #duration(Number.RoundDown(s), 0, 0, 0))
+		        in
+		            result
+		in
+		    ExcelSerialToDate
+	lineageTag: 8766bff5-4b4d-4440-846c-4fd48462cb5c
+	queryGroup: FUNCOES
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Function
+
+expression 'Parâmetro - Fonte PEP' = #"Arquivo de Amostra - Fonte PEP" meta [IsParameterQuery=true, BinaryIdentifier=#"Arquivo de Amostra - Fonte PEP", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 2014e0cf-f4b5-4d9e-a8cc-915bcb1c376e
+	queryGroup: 'PEP\Transformar Arquivo de Fonte_PEP\Consultas Auxiliares'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Binary
+
+expression Fonte_PEP =
+		let
+		    Fonte = SharePoint.Contents("https://tpfecombr.sharepoint.com/sites/PMRecife-GerenciamnetoPROMORAR", [ApiVersion = 15]),
+		    #"Shared Documents" = Fonte{[Name="Shared Documents"]}[Content],
+		    General = #"Shared Documents"{[Name="General"]}[Content],
+		    #"Em Elaboração Colaborativa" = General{[Name="Em Elaboração Colaborativa"]}[Content],
+		    Plug = #"Em Elaboração Colaborativa"{[Name="Plug"]}[Content],
+		    PEP = Plug{[Name="PEP"]}[Content],
+		    Atual = PEP{[Name="Atual"]}[Content],
+		    #"Outras Colunas Removidas" = Table.SelectColumns(Atual,{"Content"}),
+		    #"Arquivos Ocultos Filtrados1" = Table.SelectRows(#"Outras Colunas Removidas", each [Attributes]?[Hidden]? <> true),
+		    #"Invocar Função Personalizada1" = Table.AddColumn(#"Arquivos Ocultos Filtrados1", "Transformar Arquivo - Fonte_PEP", each #"Transformar Arquivo - Fonte_PEP"([Content])),
+		    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Invocar Função Personalizada1", {"Transformar Arquivo - Fonte_PEP"}),
+		    #"Coluna de Tabela Expandida1" = Table.ExpandTableColumn(#"Outras Colunas Removidas1", "Transformar Arquivo - Fonte_PEP", Table.ColumnNames(#"Transformar Arquivo - Fonte_PEP"(#"Arquivo de Amostra - Fonte PEP")))
+		in
+		    #"Coluna de Tabela Expandida1"
+	lineageTag: 1166ddf8-5702-4e7c-8ff4-799a15998f63
+	queryGroup: PEP\FONTE_PEP
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression FONTE_FLUXO_BID =
+		let
+		    Fonte = Excel.Workbook(Web.Contents("https://tpfecombr.sharepoint.com/sites/PMRecife-GerenciamnetoPROMORAR/Shared%20Documents/General/Em%20Elabora%C3%A7%C3%A3o%20Colaborativa/Plug/Fluxo%20BID/MODELO%20DO%20POWER%20BI%20(Acomonhamento%20FLUXO%20BID).xlsx"), null, true)
+		in
+		    Fonte
+	lineageTag: c5016dd1-f576-4bbd-99e5-3ebb65308469
+	queryGroup: 'Fluxo BID'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Transformar o Arquivo de Exemplo - Fonte_PEP' =
+		let
+		    Fonte = Excel.Workbook(#"Parâmetro - Fonte PEP", null, true)
+		in
+		    Fonte
+	lineageTag: 7fa99aea-0d85-47f8-9a3c-9a89a4e87b65
+	queryGroup: 'PEP\Transformar Arquivo de Fonte_PEP'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 'Arquivo de Amostra - Fonte PEP' =
+		let
+		    Fonte = SharePoint.Contents("https://tpfecombr.sharepoint.com/sites/PMRecife-GerenciamnetoPROMORAR", [ApiVersion = 15]),
+		    #"Shared Documents" = Fonte{[Name="Shared Documents"]}[Content],
+		    General = #"Shared Documents"{[Name="General"]}[Content],
+		    #"Em Elaboração Colaborativa" = General{[Name="Em Elaboração Colaborativa"]}[Content],
+		    Plug = #"Em Elaboração Colaborativa"{[Name="Plug"]}[Content],
+		    PEP = Plug{[Name="PEP"]}[Content],
+		    Atual = PEP{[Name="Atual"]}[Content],
+		    #"Outras Colunas Removidas" = Table.SelectColumns(Atual,{"Content"}),
+		    Navegação1 = #"Outras Colunas Removidas"{0}[Content]
+		in
+		    Navegação1
+	lineageTag: 9d9d5541-1db8-4ae3-af9c-a1d806f06bd7
+	queryGroup: 'PEP\Transformar Arquivo de Fonte_PEP\Consultas Auxiliares'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transformar Arquivo - Fonte_PEP' =
+		let
+		    Fonte = (#"Parâmetro - Fonte PEP" as binary) => let
+		    Fonte = Excel.Workbook(#"Parâmetro - Fonte PEP", null, true)
+		in
+		    Fonte
+		in
+		    Fonte
+	lineageTag: 6d30f2f5-472d-4513-868d-3918c0e62379
+	queryGroup: 'PEP\Transformar Arquivo de Fonte_PEP\Consultas Auxiliares'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+
+expression FONTE_Tabela_CadastroComponente =
+		let
+		    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("rZFNasNADEavIrx2wvjnAqGLdhaBEnA2xgulM00H4pki25tcp4sexBeLFNKmFdSrLj++x5OE2jYrsjx7SP17ij6OHoxkU0BDB4zhjPPn/JHAcnUkdKhhWC2Qdv1n2eVtViqZZFMy9Eroh5GmcSIE8kM4BSE0zrOXWMvjVb+797JApYySTQXb5Dzdl3ZpgBDF0TPGwXk4slO6Sc5D8PCGhzDiS0gRTwDay5v+i9TKTdtEzv82WWV6vJmaL9PTD9P19FqtKNnUsHF9iIFl33J4psQv6/Xna75pmbb79SLRdRc=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [IdComponente = _t, Componente = _t, #"Nome do Componente" = _t, #"Componente Lista" = _t, #"Componente PWA" = _t]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"IdComponente", Int64.Type}})
+		in
+		    #"Tipo Alterado"
+	lineageTag: 8cade375-912c-4a11-8ea6-f2f9c11bed17
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression FONTE_Tabela_CadastroSubcomponente =
+		let
+		    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("rVXBbtswDP0Vwud0SGSv247D0HYrEKDY1lOQA2OrqQpbdGXZKPY1G3bYaaf8wfxjo2ItxRAmLYxeLFjke3rko+XFIpklk+RLu8qpqslq6zVMZ6+mYXe7wrVboTXfsP/V/yT4xAlrhwXKKDg5kv9/xOwiy8kiUSKfiioUfNbYNLyPFT8ICg3nWPW/S4ONjGQlxzH70ZtdNChKRd40Kkphrstbco/oil8KBoMGp9dtiW5X6k1rC9P/cEbuWspax7KNw4X6MlFLFuvL2DmTG/SmY7IaHULg54Z1VHZmOK/pN7mhk9pR0XIiyYxc3TiuMahQ2et9HSpOdFhhjjnnO21xrSsoqAFn+PFV35na9JsJzOmBfL/hHl6a+5Z7JhMG28ZQPQESMKGqU1GEilUp+EC8ZwereRDObE6Nl74ONXwdh/MPRYKKN/t8aextWOGcnMdS59GfUJyxjXft9r0JfHWJVt/FkW3DnUBc6i2ujEc202Ipn8GaX4r9ZXhCP96KWlXsh+LJpy5+f+z1lSO+8iqe54+PREbwKB08ei76eXlB77v9s7LoXyb5h3B9cSVjBD/+Zcv74fzZVCRTUYCCC9347eAR1LGOP99lDAs4lC3sD8cLf7ss3uphhfdtYTzxHclmY4f8NxjaKsNYwRHAgVCyXP4F", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [IdSubcomponente = _t, Subcomponente = _t, #"Nome do Subcomponente" = _t, #"Subcomponente Lista" = _t, #"Subcomponente PWA" = _t]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"IdSubcomponente", Int64.Type}})
+		in
+		    #"Tipo Alterado"
+	lineageTag: 140952dd-9841-4fcb-a7ec-d9392c8a6260
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression FONTE_Tabela_CadastroProduto =
+		let
+		    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("xVhNbxs3EP0rA58S1AasD0vW0XGCWICNGHF6MnygdimZwS655e7q0Fv/SYMeihbIsZde94/1zZCWVq6MSJCUXARJHL6ZeTMcvt37+6PO0fHRxdub8EkXaW6sKSuvmj+bPxyljm69m3mVq2hxsrPNw/H9UReWt6ed8EnNb14rqv1EWfOrShkG1mldOcLqydr19QuM3ZPl4KFL736pTaFybStXUukSo0xJibOIrW6+pvjT1eT11Plc8S9NOidX6Bh5O5QuPO4Bbi84nGhf0EK6PbqotE1NRATf4H6iskdHn5q/EmsSF9xkQFUZswUzq9hpXluTqlRjmyZjK+11Wepo3iagx5U9nJuD4jNhZ+Il0NanO5fVIPOfsCF3XqVG0QwUp8ArnKcitiyKMQVaYthZ83tJU5U3XzODBUUlVnKOBs5sxXvblPWR0kEdHdgD0zYQP4G8M7oJ6CXlGmXxzxM+QzgvmLy4xk6GYhFcDehKJ5XyIZ3L8R1imtWZ8qHebXcDQH7TeAMrDuFcbEMgQxpzB821jbyiv4pMc18KSKG8QpMlWV3KfNM0a/622juc1NTMtS+lFxddukrSEPEcAv8wwMzNSOADQ+f0YWoSw6cOhokqVGKqOOifwReSsZmrsJDX2SMfyzYX5wh5H3j7AeJcO6eCF1Ie0W2mrBDVRlLP4HFu1oGnwHcF+ixYXb9/82l88VM7/RGiPoyHQ0ELRXJ1B6I6p2g50K54kzCv88JrjHGdOm/K3NHnGv1oMhnMOTxXiymuCmdkSKFNObgKQMWTaNBUYIQ7rFqN6VXSK+BWim9DmGLX6xaTCOPkxwbygyOQuojsidXp0B0kmM4Vb79RCYjy2qoZlxszQfGIX5mmHdZUm+7Z3FgCE5kSw+vSh4kP/KDbKh27kPVPJXMrZKxt4krOce0Q7bCM2gVnNwBJSqRETK23JRZXWS9VIBXNv5OM9c2Suna2va2D3dDBgZCFH9EMkaV+u1ne67KKqG9Fwv3MGt6Vx3SlJphLiXGWFbGGtMF3lU8MX2D4xyxus1V++qvduD8HmyJvByz0iNqJJJ3RZe1Lgb18PpzfjG+WcredNAuqLbZtZS8RihiKcQ7iZXLtEkwr2IeEF+0xXkjuuzDQXt1eX43vXrOK/wjFOcUlVNVrshgs7qm9Qe8dU9gQ+RM5Ga7rCUxBZ00FWRsOBpY+mhKnhi4zkzdfMNL5qUZP8XC8ysFwfZNtD7gnJMlXFFDMeiH6/i+t+JEj6ifC8AevT49jVfPFs9YH+7iu5k+zBJpzeYh8iCJZRtHmpSXqvo/j7+xRXoYEGRXYHrWLxwPYu0yHVxzuxeE3Wq35t7ZtZS8RiqAIcXZPF69y8DRhMheayVg3X46Sx9ZZa6O1a9tlubQj1M4YDw//AQ==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [IdProduto = _t, Produto = _t, #"Nome do Produto" = _t, #"Produto Lista" = _t, #"Produto PWA" = _t]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"IdProduto", Int64.Type}})
+		in
+		    #"Tipo Alterado"
+	lineageTag: 9f4db0f7-dee8-4f2a-bb2a-10e050d2183a
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression FONTE_Tabela_Explicacao_Status_Etapa =
+		let
+		    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("nVhLj9s2EP4rxJ4SwGhjeZ9HtdkECxSVW/eQNsiBlpiAgSQaehhBf023PSx66KnopVf9sQxJPUiKpKgFjPVa/IbzzXBe1Pv3F/uKfSYNu9hc7HHKGoIygvpnNTrhCqMfaEob3D11fzH0PSvTvO3+yYSAhK2WS2B9EDlpIrki8pFR9JGWOKe/44x9A3Lbiw+btYRJgXCZ4YKUzUrKhmQYaVI33aMmyolHJvH7RDFNoWU+B6U5LhnXSb6QtJVKMlwjdqzg79xHO0PVfcF9X7OcZj3FjCHQMyn1IJbU2629NCi8GQhihFE6U8Wq7sk8nzUiifLT4pCrEIfYOCwDNc12X1yv8kU9RZbwd0PPrA71iks4sS6ApypcKL6qOd2bubPWklwj4qDGXWkkICd3uy6u4ElK6IqoUgQSQaIF5hvEBo4DoMU5Yq3y/Ng91jRldpfeBbjUwnUJ9jyGDs9uXxkkf+SohxIKm1afzMcxIg0+YaWOonIo3VTCsNhfVu77nHyiR8pNAonvHl5zd2jPgH8GYqwEwdkiCHjRvzAeafDBJfkyRjgGH5yxiEGSM77JBp0gb/8uUFtwLxWYjiIVScmRTGLS86oeYU4UaM7Y9QKM0bChpgg2Ozcbfs7dY05raFsYEQ0y7GGlFigYK7CJ7QBw1MTtpZPwUoUbFPC26yT/nE3iJSApz5QhLO3SuowMiSvfITzXknDRdfwd53LttMFM/BnGUxl0rL0+yL4TTzmnTXf6uJWI0UMbKBXBFVLuic41XG1vV/M0pshgpsHTp28S295Z+I6//iO1aBiy6tQ6Ow8KihNo5B8VYzQ/LJpf9GqJAFBuqu7PgoJtL959+9tLRCBrZXBU6MWv8MRDLEz6pxaXDYzofLrgDsTGFqPPVOkNX6lI3ucTZE7DGuirpvypImdaN729W4u9s9yYVj1po6DsSRNFLl01pwi3EmxRpq15tI041P2B5IJQKpvNa5a2wmM1OjDojLg4UvgJnRQwfGpu8wajfff/UWxRkT4oYNUt6peTFU6sn4b1eR2OLpf5QVWFYz1CvA73GTRT7SUauIGNseN+eLXMOlb68QDs9YuWNLrBS33NLuMQkk3b+QaR6DrI9+pgkekUlMnC6/2wLYzhRLFiYUCJbgIM0QKAX5h/3qD92/gANSR+gC/lGuA3Z91GsRF65vHMEuJ2fUK4K2l4ToRXY4U+MTYJK8fqwcpiLG9e0d2y6WYBdoM9pdotZK/cO9kVtZdNCCUH3ufh2KGbUZGAM4C2GvP/67ovQEmVgYOAzIFUZ9o9wQkkh5eWgNht/crHXZ0EVEQQCXuW7SInkX0rqmWGxalDsUlJXbP+7VzT/VtRK7swsRidJG5MOZLRPpTM949jAxKEd07C91wd4fNYX4X4ZKaqsdENEQoliym4doo2nfelk7cZ1DOMJ+p1LESGPdb7i5H6+lCMuDze4EuZLbkfZ7A5JhYjry2yrxdUGTO1Q5k5sUt1YwxPL0KFzhu3ztmlaQbyeFd73yop2P0L9f3DVw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Etapa = _t, Status = _t, CONCAT = _t, Dica = _t, Id_Status_Etapa = _t]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Id_Status_Etapa", Int64.Type}})
+		in
+		    #"Tipo Alterado"
+	lineageTag: 4a21c7ea-9393-4639-8c6e-137c1bf8cbca
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression PWA_ELEGIBILIDADE_TAREFAS_N0_aux_Panorama =
+		let
+		    Fonte = PWA_ELEGIBILIDADE_TAREFAS_N0,
+		    dividir_texto_em_linhas = Divisao_Texto_Em_Linhas(Fonte),
+		    #"TabelaDividida Expandido" = Table.ExpandTableColumn(dividir_texto_em_linhas, "TabelaDividida", {"ID", "PlanodeAção_div", "PontodeAtenção_div", "CoordenaçãoGeral_div"}, {"ID", "PlanodeAção_div", "PontodeAtenção_div", "CoordenaçãoGeral_div"}),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"TabelaDividida Expandido",{{"PlanodeAção_div", type text}, {"PontodeAtenção_div", type text}, {"CoordenaçãoGeral_div", type text}})
+		in
+		    #"Tipo Alterado"
+	lineageTag: a6f8b278-5ce0-4542-b85f-c2a0d00dbb23
+	queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression Divisao_Texto_Em_Linhas = ```
+		(tabela as table) as table =>
+		let
+		    // Função auxiliar ITERATIVA para dividir texto
+		    DividirTexto = (texto as nullable text) as list =>
+		        let
+		            textoLimpo = if texto = null then "" else texto,
+		            tamanhoTotal = Text.Length(textoLimpo),
+		            
+		            // Função para encontrar posição de corte
+		            EncontrarCorte = (inicio as number, tamanho as number) as number =>
+		                let
+		                    fimDesejado = inicio + tamanho,
+		                    textoRestante = Text.Middle(textoLimpo, inicio),
+		                    tamanhoRestante = Text.Length(textoRestante),
+		                    
+		                    resultado = if tamanhoRestante <= tamanho then
+		                        // Se sobrou menos que 30, pega tudo
+		                        tamanhoRestante
+		                    else
+		                        let
+		                            bloco = Text.Start(textoRestante, tamanho),
+		                            ultimoChar = Text.End(bloco, 1),
+		                            
+		                            // Se terminou em espaço, ok
+		                            corte = if ultimoChar = " " then
+		                                tamanho
+		                            else
+		                                let
+		                                    // Procurar último espaço
+		                                    posEspaco = Text.PositionOf(bloco, " ", Occurrence.Last)
+		                                in
+		                                    if posEspaco = -1 then tamanho else posEspaco
+		                        in
+		                            corte
+		                in
+		                    resultado,
+		            
+		            // Extrair cada parte usando List.Generate (iterativo)
+		            partes = List.Generate(
+		                () => [posicao = 0, indice = 0, resultado = {}],
+		                each [indice] < 6,
+		                each 
+		                    let
+		                        tamanhoRestante = tamanhoTotal - [posicao],
+		                        ehUltimaParte = [indice] = 5,
+		                        
+		                        tamanhoCorte = if tamanhoRestante = 0 then
+		                            0
+		                        else if ehUltimaParte then
+		                            tamanhoRestante  // Última parte pega tudo
+		                        else
+		                            EncontrarCorte([posicao], 30),
+		                        
+		                        textoParte = if tamanhoCorte = 0 then
+		                            ""
+		                        else
+		                            Text.Middle(textoLimpo, [posicao], tamanhoCorte),
+		                        
+		                        // Ajustar próxima posição (pular espaço se necessário)
+		                        proximaPosicao = [posicao] + tamanhoCorte + 
+		                            (if tamanhoCorte > 0 and 
+		                                [posicao] + tamanhoCorte < tamanhoTotal and
+		                                Text.At(textoLimpo, [posicao] + tamanhoCorte) = " " 
+		                             then 1 else 0)
+		                    in
+		                        [
+		                            posicao = proximaPosicao,
+		                            indice = [indice] + 1,
+		                            resultado = [resultado] & {textoParte}
+		                        ],
+		                each [resultado]
+		            ),
+		            
+		            // Última parte da lista
+		            listaFinal = List.Last(partes)
+		        in
+		            listaFinal,
+		    
+		    // Aplicar para cada linha
+		    AdicionarTabelaDividida = Table.AddColumn(
+		        tabela,
+		        "TabelaDividida",
+		        each 
+		            let
+		                planoDividido = DividirTexto([PlanodeAção]),
+		                pontoDividido = DividirTexto([PontodeAtenção]),
+		                coordDividido = DividirTexto([CoordenaçãoGeral])
+		            in
+		                #table(
+		                    {"ID", "PlanodeAção_div", "PontodeAtenção_div", "CoordenaçãoGeral_div"},
+		                    {
+		                        {1, planoDividido{0}?, pontoDividido{0}?, coordDividido{0}?},
+		                        {2, planoDividido{1}?, pontoDividido{1}?, coordDividido{1}?},
+		                        {3, planoDividido{2}?, pontoDividido{2}?, coordDividido{2}?},
+		                        {4, planoDividido{3}?, pontoDividido{3}?, coordDividido{3}?},
+		                        {5, planoDividido{4}?, pontoDividido{4}?, coordDividido{4}?},
+		                        {6, planoDividido{5}?, pontoDividido{5}?, coordDividido{5}?}
+		                    }
+		                ),
+		        type table
+		    )
+		in
+		    AdicionarTabelaDividida
+		```
+	lineageTag: cfaa5ebf-2836-4c0d-a28b-49c3aa032876
+	queryGroup: FUNCOES
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Function
+
+expression PWA_PROJETOS_ELEGIBILIDADE =
+		let
+		    Fonte = PWA_PROJETOS,
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each Text.StartsWith([TítulodoProjeto], "Elegibilidade")),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas",{"TítulodoProjeto"}),
+		    #"Dividir Coluna por Delimitador" = Table.SplitColumn(#"Outras Colunas Removidas", "TítulodoProjeto", Splitter.SplitTextByEachDelimiter({" - "}, QuoteStyle.Csv, false), {"TítulodoProjeto.1", "TítulodoProjeto.2"}),
+		    #"Colunas Removidas" = Table.RemoveColumns(#"Dividir Coluna por Delimitador",{"TítulodoProjeto.1"}),
+		    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas",{{"TítulodoProjeto.2", "Ação"}}),
+		    #"Duplicatas Removidas" = Table.Distinct(#"Colunas Renomeadas"),
+		    #"Índice Adicionado" = Table.AddIndexColumn(#"Duplicatas Removidas", "Índice", 1, 1, Int64.Type),
+		    #"Colunas Reordenadas" = Table.ReorderColumns(#"Índice Adicionado",{"Índice", "Ação"})
+		in
+		    #"Colunas Reordenadas"
+	lineageTag: f07000e2-1766-47a6-b5e6-f97cf5517c66
+	queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression Fonte_Avanços =
+		let
+		    Fonte = SharePoint.Files("https://tpfecombr.sharepoint.com/sites/PMRecife-GerenciamnetoPROMORAR/", [ApiVersion = 15]),
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Folder Path] = "https://tpfecombr.sharepoint.com/sites/PMRecife-GerenciamnetoPROMORAR/Shared Documents/General/Em Elaboração Colaborativa/Plug/Obras/")),
+		    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas",{"Content", "Name"})
+		in
+		    #"Outras Colunas Removidas"
+	lineageTag: 8d0f1eec-5ab5-4bcf-97ea-82d16ba984cd
+	queryGroup: 'Avanço Físico das Obras'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression AUX_MARCOS =
+		let
+		    Fonte = PWA_ELEGIBILIDADE_TAREFAS,
+		    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"IddeProjeto", "NomedaTarefa", "DatadeIníciodaTarefa", "DatadeTérminodaTarefa", "DatadeInícioRealdaTarefa", "DatadeTérminoRealdaTarefa"}),
+		    #"Linhas Filtradas" = Table.SelectRows(#"Outras Colunas Removidas", each ([NomedaTarefa] = "Pacote de Projetos para Licitação")),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Linhas Filtradas",{{"DatadeInícioRealdaTarefa", type date}, {"DatadeTérminoRealdaTarefa", type date}})
+		in
+		    #"Tipo Alterado"
+	lineageTag: c75ca003-568c-403e-a80b-8da6cbebe079
+	queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

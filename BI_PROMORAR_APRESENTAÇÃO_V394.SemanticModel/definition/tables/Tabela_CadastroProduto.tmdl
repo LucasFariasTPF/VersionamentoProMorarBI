@@ -1,0 +1,56 @@
+table Tabela_CadastroProduto
+	lineageTag: 95bdfa2d-a85d-45e0-8506-385513f7d60a
+
+	column IdProduto
+		dataType: int64
+		formatString: 0
+		lineageTag: 85ce1888-51a8-481a-abc4-939df1b7249e
+		summarizeBy: none
+		sourceColumn: IdProduto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: f60f5065-1793-4eaa-981d-8ef95a0e6741
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Produto'
+		dataType: string
+		lineageTag: e6b5bf4b-413d-43ea-bd8e-fa411ea3ca6b
+		summarizeBy: none
+		sourceColumn: Nome do Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Produto Lista'
+		dataType: string
+		lineageTag: 9cbb88df-94b3-4412-b50c-a25ae1524398
+		summarizeBy: none
+		sourceColumn: Produto Lista
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Produto PWA'
+		dataType: string
+		lineageTag: 67c0c1a1-09e2-48e3-810b-4cd0a4b92639
+		summarizeBy: none
+		sourceColumn: Produto PWA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tabela_CadastroProduto = m
+		mode: import
+		source =
+				let
+				    Fonte = FONTE_Tabela_CadastroProduto
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,123 @@
+table MdR_Resultados
+	lineageTag: 963a8c71-eaf4-4c74-afe0-bc89c93d0057
+
+	column Tipo
+		dataType: string
+		lineageTag: 5e2d5ccc-9980-4c90-848a-7ba090cc9fd9
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Objetivo
+		dataType: string
+		lineageTag: 2b7d5d12-0ce6-41a8-b30f-f02f56b67cf5
+		summarizeBy: none
+		sourceColumn: Objetivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: string
+		lineageTag: 52b8d8e5-06b4-49b6-8356-5ffa24971f34
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicador
+		dataType: string
+		lineageTag: 6a6117fb-5973-4bf8-9bba-93014231defc
+		summarizeBy: none
+		sourceColumn: Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unidade
+		dataType: string
+		lineageTag: 79e63ca4-5195-4552-8857-0aad51dfff4f
+		summarizeBy: none
+		sourceColumn: Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Baseline
+		dataType: string
+		lineageTag: 4ff4fad4-f6b1-48f9-845f-f7d048a79938
+		summarizeBy: none
+		sourceColumn: Baseline
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Baseline Year'
+		dataType: string
+		lineageTag: 16007c50-af63-4d14-b897-1c6a54ef43f4
+		summarizeBy: none
+		sourceColumn: Baseline Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: string
+		lineageTag: 8dea66ee-c0de-4cb6-acd8-e1050797c3a9
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: int64
+		formatString: #,0
+		lineageTag: 610709f3-3662-466e-bd6f-f04870293865
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Comentários sobre avanço atual'
+		dataType: string
+		lineageTag: 7edec024-9693-4677-8679-22cf2c9c1632
+		summarizeBy: none
+		sourceColumn: Comentários sobre avanço atual
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MdR_Resultados = m
+		mode: import
+		queryGroup: 'Matriz de Resultados'
+		source =
+				let
+				    Fonte = Fonte_MdR,
+				    Data = Fonte{1}[Data],
+				    #"Personalização Adicionada" = Table.AddColumn(Data, "ODE", each if Text.Contains([Column2], "ODE") then [Column2] else null),
+				    #"Erros Substituídos" = Table.ReplaceErrorValues(#"Personalização Adicionada", {{"ODE", null}}),
+				    #"Preenchido Abaixo" = Table.FillDown(#"Erros Substituídos",{"ODE"}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Preenchido Abaixo",{"Column1", "ODE", "Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", "Column11", "Column12", "Column13", "Column14"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Colunas Reordenadas",{"Column1"}),
+				    #"Linhas Superiores Removidas" = Table.Skip(#"Colunas Removidas",5),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Linhas Superiores Removidas", [PromoteAllScalars=true]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Cabeçalhos Promovidos",{{"Specific Development ObjectivesStatement: ODE #01.  aumentar o acesso a infraestrutura, equipamentos e serviços urbanos e sociais e programas produtivos", "Objetivo"}, {"Specific Development Objectives", "Indicador"}, {"Unit Of Measure", "Unidade"}, {"Column6", "Tipo"}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Colunas Renomeadas", each ([Unidade] <> "Unit Of Measure") and ([Tipo] <> null)),
+				    #"Preenchido Abaixo1" = Table.FillDown(#"Linhas Filtradas",{"Indicador", "Unidade"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Preenchido Abaixo1",{{"2024", type number}, {"2025", type number}, {"2026", type number}, {"2027", type number}, {"2028", type number}, {"2029", type number}, {"EOP 2029", type number}, {"Objetivo", type text}, {"Indicador", type text}, {"Unidade", type text}, {"Baseline", type text}, {"Baseline Year", type text}, {"Tipo", type text}, {"Comentários sobre avanço atual", type text}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Tipo Alterado",null,"-",Replacer.ReplaceValue,{"Comentários sobre avanço atual"}),
+				    #"Somente as Colunas Selecionadas Foram Transformadas em Linhas" = Table.Unpivot(#"Valor Substituído", {"2024", "2025", "2026", "2027", "2028", "2029", "EOP 2029"}, "Atributo", "Valor"),
+				    #"Colunas Reordenadas1" = Table.ReorderColumns(#"Somente as Colunas Selecionadas Foram Transformadas em Linhas",{"Objetivo", "Indicador", "Unidade", "Baseline", "Baseline Year", "Tipo", "Atributo", "Valor", "Comentários sobre avanço atual"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Colunas Reordenadas1",{{"Atributo", "Ano"}}),
+				    #"Texto Extraído Após o Delimitador" = Table.TransformColumns(#"Colunas Renomeadas1", {{"Objetivo", each Text.AfterDelimiter(_, ": "), type text}}),
+				    #"Coluna Duplicada" = Table.DuplicateColumn(#"Texto Extraído Após o Delimitador", "Indicador", "Indicador - Copiar"),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Coluna Duplicada",{{"Indicador - Copiar", "ID"}}),
+				    #"Intervalo de Texto Extraído" = Table.TransformColumns(#"Colunas Renomeadas2", {{"ID", each Text.Middle(_, 1, 3), type text}}),
+				    #"Colunas Reordenadas2" = Table.ReorderColumns(#"Intervalo de Texto Extraído",{"Objetivo", "ID", "Indicador", "Unidade", "Baseline", "Baseline Year", "Tipo", "Ano", "Valor", "Comentários sobre avanço atual"}),
+				    #"Preenchido Abaixo2" = Table.FillDown(#"Colunas Reordenadas2",{"Baseline", "Baseline Year"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Preenchido Abaixo2","P","Planejado",Replacer.ReplaceText,{"Tipo"}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Valor Substituído1","A","Realizado",Replacer.ReplaceText,{"Tipo"})
+				in
+				    #"Valor Substituído2"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

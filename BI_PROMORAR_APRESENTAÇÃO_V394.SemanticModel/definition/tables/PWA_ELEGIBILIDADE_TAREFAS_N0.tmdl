@@ -1,0 +1,80 @@
+table PWA_ELEGIBILIDADE_TAREFAS_N0
+	lineageTag: 05fbbc2e-b723-44f0-b688-44283803dfbb
+
+	column IddeProjeto
+		dataType: string
+		lineageTag: 17437d7e-533e-4c83-a691-ce49a3abefbb
+		summarizeBy: none
+		sourceColumn: IddeProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlanodeAção
+		dataType: string
+		lineageTag: f16682fa-3986-4352-a43b-4bfa1bc911d4
+		summarizeBy: none
+		sourceColumn: PlanodeAção
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrazodeAtendimento
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3cf1dd30-5f4f-45f9-a260-b9dad5478337
+		summarizeBy: none
+		sourceColumn: PrazodeAtendimento
+
+		variation Variation
+			isDefault
+			relationship: 30f83f22-e871-4779-8723-72c0069936be
+			defaultHierarchy: LocalDateTable_b51ff7d4-72d1-4e40-b8b1-ed536404e705.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column PontodeAtenção
+		dataType: string
+		lineageTag: 3518588f-3705-4247-a1e0-d09cf914b33e
+		summarizeBy: none
+		sourceColumn: PontodeAtenção
+
+		annotation SummarizationSetBy = Automatic
+
+	column CoordenaçãoGeral
+		dataType: string
+		lineageTag: 0420af87-9e70-4e08-878b-6b1a409545d7
+		summarizeBy: none
+		sourceColumn: CoordenaçãoGeral
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrdemdeServiço
+		dataType: string
+		lineageTag: 0d4a6061-df0f-4913-a878-56484c7f8657
+		summarizeBy: none
+		sourceColumn: OrdemdeServiço
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedoProjeto_Tratado
+		dataType: string
+		lineageTag: 59fe04c0-914b-4abd-9f63-2dab3b140931
+		summarizeBy: none
+		sourceColumn: NomedoProjeto_Tratado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PWA_ELEGIBILIDADE_TAREFAS_N0 = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+		source =
+				let
+				    Fonte = PWA_ELEGIBILIDADE_TAREFAS_BASE,
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([NíveldaEstruturadeTópicosdaTarefa] = 0)),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas",{"IddeProjeto", "NomedoProjeto_Tratado", "PlanodeAção", "PrazodeAtendimento", "PontodeAtenção", "CoordenaçãoGeral", "OrdemdeServiço"})
+				in
+				    #"Outras Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

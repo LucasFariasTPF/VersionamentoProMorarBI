@@ -1,0 +1,27 @@
+table ChecklistFacil_Anexos
+	lineageTag: 107e14b7-071b-4ee1-8673-1cd77a82b349
+
+	column ChecklistFacil_Anexos
+		dataType: string
+		lineageTag: a087c840-25e5-4ba1-9857-c095c003dc2f
+		summarizeBy: none
+		sourceColumn: ChecklistFacil_Anexos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ChecklistFacil_Anexos = m
+		mode: import
+		queryGroup: CHECKLIST
+		source =
+				let
+				    Fonte = ""
+				    //Fonte = DB_PLUG,
+				    //dbo_ChecklistFacil_Anexos = Fonte{[Schema="dbo",Item="ChecklistFacil_Anexos"]}[Data]
+				in
+				    //dbo_ChecklistFacil_Anexos
+				    Fonte
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navegação
+

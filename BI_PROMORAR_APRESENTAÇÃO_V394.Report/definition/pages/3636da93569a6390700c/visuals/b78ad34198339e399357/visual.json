@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "b78ad34198339e399357",
+  "position": {
+    "x": 640,
+    "y": 461.5292353823088,
+    "z": 0,
+    "height": 82.518740629685155,
+    "width": 627.52623688155916,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LICITAÇÃO"
+                    }
+                  },
+                  "Property": "Caixa Atencao Licitacao"
+                }
+              },
+              "queryRef": "LICITAÇÃO.Caixa Atencao Licitacao",
+              "nativeQueryRef": "Caixa Atencao Licitacao"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

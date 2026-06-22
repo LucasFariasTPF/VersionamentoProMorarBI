@@ -1,0 +1,95 @@
+table 'Licenças Ambientais_Regra_Quantidade Licenças'
+	lineageTag: 7124f1cd-fc6b-40b2-a426-3e0c4de28ca8
+
+	column Componente
+		dataType: string
+		lineageTag: 2247287b-662b-4ca5-9a12-4e722f0144a8
+		summarizeBy: none
+		sourceColumn: Componente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrição - Obra'
+		dataType: string
+		lineageTag: b7136758-e27b-4a2d-a7d2-c953f399745e
+		summarizeBy: none
+		sourceColumn: Descrição - Obra
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Situação (Gestão de Licença)'
+		dataType: string
+		lineageTag: 5881dc0f-21ba-4ef4-ac4e-a2a66db78ca0
+		summarizeBy: none
+		sourceColumn: Situação (Gestão de Licença)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Licença'
+		dataType: string
+		lineageTag: 5066a763-7161-40d6-90a7-f55b13f0f34d
+		summarizeBy: none
+		sourceColumn: Tipo de Licença
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantidade
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a34a722-abb9-4138-b5f4-5562be6a61b4
+		summarizeBy: none
+		sourceColumn: Quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Personalizar
+		dataType: string
+		lineageTag: 6f5bedff-5649-4eaf-a2cb-1b0dd7ea8ddb
+		summarizeBy: none
+		sourceColumn: Personalizar
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome da Obra - Atual'
+		dataType: string
+		lineageTag: 546ba5bd-f9a8-44f2-8020-38072c098620
+		summarizeBy: none
+		sourceColumn: Nome da Obra - Atual
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Licenças Ambientais_Regra_Quantidade Licenças' = m
+		mode: import
+		queryGroup: AMBIENTAL
+		source =
+				let
+				    Fonte = #"Licenças Ambientais - PROMORAR",
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"Componente", "Descrição - Obra", "Nome da Obra - Atual", "Nº da licença", "Tipo de Licença Ajustado", "Situação (Gestão de Licença)", "SituaçãoLicenças"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Outras Colunas Removidas", each ([Nº da licença] <> null)),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Linhas Filtradas",{"Descrição - Obra", "Situação (Gestão de Licença)", "Nº da licença", "Tipo de Licença Ajustado", "SituaçãoLicenças"}),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Colunas Reordenadas",{"SituaçãoLicenças"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Removidas1",{{"Componente", type text}, {"Descrição - Obra", type text}, {"Nº da licença", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Nº da licença"}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Colunas Removidas", "Personalizar", each 1),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"Personalizar", Int64.Type}}),
+				    #"Coluna em pivô" = Table.Pivot(#"Tipo Alterado1", List.Distinct(#"Tipo Alterado1"[#"Tipo de Licença Ajustado"]), "Tipo de Licença Ajustado", "Personalizar", List.Count),
+				    #"Colunas Reordenadas1" = Table.ReorderColumns(#"Coluna em pivô",{"Componente", "Descrição - Obra", "Situação (Gestão de Licença)", "Autorização Ambiental", "Autorização Ambiental para Erradicação", "Autorização Ambiental do Canteiro", "Licença de Operação", "Licença de Instalação", "Licença Prévia"}),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Colunas Reordenadas1", "Licença Prévia_", each if [Licença de Operação] <> 0 or [Licença de Instalação] <> 0 then 0 else [Licença Prévia]),
+				    #"Personalização Adicionada2" = Table.AddColumn(#"Personalização Adicionada1", "Licença de Instalação_", each if [Licença de Operação] <> 0 then 0 else [Licença de Instalação]),
+				    #"Colunas Reordenadas2" = Table.ReorderColumns(#"Personalização Adicionada2",{"Componente", "Descrição - Obra", "Situação (Gestão de Licença)", "Autorização Ambiental", "Autorização Ambiental para Erradicação", "Licença de Operação", "Licença de Instalação", "Licença Prévia", "Licença de Instalação_", "Licença Prévia_"}),
+				    #"Colunas Removidas2" = Table.RemoveColumns(#"Colunas Reordenadas2",{"Licença de Instalação", "Licença Prévia"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas2",{{"Licença de Instalação_", "Licença de Instalação"}, {"Licença Prévia_", "Licença Prévia"}}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"Licença de Instalação", type number}, {"Licença Prévia", type number}}),
+				    #"Somente as Colunas Selecionadas Foram Transformadas em Linhas" = Table.Unpivot(#"Tipo Alterado2", {"Autorização Ambiental", "Autorização Ambiental para Erradicação", "Autorização Ambiental do Canteiro", "Licença de Operação", "Licença de Instalação", "Licença Prévia"}, "Atributo", "Valor"),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Somente as Colunas Selecionadas Foram Transformadas em Linhas",{{"Atributo", "Tipo de Licença"}}),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Colunas Renomeadas1",{{"Valor", Int64.Type}}),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Tipo Alterado3",{{"Valor", "Quantidade"}}),
+				    #"Personalização Adicionada3" = Table.AddColumn(#"Colunas Renomeadas2", "Personalizar", each [#"Nome da Obra - Atual"] & [#"Situação (Gestão de Licença)"] & [Tipo de Licença]),
+				    #"Tipo Alterado4" = Table.TransformColumnTypes(#"Personalização Adicionada3",{{"Personalizar", type text}})
+				in
+				    #"Tipo Alterado4"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

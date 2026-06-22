@@ -1,0 +1,20 @@
+table 'Navegador Mes'
+	lineageTag: 30c3812b-08b4-4d80-86e3-067f418c931c
+
+	measure 'Valor Navegador Mes' = SELECTEDVALUE('Navegador Mes'[Navegador Mes], 0)
+		lineageTag: 43da4a11-594f-41ea-97ca-9f6b569e99ec
+
+	column 'Navegador Mes'
+		formatString: 0
+		lineageTag: ecb9d4f8-8153-4c16-aba3-6b21dc847d05
+		summarizeBy: sum
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Navegador Mes' = calculated
+		mode: import
+		source = GENERATESERIES(-12, 12, 1)
+
+	annotation PBI_Id = 13d80e10b3304c03b22afae2cc9242c6
+

@@ -1,0 +1,510 @@
+table Dados_Contratuais
+	lineageTag: 52e4b3b9-8bc5-499a-89e9-9a88bd98d99e
+
+	measure Valor_Contratado_Convertido = SUMX(Dados_Contratuais, Dados_Contratuais[Valor_Atual] / 5.33)
+		lineageTag: 257e7216-6c58-4c61-b7f7-de3b8a654462
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ID_Contrato
+		dataType: int64
+		formatString: 0
+		lineageTag: 3cad7592-7f73-4d28-8a2c-d56a1af0fe70
+		summarizeBy: none
+		sourceColumn: ID_Contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column NContrato
+		dataType: string
+		lineageTag: a01ac400-1865-48ca-9b55-72fce9997cca
+		summarizeBy: none
+		sourceColumn: NContrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column Objeto_Reduzido
+		dataType: string
+		lineageTag: a015320a-7a3c-4f87-8b01-f6dcf48b1ff8
+		summarizeBy: none
+		sourceColumn: Objeto_Reduzido
+
+		annotation SummarizationSetBy = Automatic
+
+	column Situacao_do_Contrato
+		dataType: string
+		lineageTag: c627c766-32e8-4478-9322-1af3efcd7d49
+		summarizeBy: none
+		sourceColumn: Situacao_do_Contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column Macro_Area
+		dataType: string
+		lineageTag: 72cb5285-f82a-4487-b674-58e148a2bab8
+		summarizeBy: none
+		sourceColumn: Macro_Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: 074dfa82-af32-4452-8e8c-190524b950f9
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gestor
+		dataType: string
+		lineageTag: befdfe55-49e7-4b70-8330-c6011c832f6e
+		summarizeBy: none
+		sourceColumn: Gestor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Supervisor
+		dataType: string
+		lineageTag: 28f35d9a-31c7-4a75-a782-8668169556e9
+		summarizeBy: none
+		sourceColumn: Supervisor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Objeto
+		dataType: string
+		lineageTag: 31b0a9c8-2707-4747-92b7-78b0aea94b6f
+		summarizeBy: none
+		sourceColumn: Objeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column N_da_Requsicao
+		dataType: string
+		lineageTag: 854cb73c-0901-4022-bf94-1ab67996329d
+		summarizeBy: none
+		sourceColumn: N_da_Requsicao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_de_Concorrencia
+		dataType: string
+		lineageTag: 2d991337-7262-4c7a-a18e-abf4b6c4e936
+		summarizeBy: none
+		sourceColumn: Tipo_de_Concorrencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_de_Contratacao
+		dataType: string
+		lineageTag: 0dbec542-10b2-4212-816f-9566fdf52509
+		summarizeBy: none
+		sourceColumn: Tipo_de_Contratacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Regime_de_Execucao
+		dataType: string
+		lineageTag: d7c57885-4a43-45c3-8efc-1e6a524994db
+		summarizeBy: none
+		sourceColumn: Regime_de_Execucao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor_Inicial
+		dataType: double
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: f47109c3-d23e-4648-8c1c-71e081b2c6de
+		summarizeBy: sum
+		sourceColumn: Valor_Inicial
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Valor_Aditado
+		dataType: double
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 55e7adeb-0b80-4e6c-a0c3-0f7f44a4513c
+		summarizeBy: sum
+		sourceColumn: Valor_Aditado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Valor_Atual
+		dataType: double
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		lineageTag: 876e31d2-e643-4fb2-aef0-4118d3c5ba7b
+		summarizeBy: sum
+		sourceColumn: Valor_Atual
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-BR"}
+
+	column Data_Base_da_PO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a4ea22d4-f039-4863-a528-b26bbce5c861
+		summarizeBy: none
+		sourceColumn: Data_Base_da_PO
+
+		variation Variation
+			isDefault
+			relationship: f6c6c0ae-c504-4ec2-85e1-db981cbc2da7
+			defaultHierarchy: LocalDateTable_8d2850f2-5284-49a8-b122-7dfcaf0c6b11.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValorMedidoAcumulado
+		dataType: double
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 1d34bcef-2d63-4728-a5a3-051dd4c69858
+		summarizeBy: sum
+		sourceColumn: ValorMedidoAcumulado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column ValorMedidoAcumulado%
+		dataType: double
+		lineageTag: 34359a0e-c69b-48cf-8b68-d7aa89eaa869
+		summarizeBy: sum
+		sourceColumn: ValorMedidoAcumulado%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Data_da_Assinatura
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f54a04b3-588b-454c-8a49-5ff465f17748
+		summarizeBy: none
+		sourceColumn: Data_da_Assinatura
+
+		variation Variation
+			isDefault
+			relationship: b82c3316-e6d7-4a5b-92aa-1c40139a0904
+			defaultHierarchy: LocalDateTable_4165bd5c-2e51-4bf4-84d1-b9ccbc2b536c.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_de_Inicio
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3272994a-a2c3-4c3a-8af2-97c990a7f77a
+		summarizeBy: none
+		sourceColumn: Data_de_Inicio
+
+		variation Variation
+			isDefault
+			relationship: 30d5b750-0cda-4ce5-b36e-e1f61e54d536
+			defaultHierarchy: LocalDateTable_22b0b426-60da-4524-8e88-aedcbae12afd.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_de_Formalizacao_no_Diario_Oficial
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b32515e2-12c4-46db-ae62-4926403776d3
+		summarizeBy: none
+		sourceColumn: Data_de_Formalizacao_no_Diario_Oficial
+
+		variation Variation
+			isDefault
+			relationship: 429d605f-c46c-4718-897c-61da6273ffee
+			defaultHierarchy: LocalDateTable_ed3826f9-1e7b-48e3-9a50-499cc169b01f.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_de_Autorizacao_do_Servico
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 2e8b4e80-2d9d-4de6-8278-4b75dabee88b
+		summarizeBy: none
+		sourceColumn: Data_de_Autorizacao_do_Servico
+
+		variation Variation
+			isDefault
+			relationship: da4bc202-f211-4dc6-95b1-7290636159ad
+			defaultHierarchy: LocalDateTable_dbe4627f-1da2-473d-a910-d474b1ca38bc.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_de_Termino_da_Execucao
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: e8a5bcb9-9dd9-42bc-b937-4d5be88f1b57
+		summarizeBy: none
+		sourceColumn: Data_de_Termino_da_Execucao
+
+		variation Variation
+			isDefault
+			relationship: 282adb81-817f-4641-96ce-139c03e6ce88
+			defaultHierarchy: LocalDateTable_ec56c76d-8800-4eff-9433-3f7758594023.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_de_Termino_Atual_da_Execucao
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 5eae57f6-88d3-45ad-9632-e6d6053f9eae
+		summarizeBy: none
+		sourceColumn: Data_de_Termino_Atual_da_Execucao
+
+		variation Variation
+			isDefault
+			relationship: c950d34e-7b8e-4c5c-adb3-ac2d9ebfac0e
+			defaultHierarchy: LocalDateTable_f892e597-d486-4b94-b567-c97c506453cd.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prazo_Inicial_de_Execucao
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b0d51dc-f051-4faf-869c-ad540a1bfe24
+		summarizeBy: sum
+		sourceColumn: Prazo_Inicial_de_Execucao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prazo_Aditado_da_Execucao
+		dataType: int64
+		formatString: 0
+		lineageTag: c6e9b66f-d358-418d-bf2a-2010f5dc4a70
+		summarizeBy: sum
+		sourceColumn: Prazo_Aditado_da_Execucao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prazo_Atual_da_Execucao
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e07ffd1-570f-422e-aaff-d7c16965c6d0
+		summarizeBy: sum
+		sourceColumn: Prazo_Atual_da_Execucao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_de_Termino_da_Vigencia
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: fbb46994-dd5b-414f-a645-288cc789ef20
+		summarizeBy: none
+		sourceColumn: Data_de_Termino_da_Vigencia
+
+		variation Variation
+			isDefault
+			relationship: 7f90a932-809e-4bb2-bc7b-7cfd97881f7b
+			defaultHierarchy: LocalDateTable_4d9abd85-f53b-4924-a6a3-9ec4b86a3f38.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_de_Termino_Atual_da_Vigencia
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 90101bee-d4b5-4386-80ae-13057c173c2b
+		summarizeBy: none
+		sourceColumn: Data_de_Termino_Atual_da_Vigencia
+
+		variation Variation
+			isDefault
+			relationship: e4ace3fd-27d8-4b1f-b17e-ae8678e54bc2
+			defaultHierarchy: LocalDateTable_4843c2d2-59c4-449f-817b-81779546550b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prazo_Inicial_da_Vigencia
+		dataType: int64
+		formatString: 0
+		lineageTag: f237cb45-49ed-4eb9-87a3-6846924eb092
+		summarizeBy: sum
+		sourceColumn: Prazo_Inicial_da_Vigencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prazo_Aditado_da_Vigencia
+		dataType: int64
+		formatString: 0
+		lineageTag: ee35b75e-520d-4168-b4f4-67cdbc78ae2e
+		summarizeBy: sum
+		sourceColumn: Prazo_Aditado_da_Vigencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prazo_Atual_Vigencia
+		dataType: int64
+		formatString: 0
+		lineageTag: 75b0c397-ffd5-4cda-82fa-233dc0ee843f
+		summarizeBy: sum
+		sourceColumn: Prazo_Atual_Vigencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contratada
+		dataType: string
+		lineageTag: 52296bd2-dabc-4ac9-80a1-64d53db7f507
+		summarizeBy: none
+		sourceColumn: Contratada
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Ordem_de_Servico
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 229261ae-6ab4-4511-8f9d-1fa68d320140
+		summarizeBy: none
+		sourceColumn: Data_Ordem_de_Servico
+
+		variation Variation
+			isDefault
+			relationship: b98fa7b1-85f1-489c-9639-1a94e66d16f1
+			defaultHierarchy: LocalDateTable_c0967cd6-9223-46cc-be52-496295d378a1.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Saldo Financeiro' = Dados_Contratuais[Valor_Atual] - Dados_Contratuais[ValorMedidoAcumulado]
+		formatString: "R$"#,0.00;-"R$"#,0.00;"R$"#,0.00
+		lineageTag: d41fcf57-dbb5-4f3b-b058-12aebeae177c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-BR"}
+
+	column 'Prazo atual em dias' = Dados_Contratuais[Prazo_Atual_da_Execucao] * 30 & " " & "dias"
+		lineageTag: 7a75beac-35ab-457a-985c-98507cc94e50
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Saldo Prazo em dias' =
+			
+			IF(
+			   DATEDIFF(TODAY(), Dados_Contratuais[Data_de_Termino_Atual_da_Execucao], DAY) < 0,
+			    "0 dias",
+			   FORMAT(DATEDIFF(TODAY(), Dados_Contratuais[Data_de_Termino_Atual_da_Execucao], DAY), "#") & " dias"
+			)
+		lineageTag: f3b4646f-1985-4033-a6c6-2960d9c9f236
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% Financeira' = Dados_Contratuais[ValorMedidoAcumulado]/ Dados_Contratuais[Valor_Atual]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 736baa6f-9714-4542-93b3-075b0090f885
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Saldo Prazo' = if(DATEDIFF(TODAY(), Dados_Contratuais[Data_de_Termino_Atual_da_Execucao], DAY)<0,0,DATEDIFF(TODAY(), Dados_Contratuais[Data_de_Termino_Atual_da_Execucao], MONTH))
+		formatString: 0
+		lineageTag: 3889305b-5c34-412f-bb5a-5808f21d7294
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaldoPrazoSemDias =
+			
+			VAR Dias = DATEDIFF(TODAY(), Dados_Contratuais[Data_de_Termino_Atual_da_Execucao], DAY)
+			RETURN
+			IF(Dias < 0, 0, Dias)
+		formatString: 0
+		lineageTag: 938596bc-5df2-424d-876a-8b2942ee6ade
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prazo atual sem dias' =
+			
+			
+			--Dados_Contratuais[Prazo_Atual_da_Execucao] * 30 & " "
+			Dados_Contratuais[Prazo_Atual_da_Execucao] * 30
+		dataType: int64
+		formatString: 0
+		lineageTag: 86e4093b-707e-4c9e-8fe5-69d36f38cfd5
+		summarizeBy: sum
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PorcentagemConsumida =
+			
+			(1 - DIVIDE(Dados_Contratuais[SaldoPrazoSemDias], Dados_Contratuais[Prazo atual sem dias])) * 100
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 809044bb-046f-4039-b54d-f3d082f16be1
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% Ajustado' = [PorcentagemConsumida] / 100
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a16d8205-39da-4350-bcc7-8e954bbf905f
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reajuste
+		dataType: double
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 23a80d7d-d0d6-48ef-afaa-27f5b9c64050
+		summarizeBy: sum
+		sourceColumn: Reajuste
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Valor_Atual_2 =
+			
+			
+			Dados_Contratuais[Valor_Atual] + Dados_Contratuais[Reajuste]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 0d777200-fdca-42f8-abdc-d9eab1108722
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Saldo Financeiro_2' = Dados_Contratuais[Valor_Atual_2] - Dados_Contratuais[ValorMedidoAcumulado]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 711ae6c5-a350-4682-a9f7-cd5f41238e6b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Valor_Reajuste
+		dataType: double
+		lineageTag: 68cea7d8-8238-4617-9d38-e267ec5f104e
+		summarizeBy: sum
+		sourceColumn: Valor_Reajuste
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Dados_Contratuais = m
+		mode: import
+		queryGroup: 'Dados Contratuais'
+		source =
+				let
+				    Fonte = DB_PLUG,
+				    dbo_Dados_Contratuais = Fonte{[Schema="dbo",Item="Dados_Contratuais"]}[Data],
+				    #"Consultas Mescladas" = Table.NestedJoin(dbo_Dados_Contratuais, {"NContrato"}, Contratos, {"Nº Contrato"}, "Contratos", JoinKind.LeftOuter),
+				    #"Contratos Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "Contratos", {"Reajuste"}, {"Reajuste"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Contratos Expandido",{{"Reajuste", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

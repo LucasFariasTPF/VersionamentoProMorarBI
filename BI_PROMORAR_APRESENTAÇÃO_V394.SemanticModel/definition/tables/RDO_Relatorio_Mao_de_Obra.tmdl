@@ -1,0 +1,89 @@
+table RDO_Relatorio_Mao_de_Obra
+	lineageTag: 3fa2bad3-f9ea-4cfc-85c2-4867abc7aa95
+
+	measure 'Média Mão de Obra' = ROUNDUP(CALCULATE(SUM('RDO_Relatorio_Mao_de_Obra'[Qtde_Mao_de_Obra]))/if(and(MONTH(today()) = MONTH(MAX('RDO_Relatorio_Mao_de_Obra'[Data_Relatorio])), YEAR(today()) = YEAR(MAX('RDO_Relatorio_Mao_de_Obra'[Data_Relatorio]))), day(TODAY()),  DAY(EOMONTH(MAX('RDO_Relatorio_Mao_de_Obra'[Data_Relatorio]),0))),0)
+		lineageTag: 78d0ff64-2924-4ffd-9e59-5edaa5421463
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ID_da_Obra
+		dataType: string
+		lineageTag: db21c62d-e29b-4c1b-b890-5d961d44cfe4
+		summarizeBy: none
+		sourceColumn: ID_da_Obra
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Relatorio
+		dataType: string
+		lineageTag: 67d1b5ee-a8f5-478a-b2dc-7d6ae6dcc9a3
+		summarizeBy: none
+		sourceColumn: ID_Relatorio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Num_Relatorio
+		dataType: string
+		lineageTag: 6fe18be4-020f-468f-8826-366fc062c58e
+		summarizeBy: none
+		sourceColumn: Num_Relatorio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Relatorio
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 35cc0afb-ed91-4aa3-8eeb-de55057b2bf8
+		summarizeBy: none
+		sourceColumn: Data_Relatorio
+
+		variation Variation
+			isDefault
+			relationship: caefb683-7c99-4c85-a469-6094e76db87b
+			defaultHierarchy: LocalDateTable_ad198876-e063-4468-90a8-c8409d8c6d39.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Mao_de_Obra
+		dataType: string
+		lineageTag: d3ea6984-3a02-4f3e-a9c4-319eec57a6ea
+		summarizeBy: none
+		sourceColumn: Mao_de_Obra
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qtde_Mao_de_Obra
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d56bd34-f359-4d98-a560-7eb11923ca60
+		summarizeBy: sum
+		sourceColumn: Qtde_Mao_de_Obra
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria_Mao_de_Obra
+		dataType: string
+		lineageTag: 76c57fda-81ff-4153-840e-8b1959dd3075
+		summarizeBy: none
+		sourceColumn: Categoria_Mao_de_Obra
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RDO_Relatorio_Mao_de_Obra = m
+		mode: import
+		queryGroup: 'RDO''s'
+		source =
+				let
+				    Fonte = DB_PLUG,
+				    dbo_RDO_Relatorio_Mao_de_Obra = Fonte{[Schema="dbo",Item="RDO_Relatorio_Mao_de_Obra"]}[Data]
+				in
+				    dbo_RDO_Relatorio_Mao_de_Obra
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

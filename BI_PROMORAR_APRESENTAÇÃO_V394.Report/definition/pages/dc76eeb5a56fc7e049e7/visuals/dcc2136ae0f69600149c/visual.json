@@ -1,0 +1,937 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "dcc2136ae0f69600149c",
+  "position": {
+    "x": 145.87554269175106,
+    "y": 298.69753979739505,
+    "z": 0,
+    "height": 764.10998552821991,
+    "width": 1760.2315484804631,
+    "tabOrder": 15000
+  },
+  "visual": {
+    "visualType": "Gantt1448688115699",
+    "query": {
+      "queryState": {
+        "Resource": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PWA_ELEGIBILIDADE_TAREFAS_N1"
+                    }
+                  },
+                  "Property": "NomedaTarefa"
+                }
+              },
+              "queryRef": "PWA_ELEGIBILIDADE_TAREFAS_N1.NomedaTarefa",
+              "nativeQueryRef": "NomedaTarefa"
+            }
+          ]
+        },
+        "Task": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PWA_ELEGIBILIDADE_TAREFAS_N1"
+                    }
+                  },
+                  "Property": "NomedoProjeto_Tratado"
+                }
+              },
+              "queryRef": "PWA_ELEGIBILIDADE_TAREFAS_N1.NomedoProjeto_Tratado",
+              "nativeQueryRef": "NomedoProjeto_Tratado"
+            }
+          ]
+        },
+        "Legend": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PWA_ELEGIBILIDADE_TAREFAS_N1"
+                    }
+                  },
+                  "Property": "NomedatarefaCopia"
+                }
+              },
+              "queryRef": "PWA_ELEGIBILIDADE_TAREFAS_N1.NomedatarefaCopia",
+              "nativeQueryRef": "Etapa",
+              "displayName": "Etapa"
+            }
+          ]
+        },
+        "EndDate": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PWA_ELEGIBILIDADE_TAREFAS_N1"
+                        }
+                      },
+                      "Property": "DataTerminoGantt"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(PWA_ELEGIBILIDADE_TAREFAS_N1.DataTerminoGantt)",
+              "nativeQueryRef": "DataTerminoGantt mais recente"
+            }
+          ]
+        },
+        "StartDate": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PWA_ELEGIBILIDADE_TAREFAS_N1"
+                    }
+                  },
+                  "Property": "DataInicioGantt"
+                }
+              },
+              "queryRef": "PWA_ELEGIBILIDADE_TAREFAS_N1.DataInicioGantt",
+              "nativeQueryRef": "DataInicioGantt"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "PWA_ELEGIBILIDADE_TAREFAS_N1"
+                  }
+                },
+                "Property": "NomedoProjeto_Tratado"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "collapsedTasks": [
+        {
+          "properties": {
+            "list": {
+              "expr": {
+                "Literal": {
+                  "Value": "'[\"Parque Linear Campo do Sena\",\"Parque Linear Campo do Sena\",\"Parque Linear Campo do Sena\",\"Parque Linear Campo do Sena\",\"Parque Linear Campo do Sena\",\"Parque Linear Campo do Sena\",\"Parque Linear Campo do Sena\",\"Parque Linear Campo do Sena\",\"Encosta Lote 14\",\"Encosta Lote 14\",\"Encosta Lote 14\",\"Encosta Lote 14\",\"Encosta Lote 14\",\"Encosta Lote 14\",\"Encosta Lote 14\",\"Encosta Lote 14\",\"Encosta Lote 15\",\"Encosta Lote 15\",\"Encosta Lote 15\",\"Encosta Lote 15\",\"Encosta Lote 15\",\"Encosta Lote 15\",\"Encosta Lote 15\",\"Encosta Lote 15\",\"Encosta Novo Lote 2\",\"Encosta Novo Lote 2\",\"Encosta Novo Lote 2\",\"Encosta Novo Lote 2\",\"Encosta Novo Lote 2\",\"Encosta Novo Lote 2\",\"Encosta Novo Lote 2\",\"Encosta Novo Lote 2\",\"Encosta Novo Lote 3\",\"Encosta Novo Lote 3\",\"Encosta Novo Lote 3\",\"Encosta Novo Lote 3\",\"Encosta Novo Lote 3\",\"Encosta Novo Lote 3\",\"Encosta Novo Lote 3\",\"Encosta Novo Lote 3\",\"Encosta Novo Lote 4\",\"Encosta Novo Lote 4\",\"Encosta Novo Lote 4\",\"Encosta Novo Lote 4\",\"Encosta Novo Lote 4\",\"Encosta Novo Lote 4\",\"Encosta Novo Lote 4\",\"Encosta Novo Lote 4\",\"Urbanização Vila Brasil\",\"Urbanização Vila Brasil\",\"Urbanização Vila Brasil\",\"Urbanização Vila Brasil\",\"Urbanização Vila Brasil\",\"Urbanização Vila Brasil\",\"Urbanização Vila Brasil\",\"Urbanização Vila Brasil\",\"Encosta Novo Lote 20\",\"Encosta Novo Lote 20\",\"Encosta Novo Lote 20\",\"Encosta Novo Lote 20\",\"Encosta Novo Lote 20\",\"Encosta Novo Lote 20\",\"Encosta Novo Lote 20\",\"Habitacional São José\",\"Habitacional São José\",\"Habitacional São José\",\"Habitacional São José\",\"Habitacional São José\",\"Habitacional São José\",\"Habitacional São José\",\"Habitacional São José\",\"Parque Túnel Augusto Lucena\",\"Parque Túnel Augusto Lucena\",\"Parque Túnel Augusto Lucena\",\"Parque Túnel Augusto Lucena\",\"Parque Túnel Augusto Lucena\",\"Parque Túnel Augusto Lucena\",\"Parque Túnel Augusto Lucena\",\"Parque Túnel Augusto Lucena\",\"Urbanização Areinha\",\"Urbanização Areinha\",\"Urbanização Areinha\",\"Urbanização Areinha\",\"Urbanização Areinha\",\"Urbanização Areinha\",\"Urbanização Areinha\",\"Urbanização Areinha\",\"Urbanização Beira do Rio e Joca\",\"Urbanização Beira do Rio e Joca\",\"Urbanização Beira do Rio e Joca\",\"Urbanização Beira do Rio e Joca\",\"Urbanização Beira do Rio e Joca\",\"Urbanização Beira do Rio e Joca\",\"Urbanização Beira do Rio e Joca\",\"Urbanização Beira do Rio e Joca\",\"Comunidade do Bem Arrecifes\",\"Comunidade do Bem Arrecifes\",\"Comunidade do Bem Arrecifes\",\"Comunidade do Bem Arrecifes\",\"Comunidade do Bem Arrecifes\",\"Comunidade do Bem Arrecifes\",\"Comunidade do Bem Arrecifes\",\"Comunidade do Bem Arrecifes\",\"Canal Gregório de Caldas\",\"Canal Gregório de Caldas\",\"Canal Gregório de Caldas\",\"Canal Gregório de Caldas\",\"Canal Gregório de Caldas\",\"Canal Gregório de Caldas\",\"Canal Gregório de Caldas\",\"Canal Gregório de Caldas\",\"Encosta Novo Lote 1\",\"Encosta Novo Lote 1\",\"Encosta Novo Lote 1\",\"Encosta Novo Lote 1\",\"Encosta Novo Lote 1\",\"Encosta Novo Lote 1\",\"Encosta Novo Lote 1\",\"Encosta Novo Lote 1\",\"Dique Avenida Recife\",\"Dique Avenida Recife\",\"Dique Avenida Recife\",\"Dique Avenida Recife\",\"Dique Avenida Recife\",\"Dique Avenida Recife\",\"Dique Avenida Recife\",\"Dique Avenida Recife\",\"Microdrenagem e Mureta AML\",\"Microdrenagem e Mureta AML\",\"Microdrenagem e Mureta AML\",\"Microdrenagem e Mureta AML\",\"Microdrenagem e Mureta AML\",\"Microdrenagem e Mureta AML\",\"Microdrenagem e Mureta AML\",\"Microdrenagem e Mureta AML\",\"Parque Linear Jardim Uchôa\",\"Parque Linear Jardim Uchôa\",\"Parque Linear Jardim Uchôa\",\"Parque Linear Jardim Uchôa\",\"Parque Linear Jardim Uchôa\",\"Parque Linear Jardim Uchôa\",\"Parque Linear Jardim Uchôa\",\"Parque Linear Jardim Uchôa\",\"Reservatório Abdias e Chesf\",\"Reservatório Abdias e Chesf\",\"Reservatório Abdias e Chesf\",\"Reservatório Abdias e Chesf\",\"Reservatório Abdias e Chesf\",\"Reservatório Abdias e Chesf\",\"Reservatório Abdias e Chesf\",\"Reservatório Abdias e Chesf\",\"Terreno Bacia de Contenção Usina Asfalto\",\"Terreno Bacia de Contenção Usina Asfalto\",\"Terreno Bacia de Contenção Usina Asfalto\",\"Terreno Bacia de Contenção Usina Asfalto\",\"Terreno Bacia de Contenção Usina Asfalto\",\"Terreno Bacia de Contenção Usina Asfalto\",\"Terreno Bacia de Contenção Usina Asfalto\",\"Terreno Bacia de Contenção Usina Asfalto\",\"Urbanização Comunidade do Bem\",\"Urbanização Comunidade do Bem\",\"Urbanização Comunidade do Bem\",\"Urbanização Comunidade do Bem\",\"Urbanização Comunidade do Bem\",\"Urbanização Comunidade do Bem\",\"Urbanização Comunidade do Bem\",\"Urbanização Comunidade do Bem\",\"Perfilamento Rio Tejipió\",\"Perfilamento Rio Tejipió\",\"Perfilamento Rio Tejipió\",\"Perfilamento Rio Tejipió\",\"Perfilamento Rio Tejipió\",\"Perfilamento Rio Tejipió\",\"Perfilamento Rio Tejipió\",\"Perfilamento Rio Tejipió\",\"Encosta Novo Lote 22\",\"Encosta Novo Lote 22\",\"Encosta Novo Lote 22\",\"Encosta Novo Lote 22\",\"Encosta Novo Lote 22\",\"Encosta Novo Lote 22\",\"Encosta Novo Lote 22\",\"Complexo de Lazer Vila do Papel\",\"Complexo de Lazer Vila do Papel\",\"Complexo de Lazer Vila do Papel\",\"Complexo de Lazer Vila do Papel\",\"Complexo de Lazer Vila do Papel\",\"Complexo de Lazer Vila do Papel\",\"Complexo de Lazer Vila do Papel\",\"Complexo de Lazer Vila do Papel\",\"Urbanização Dancing Days\",\"Urbanização Dancing Days\",\"Urbanização Dancing Days\",\"Urbanização Dancing Days\",\"Urbanização Dancing Days\",\"Urbanização Dancing Days\",\"Urbanização Dancing Days\",\"Urbanização Dancing Days\",\"Habitacional Paris Dancing Days\",\"Habitacional Paris Dancing Days\",\"Habitacional Paris Dancing Days\",\"Habitacional Paris Dancing Days\",\"Habitacional Paris Dancing Days\",\"Habitacional Paris Dancing Days\",\"Habitacional Paris Dancing Days\",\"Habitacional Paris Dancing Days\",\"Urbanização Vila do Papel\",\"Urbanização Vila do Papel\",\"Urbanização Vila do Papel\",\"Urbanização Vila do Papel\",\"Urbanização Vila do Papel\",\"Urbanização Vila do Papel\",\"Urbanização Vila do Papel\",\"Urbanização Vila do Papel\",\"USF Comunidade do Bem\",\"USF Comunidade do Bem\",\"USF Comunidade do Bem\",\"USF Comunidade do Bem\",\"USF Comunidade do Bem\",\"USF Comunidade do Bem\",\"USF Comunidade do Bem\",\"USF Comunidade do Bem\",\"Reservatórios Imbiribeira\",\"Reservatórios Imbiribeira\",\"Reservatórios Imbiribeira\",\"Reservatórios Imbiribeira\",\"Reservatórios Imbiribeira\",\"Reservatórios Imbiribeira\",\"Reservatórios Imbiribeira\",\"Reservatórios Imbiribeira\",\"Perfilamento Rio Tejipió Etapa 2\",\"Perfilamento Rio Tejipió Etapa 2\",\"Perfilamento Rio Tejipió Etapa 2\",\"Perfilamento Rio Tejipió Etapa 2\",\"Perfilamento Rio Tejipió Etapa 2\",\"Perfilamento Rio Tejipió Etapa 2\",\"Perfilamento Rio Tejipió Etapa 2\",\"Perfilamento Rio Tejipió Etapa 2\",\"Complexo de Lazer Vila do Papel Ampliação\",\"Complexo de Lazer Vila do Papel Ampliação\",\"Complexo de Lazer Vila do Papel Ampliação\",\"Complexo de Lazer Vila do Papel Ampliação\",\"Complexo de Lazer Vila do Papel Ampliação\",\"Complexo de Lazer Vila do Papel Ampliação\",\"Complexo de Lazer Vila do Papel Ampliação\",\"Complexo de Lazer Vila do Papel Ampliação\",\"Encosta Novo Lote 23\",\"Encosta Novo Lote 23\",\"Encosta Novo Lote 23\",\"Encosta Novo Lote 23\",\"Encosta Novo Lote 23\",\"Encosta Novo Lote 23\",\"Encosta Novo Lote 23\",\"Encosta Novo Lote 23\",\"Encosta Novo Lote 24\",\"Encosta Novo Lote 24\",\"Encosta Novo Lote 24\",\"Encosta Novo Lote 24\",\"Encosta Novo Lote 24\",\"Encosta Novo Lote 24\",\"Encosta Novo Lote 24\",\"Encosta Novo Lote 24\",\"Espaços Sociais Comunidade do Bem Etapa 1\",\"Espaços Sociais Comunidade do Bem Etapa 1\",\"Espaços Sociais Comunidade do Bem Etapa 1\",\"Espaços Sociais Comunidade do Bem Etapa 1\",\"Espaços Sociais Comunidade do Bem Etapa 1\",\"Espaços Sociais Comunidade do Bem Etapa 1\",\"Espaços Sociais Comunidade do Bem Etapa 1\",\"Espaços Sociais Comunidade do Bem Etapa 1\",\"Habitacional Bulgária Dancing Days\",\"Habitacional Bulgária Dancing Days\",\"Habitacional Bulgária Dancing Days\",\"Habitacional Bulgária Dancing Days\",\"Habitacional Bulgária Dancing Days\",\"Habitacional Bulgária Dancing Days\",\"Habitacional Bulgária Dancing Days\",\"Habitacional Bulgária Dancing Days\",\"Parque Linear Coelhos\",\"Parque Linear Coelhos\",\"Parque Linear Coelhos\",\"Parque Linear Coelhos\",\"Parque Linear Coelhos\",\"Parque Linear Coelhos\",\"Parque Linear Coelhos\",\"Parque Linear Coelhos\",\"Reforço Parque Túnel Augusto Lucena\",\"Reforço Parque Túnel Augusto Lucena\",\"Reforço Parque Túnel Augusto Lucena\",\"Reforço Parque Túnel Augusto Lucena\",\"Reforço Parque Túnel Augusto Lucena\",\"Reforço Parque Túnel Augusto Lucena\",\"Reforço Parque Túnel Augusto Lucena\",\"Reforço Parque Túnel Augusto Lucena\",\"Urbanização Chico Mendes\",\"Urbanização Chico Mendes\",\"Urbanização Chico Mendes\",\"Urbanização Chico Mendes\",\"Urbanização Chico Mendes\",\"Urbanização Chico Mendes\",\"Urbanização Chico Mendes\",\"Urbanização Chico Mendes\",\"Reservatórios Imbiribeira Etapa 4 (Universo)\",\"Reservatórios Imbiribeira Etapa 4 (Universo)\",\"Reservatórios Imbiribeira Etapa 4 (Universo)\",\"Reservatórios Imbiribeira Etapa 4 (Universo)\",\"Reservatórios Imbiribeira Etapa 4 (Universo)\",\"Reservatórios Imbiribeira Etapa 4 (Universo)\",\"Reservatórios Imbiribeira Etapa 4 (Universo)\",\"Reservatórios Imbiribeira Etapa 4 (Universo)\",\"Urbanização Coelhos\",\"Urbanização Coelhos\",\"Urbanização Coelhos\",\"Urbanização Coelhos\",\"Urbanização Coelhos\",\"Urbanização Coelhos\",\"Urbanização Coelhos\",\"Urbanização Coelhos\",\"Canais Chesf e Vietnã\",\"Canais Chesf e Vietnã\",\"Canais Chesf e Vietnã\",\"Canais Chesf e Vietnã\",\"Canais Chesf e Vietnã\",\"Canais Chesf e Vietnã\",\"Canais Chesf e Vietnã\",\"Canais Chesf e Vietnã\",\"Centro Comunitário Vila do Papel\",\"Centro Comunitário Vila do Papel\",\"Centro Comunitário Vila do Papel\",\"Centro Comunitário Vila do Papel\",\"Centro Comunitário Vila do Papel\",\"Centro Comunitário Vila do Papel\",\"Centro Comunitário Vila do Papel\",\"Centro Comunitário Vila do Papel\",\"Centro de Reciclagem Comunidade do Bem\",\"Centro de Reciclagem Comunidade do Bem\",\"Centro de Reciclagem Comunidade do Bem\",\"Centro de Reciclagem Comunidade do Bem\",\"Centro de Reciclagem Comunidade do Bem\",\"Centro de Reciclagem Comunidade do Bem\",\"Centro de Reciclagem Comunidade do Bem\",\"Centro de Reciclagem Comunidade do Bem\",\"Centros, Vestiário e Quiosque Vila Brasil\",\"Centros, Vestiário e Quiosque Vila Brasil\",\"Centros, Vestiário e Quiosque Vila Brasil\",\"Centros, Vestiário e Quiosque Vila Brasil\",\"Centros, Vestiário e Quiosque Vila Brasil\",\"Centros, Vestiário e Quiosque Vila Brasil\",\"Centros, Vestiário e Quiosque Vila Brasil\",\"Centros, Vestiário e Quiosque Vila Brasil\",\"Creche Comunidade do Bem\",\"Creche Comunidade do Bem\",\"Creche Comunidade do Bem\",\"Creche Comunidade do Bem\",\"Creche Comunidade do Bem\",\"Creche Comunidade do Bem\",\"Creche Comunidade do Bem\",\"Creche Comunidade do Bem\",\"Ecoestação Comunidade do Bem\",\"Ecoestação Comunidade do Bem\",\"Ecoestação Comunidade do Bem\",\"Ecoestação Comunidade do Bem\",\"Ecoestação Comunidade do Bem\",\"Ecoestação Comunidade do Bem\",\"Ecoestação Comunidade do Bem\",\"Ecoestação Comunidade do Bem\",\"Habitacional H2 Vila do Papel\",\"Habitacional H2 Vila do Papel\",\"Habitacional H2 Vila do Papel\",\"Habitacional H2 Vila do Papel\",\"Habitacional H2 Vila do Papel\",\"Habitacional H2 Vila do Papel\",\"Habitacional H2 Vila do Papel\",\"Habitacional H2 Vila do Papel\",\"Parque de Agricultura Vila Brasil\",\"Parque de Agricultura Vila Brasil\",\"Parque de Agricultura Vila Brasil\",\"Parque de Agricultura Vila Brasil\",\"Parque de Agricultura Vila Brasil\",\"Parque de Agricultura Vila Brasil\",\"Parque de Agricultura Vila Brasil\",\"Parque de Agricultura Vila Brasil\",\"Píer Vila Brasil\",\"Píer Vila Brasil\",\"Píer Vila Brasil\",\"Píer Vila Brasil\",\"Píer Vila Brasil\",\"Píer Vila Brasil\",\"Píer Vila Brasil\",\"Píer Vila Brasil\",\"Reservatórios Imbiribeira Etapa 2 (Ferreira Costa)\",\"Reservatórios Imbiribeira Etapa 2 (Ferreira Costa)\",\"Reservatórios Imbiribeira Etapa 2 (Ferreira Costa)\",\"Reservatórios Imbiribeira Etapa 2 (Ferreira Costa)\",\"Reservatórios Imbiribeira Etapa 2 (Ferreira Costa)\",\"Reservatórios Imbiribeira Etapa 2 (Ferreira Costa)\",\"Reservatórios Imbiribeira Etapa 2 (Ferreira Costa)\",\"Reservatórios Imbiribeira Etapa 2 (Ferreira Costa)\",\"Canal Gregório de Caldas Etapa 2\",\"Canal Gregório de Caldas Etapa 2\",\"Canal Gregório de Caldas Etapa 2\",\"Canal Gregório de Caldas Etapa 2\",\"Canal Gregório de Caldas Etapa 2\",\"Canal Gregório de Caldas Etapa 2\",\"Canal Gregório de Caldas Etapa 2\",\"Canal Gregório de Caldas Etapa 2\",\"Reservatório BR-101\",\"Reservatório BR-101\",\"Reservatório BR-101\",\"Reservatório BR-101\",\"Reservatório BR-101\",\"Reservatório BR-101\",\"Reservatório BR-101\",\"Reservatório BR-101\",\"Reservatório BR-232\",\"Reservatório BR-232\",\"Reservatório BR-232\",\"Reservatório BR-232\",\"Reservatório BR-232\",\"Reservatório BR-232\",\"Reservatório BR-232\",\"Reservatório BR-232\",\"Comporta Dancing Days\",\"Comporta Dancing Days\",\"Comporta Dancing Days\",\"Comporta Dancing Days\",\"Comporta Dancing Days\",\"Comporta Dancing Days\",\"Comporta Dancing Days\",\"Comporta Dancing Days\",\"Parque Linear Campo do Sena Etapa 2\",\"Parque Linear Campo do Sena Etapa 2\",\"Parque Linear Campo do Sena Etapa 2\",\"Parque Linear Campo do Sena Etapa 2\",\"Parque Linear Campo do Sena Etapa 2\",\"Parque Linear Campo do Sena Etapa 2\",\"Parque Linear Campo do Sena Etapa 2\",\"Parque Linear Campo do Sena Etapa 2\",\"Reservatórios Dancing Days\",\"Reservatórios Dancing Days\",\"Reservatórios Dancing Days\",\"Reservatórios Dancing Days\",\"Reservatórios Dancing Days\",\"Reservatórios Dancing Days\",\"Reservatórios Dancing Days\",\"Reservatórios Dancing Days\",\"Reservatórios Imbiribeira Etapa 3 (Ferreira Costa)\",\"Reservatórios Imbiribeira Etapa 3 (Ferreira Costa)\",\"Reservatórios Imbiribeira Etapa 3 (Ferreira Costa)\",\"Reservatórios Imbiribeira Etapa 3 (Ferreira Costa)\",\"Reservatórios Imbiribeira Etapa 3 (Ferreira Costa)\",\"Reservatórios Imbiribeira Etapa 3 (Ferreira Costa)\",\"Reservatórios Imbiribeira Etapa 3 (Ferreira Costa)\",\"Reservatórios Imbiribeira Etapa 3 (Ferreira Costa)\",\"Urbanização Comunidade do Bem Etapa 2\",\"Urbanização Comunidade do Bem Etapa 2\",\"Urbanização Comunidade do Bem Etapa 2\",\"Urbanização Comunidade do Bem Etapa 2\",\"Urbanização Comunidade do Bem Etapa 2\",\"Urbanização Comunidade do Bem Etapa 2\",\"Urbanização Comunidade do Bem Etapa 2\",\"Urbanização Comunidade do Bem Etapa 2\",\"Encosta Novo Lote 21\",\"Encosta Novo Lote 21\",\"Encosta Novo Lote 21\",\"Encosta Novo Lote 21\",\"Encosta Novo Lote 21\",\"Encosta Novo Lote 21\",\"Encosta Novo Lote 21\"]'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "collapsedTasksUpdateId": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "'\"ae404ca3-93ba-44ac-8e2f-9f30edb9fd92\"'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "daysOff": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Etapa'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0.4
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFAA00'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "PWA_ELEGIBILIDADE_TAREFAS_N1"
+                          }
+                        },
+                        "Property": "NomedatarefaCopia"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'1. Projeto'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E4AC19'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "PWA_ELEGIBILIDADE_TAREFAS_N1"
+                          }
+                        },
+                        "Property": "NomedatarefaCopia"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'2. Elegibilidade BID'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#08E0E0'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "PWA_ELEGIBILIDADE_TAREFAS_N1"
+                          }
+                        },
+                        "Property": "NomedatarefaCopia"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'3. Aprovação'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FF0060'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "PWA_ELEGIBILIDADE_TAREFAS_N1"
+                          }
+                        },
+                        "Property": "NomedatarefaCopia"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'4. Licitação'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#34CC66'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "PWA_ELEGIBILIDADE_TAREFAS_N1"
+                          }
+                        },
+                        "Property": "NomedatarefaCopia"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'8. Execução da Obra'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0.1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "PWA_ELEGIBILIDADE_TAREFAS_N1"
+                          }
+                        },
+                        "Property": "NomedatarefaCopia"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'7. Emissão OS'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 9,
+                      "Percent": 0.2
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "PWA_ELEGIBILIDADE_TAREFAS_N1"
+                          }
+                        },
+                        "Property": "NomedatarefaCopia"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'6. NO para OS'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "groupTasks": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "scrollToCurrentTime": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "barsRoundedCorners": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "displayGridLines": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "taskResource": [
+        {
+          "properties": {
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Inside'"
+                }
+              }
+            },
+            "fullText": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "widthByTask": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "taskLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0.4
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "250D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dateType": [
+        {
+          "properties": {
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Month'"
+                }
+              }
+            },
+            "todayColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0.4
+                    }
+                  }
+                }
+              }
+            },
+            "axisColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0.4
+                    }
+                  }
+                }
+              }
+            },
+            "axisTextColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0.4
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "taskCompletion": [
+        {
+          "properties": {
+            "maxCompletion": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "taskConfig": [
+        {
+          "properties": {
+            "height": {
+              "expr": {
+                "Literal": {
+                  "Value": "40D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "tooltipConfig": [
+        {
+          "properties": {
+            "dateFormat": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dd/MM/yyyy'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gráfico de Gantt'"
+                }
+              }
+            },
+            "heading": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Heading3'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00284D'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "4c32660637f9992cd658",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PWA_ELEGIBILIDADE_TAREFAS_N1"
+              }
+            },
+            "Property": "Tipo_Proj"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "PWA_ELEGIBILIDADE_TAREFAS_N1",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "p"
+                          }
+                        },
+                        "Property": "Tipo_Proj"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Elegibilidade'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "c7e42baf20d144baa698",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PWA_ELEGIBILIDADE_TAREFAS_N1"
+              }
+            },
+            "Property": "NomedatarefaCopia"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "PWA_ELEGIBILIDADE_TAREFAS_N1",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "p"
+                          }
+                        },
+                        "Property": "NomedatarefaCopia"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'1. Projeto'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'4. Licitação'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'8. Execução da Obra'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {}
+            }
+          ]
+        }
+      },
+      {
+        "name": "c398704b82d36dca26a0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PWA_ELEGIBILIDADE_TAREFAS_N1"
+              }
+            },
+            "Property": "DataTerminoGantt é maior que Hoje?"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      }
+    ]
+  }
+}

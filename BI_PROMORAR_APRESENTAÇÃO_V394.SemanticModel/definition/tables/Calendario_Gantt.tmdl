@@ -1,0 +1,36 @@
+table Calendario_Gantt
+	lineageTag: ebb44d86-607a-494d-9133-bc51bafc9ea6
+
+	column Date
+		formatString: Short Date
+		lineageTag: 167ae103-188b-4a24-8bda-d06aeea93e11
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: b9f7ef59-c15e-4d1e-8219-ecb0c6226d97
+			defaultHierarchy: LocalDateTable_1778e124-de80-4d92-a2ca-c0707e37b3ab.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column InicioMes =
+			
+			IF(DAY(Calendario_Gantt[Date])=1 && MONTH(Calendario_Gantt[Date]) IN {1,5,9},TRUE(),FALSE())
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4f095fd2-55a1-42ae-b3b7-776f2e8774f6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario_Gantt = calculated
+		mode: import
+		source = ```
+				
+				 
+				CALENDAR([Data_Inicio_Elegibilidade_N2_Medida],[Data_Termino_Elegibilidade_N2_Medida])
+				```
+
+	annotation PBI_Id = 21eed3e0715e4671992da28556b624a6
+

@@ -1,0 +1,165 @@
+table RESUMO
+	lineageTag: d219efbd-aa8c-4d1f-985b-395cfe5ecd07
+
+	column AÇÃO
+		dataType: string
+		lineageTag: 915c16a2-0665-4974-b8c3-297ecb9cc2f5
+		summarizeBy: none
+		sourceColumn: AÇÃO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ETAPA GERAL'
+		dataType: string
+		lineageTag: a7548b06-0144-4519-8ab3-c9b2017c1301
+		summarizeBy: none
+		sourceColumn: ETAPA GERAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROJETOS
+		dataType: string
+		lineageTag: 51bc88c3-48df-4235-9f3a-a8177dc7299a
+		summarizeBy: none
+		sourceColumn: PROJETOS
+
+		annotation SummarizationSetBy = Automatic
+
+	column ELEGIBILIDADE
+		dataType: string
+		lineageTag: 5a82ebc5-a9aa-4a37-a877-4be6725d4a2b
+		summarizeBy: none
+		sourceColumn: ELEGIBILIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column LICITAÇÃO
+		dataType: string
+		lineageTag: f4d0f377-bfed-4c30-960e-456e794e8131
+		summarizeBy: none
+		sourceColumn: LICITAÇÃO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NO PARA OS'
+		dataType: string
+		lineageTag: 4d63a09d-3299-49d7-b493-1b035b1df1c2
+		summarizeBy: none
+		sourceColumn: NO PARA OS
+
+		annotation SummarizationSetBy = Automatic
+
+	column OBRA
+		dataType: string
+		lineageTag: 4a8e8ed2-dfc1-4896-9506-b1c78a5b5e34
+		summarizeBy: none
+		sourceColumn: OBRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EMISSÃO DE OS'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 68c51f46-bd90-4c38-96ab-dbe36e77bd53
+		summarizeBy: none
+		sourceColumn: EMISSÃO DE OS
+
+		variation Variation
+			isDefault
+			relationship: 9b0e2e8c-9846-4efd-8892-bb1a824d37da
+			defaultHierarchy: LocalDateTable_113d67d6-2666-481e-bf52-012bd60db40d.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'ACESSO ÀS PASTAS'
+		dataType: string
+		lineageTag: 8d8560cf-646e-420f-a020-7b9ae947a4a6
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: ACESSO ÀS PASTAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRIORITÁRIA
+		dataType: string
+		lineageTag: d9bc88c6-9173-4bbd-9510-65cbba4811af
+		summarizeBy: none
+		sourceColumn: PRIORITÁRIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ÚLTIMA ATUALIZAÇÃO'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: d198fac3-9444-40ea-a532-deeaa1b2465e
+		summarizeBy: none
+		sourceColumn: ÚLTIMA ATUALIZAÇÃO
+
+		variation Variation
+			isDefault
+			relationship: 026ab167-4924-4875-b9de-e2ee63e797ca
+			defaultHierarchy: LocalDateTable_4fc3a9c7-d038-4b97-81e5-f1435371b4aa.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Status Pendencia Geral' =
+			
+			VAR IsPendenteBID =
+			    'RESUMO'[PROJETOS] = "AGUARDANDO BID" ||
+			    'RESUMO'[ELEGIBILIDADE] = "AGUARDANDO BID" ||
+			    'RESUMO'[LICITAÇÃO] = "AGUARDANDO BID" ||
+			    'RESUMO'[NO PARA OS] = "AGUARDANDO BID"
+			
+			VAR IsPendenteGGP =
+			    'RESUMO'[PROJETOS] = "AGUARDANDO ENVIO AO BID" ||
+			    'RESUMO'[ELEGIBILIDADE] = "AGUARDANDO ENVIO AO BID" ||
+			    'RESUMO'[LICITAÇÃO] = "AGUARDANDO ENVIO AO BID" ||
+			    'RESUMO'[NO PARA OS] = "AGUARDANDO ENVIO AO BID"
+			
+			RETURN
+			    IF(IsPendenteBID && IsPendenteGGP, "Ambos Pendentes",
+			        IF(IsPendenteBID, "Pendente Aprovação (BID)",
+			            IF(IsPendenteGGP, "Pendente Envio (GGP)",
+			                "Nenhum"
+			            )
+			        )
+			    )
+		lineageTag: 6e009678-6e33-4e1e-bab1-a6b08602c8ff
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column FimOS = RESUMO[Emissão de OS] + 1
+		formatString: General Date
+		lineageTag: 9e1e8ec7-bcf7-4220-ab81-557fb50e5826
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: be17bda4-0b53-4863-bc9a-fed515493ab0
+			defaultHierarchy: LocalDateTable_2341ae78-7dee-4d4a-aee8-47b253fb793e.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RESUMO = m
+		mode: import
+		queryGroup: 'Fluxo BID'
+		source =
+				let
+				    Fonte = FONTE_FLUXO_BID,
+				    RESUMO_Sheet = Fonte{[Item="RESUMO",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(RESUMO_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"COMPONENTE", type text}, {"AÇÃO", type text}, {"ETAPA GERAL", type text}, {"PROJETOS", type text}, {"ELEGIBILIDADE", type text}, {"LICITAÇÃO", type text}, {"NO PARA OS", type text}, {"OBRA", type text}, {"EMISSÃO DE OS", type date}, {"ACESSO ÀS PASTAS", type text}, {"PRIORITÁRIA", type text}, {"ÚLTIMA ATUALIZAÇÃO", type date}}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado",{"AÇÃO", "ETAPA GERAL", "PROJETOS", "ELEGIBILIDADE", "LICITAÇÃO", "NO PARA OS", "OBRA", "EMISSÃO DE OS", "ACESSO ÀS PASTAS", "PRIORITÁRIA", "ÚLTIMA ATUALIZAÇÃO"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Outras Colunas Removidas", each [AÇÃO] <> null and [AÇÃO] <> "")
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

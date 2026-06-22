@@ -1,0 +1,48 @@
+table CadastroSemana_Calendario_LINHA_DO_TEMPO
+	lineageTag: e664bd00-68f4-4b21-90a5-0a260d5a93b6
+
+	column 'Semana do Mês'
+		dataType: int64
+		formatString: 0
+		lineageTag: 46e8b4e6-1e94-4187-8ed1-d47108282ed7
+		summarizeBy: none
+		sourceColumn: Semana do Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana texto'
+		dataType: string
+		lineageTag: 60371f9a-4f30-4761-9c04-b628059bf9f8
+		summarizeBy: none
+		sourceColumn: Semana texto
+		sortByColumn: 'Semana do Mês'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana texto abreviado'
+		dataType: string
+		lineageTag: a1d9c386-160a-4ebb-bdae-6adc5b040479
+		summarizeBy: none
+		sourceColumn: Semana texto abreviado
+		sortByColumn: 'Semana do Mês'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CadastroSemana_Calendario_LINHA_DO_TEMPO = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("RcirDcAwEETBVqLFJv42Yng6YGCY9A8jPbJsNBGqKtr3Pd95YFWWUPPCxnYv7OzwwsFOL5zs8sKlzB8=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Semana do Mês" = _t, #"Semana texto" = _t, #"Semana texto abreviado" = _t]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(Fonte,{{"Semana do Mês", Int64.Type}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,54 @@
+table ContagemStatusArquivoAnexos
+	lineageTag: a2ceaf6a-623a-4556-93db-84a22821651c
+
+	column AÇÃO
+		lineageTag: ed2321e0-8258-43ea-ba7d-62f8da5acf11
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [AÇÃO]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ETAPA FLUXO'
+		lineageTag: e776300f-3bb3-4120-a148-1bb046df7e3a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ETAPA FLUXO]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Anexo
+		lineageTag: 1ba11e01-fa05-410b-9a83-e3a29956a524
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Anexo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		lineageTag: 4b03b488-87a8-404f-ad20-6d08187e7cf5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Status]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ContagemStatusArquivoAnexos = calculated
+		mode: import
+		source = ```
+				
+				UNION(
+				    SELECTCOLUMNS(ELEGIBILIDADE, "AÇÃO", ELEGIBILIDADE[AÇÃO], "ETAPA FLUXO", ELEGIBILIDADE[ETAPA FLUXO], "Anexo", "Anexo 01", "Status", ELEGIBILIDADE[STATUS ARQUIVOANEXO 01]),
+				    SELECTCOLUMNS(ELEGIBILIDADE, "AÇÃO", ELEGIBILIDADE[AÇÃO], "ETAPA FLUXO", ELEGIBILIDADE[ETAPA FLUXO], "Anexo", "Anexo 02", "Status", ELEGIBILIDADE[STATUS ARQUIVOANEXO 02]),
+				    SELECTCOLUMNS(ELEGIBILIDADE, "AÇÃO", ELEGIBILIDADE[AÇÃO], "ETAPA FLUXO", ELEGIBILIDADE[ETAPA FLUXO], "Anexo", "Anexo 03", "Status", ELEGIBILIDADE[STATUS ARQUIVOANEXO 03]),
+				    SELECTCOLUMNS(ELEGIBILIDADE, "AÇÃO", ELEGIBILIDADE[AÇÃO], "ETAPA FLUXO", ELEGIBILIDADE[ETAPA FLUXO], "Anexo", "Anexo 04", "Status", ELEGIBILIDADE[STATUS ARQUIVOANEXO 04]),
+				    SELECTCOLUMNS(ELEGIBILIDADE, "AÇÃO", ELEGIBILIDADE[AÇÃO], "ETAPA FLUXO", ELEGIBILIDADE[ETAPA FLUXO], "Anexo", "Anexo 05", "Status", ELEGIBILIDADE[STATUS ARQUIVOANEXO 05]),
+				    SELECTCOLUMNS(ELEGIBILIDADE, "AÇÃO", ELEGIBILIDADE[AÇÃO], "ETAPA FLUXO", ELEGIBILIDADE[ETAPA FLUXO], "Anexo", "Anexo 06", "Status", ELEGIBILIDADE[STATUS ARQUIVOANEXO 06]),
+				    SELECTCOLUMNS(ELEGIBILIDADE, "AÇÃO", ELEGIBILIDADE[AÇÃO], "ETAPA FLUXO", ELEGIBILIDADE[ETAPA FLUXO], "Anexo", "Anexo 07", "Status", ELEGIBILIDADE[STATUS ARQUIVOANEXO 07]),
+				    SELECTCOLUMNS(ELEGIBILIDADE, "AÇÃO", ELEGIBILIDADE[AÇÃO], "ETAPA FLUXO", ELEGIBILIDADE[ETAPA FLUXO], "Anexo", "Anexo 08", "Status", ELEGIBILIDADE[STATUS ARQUIVOANEXO 08])
+				)
+				
+				```
+
+	annotation PBI_Id = e38d586d5eca4814812f2d25fcf8fc96
+

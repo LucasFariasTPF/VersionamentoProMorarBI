@@ -1,0 +1,92 @@
+table PWA_ELEGIBILIDADE_RESPONSAVEIS_PACOTES
+	lineageTag: d6bffe68-a15a-4328-8057-d0b53b0f3260
+
+	column IddeProjeto
+		dataType: string
+		lineageTag: 4dc2edf3-f54c-4801-9e8f-4338d13dc8d2
+		summarizeBy: none
+		sourceColumn: IddeProjeto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Responsavel
+		dataType: string
+		lineageTag: 82451738-33a3-41fd-a171-159dac31e714
+		summarizeBy: none
+		sourceColumn: Responsavel
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdTarefa
+		dataType: string
+		lineageTag: 7743c50c-1eca-4fe7-9ae5-148fc78b7e88
+		summarizeBy: none
+		sourceColumn: IdTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PWA_ELEGIBILIDADE_RESPONSAVEIS_PACOTES = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+		source =
+				let
+				BaseUrl = "https://tpfecombr.sharepoint.com/sites/PWAD/_api/ProjectServer
+				",
+				Fonte = OData.Feed("https://tpfecombr.sharepoint.com/sites/pwad/_api/Projectdata/
+				", null, [Implementation="2.0"]),
+				Projetos_table = Fonte{[Name="Projetos",Signature="table"]}[Data],
+				
+				// Filtrar apenas "Elegibilidade" e manter colunas úteis
+				#"Coluna Duplicada" = Table.DuplicateColumn(Projetos_table, "NomedoProjeto", "NomedoProjeto - Copiar"),
+				#"Dividir Coluna por Delimitador" = Table.SplitColumn(#"Coluna Duplicada", "NomedoProjeto - Copiar", Splitter.SplitTextByEachDelimiter({" - "}, QuoteStyle.Csv, false), {"NomedoProjeto.1", "NomedoProjeto.2"}),
+				#"Linhas Filtradas" = Table.SelectRows(#"Dividir Coluna por Delimitador", each ([NomedoProjeto.1] = "Elegibilidade")),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas",{"IddeProjeto"}),
+				// Projetos distintos (uma chamada por projeto)
+				ProjetosDistinct = Table.Distinct(Table.SelectColumns(#"Outras Colunas Removidas", {"IddeProjeto"})),
+				
+				// Função que traz todas as Tasks de um projeto com seus Predecessors (usa $expand=Predecessors)
+				GetTasksNotes = (projId as text) as table =>
+				    let
+				        // Monta caminho relativo para chamar Tasks com expand
+				        // Observação: dependendo do endpoint, talvez precise de encoding ou usar Query options ($expand)
+				        Relative = "Projects(guid'" & projId & "')/Tasks?$expand=Notes",
+				        Response = try Json.Document(Web.Contents(BaseUrl, [ RelativePath = Relative, Headers = [ Accept = "application/json;odata=nometadata" ] ])) otherwise [value = {}],
+				        Items = if Record.HasFields(Response, "value") then Response[value] else {},
+				        // Se não houver itens, retornar tabela vazia com esquema conhecido
+				        RawTable = if (Type.Is(Value.Type(Items), type list) and List.Count(Items) > 0)
+				                   then Table.FromList(Items, Splitter.SplitByNothing(), null, null, ExtraValues.Error)
+				                   else #table({}, {}),
+				        // Expandir records de task; incluir os campos que precisar (Id, Name, Predecessors)
+				        Expanded =
+				            if Table.RowCount(RawTable) = 0 then
+				                #table({"Id","Notes"}, {})
+				            else
+				                let
+				                    t1 = Table.ExpandRecordColumn(RawTable, "Column1", {"Id","Notes"}, {"TaskId","Notes"}),
+				                    // adicionar ProjectId em cada linha
+				                    t2 = Table.AddColumn(t1, "ProjectId", each projId, type text)
+				                in
+				                    t2
+				    in
+				        Expanded,
+				
+				// Chamar a função para cada projeto (uma chamada por projeto)
+				ProjetosWithTasks = Table.AddColumn(ProjetosDistinct, "TasksTable", each GetTasksNotes([IddeProjeto])),
+				
+				// Expandir tasks por projeto
+				#"Explodir Tasks" = Table.ExpandTableColumn(ProjetosWithTasks, "TasksTable", {"TaskId", "Notes"}, {"TaskId", "Notes"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Explodir Tasks",{{"TaskId", "IdTarefa"}, {"Notes", "Responsavel"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"IdTarefa", type text}, {"Responsavel", type text}})
+				in
+				    #"Tipo Alterado"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

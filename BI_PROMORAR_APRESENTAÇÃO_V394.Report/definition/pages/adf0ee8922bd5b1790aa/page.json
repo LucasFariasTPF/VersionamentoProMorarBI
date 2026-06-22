@@ -1,0 +1,325 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "adf0ee8922bd5b1790aa",
+  "displayName": "ELEGIBILIDADE_LICITAÇÃO",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "85b5b6bb356d34390783",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PWA_ELEGIBILIDADE"
+              }
+            },
+            "Property": "Ação com etapa de Projeto com Término Real ou Elegibilidade com Início Real"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "3341264fe8c667195551",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PWA_ELEGIBILIDADE"
+              }
+            },
+            "Property": "Tipo_Proj"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "PWA_ELEGIBILIDADE",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "p"
+                          }
+                        },
+                        "Property": "Tipo_Proj"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Elegibilidade'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {}
+            }
+          ]
+        }
+      },
+      {
+        "name": "11bc2392dd4e0b0d362e",
+        "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PWA_ELEGIBILIDADE_TAREFAS_N1"
+              }
+            },
+            "Property": "NomedaTarefa"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {}
+            }
+          ]
+        }
+      }
+    ],
+    "filterSortOrder": "Custom"
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Painel Plug Promorar (2) 1.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "Painel_Plug_Promorar_(2)_119765756620243746.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Normal'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "fff59c765c5836e27109",
+      "target": "f2b9269601712da62ad1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7f9b67fac5361858e0d3",
+      "target": "f2b9269601712da62ad1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7bcb71fd72f5e02bdb59",
+      "target": "f2b9269601712da62ad1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "40861e5d91a28a940a8e",
+      "target": "f2b9269601712da62ad1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "15b9fbef14d1087ec861",
+      "target": "f2b9269601712da62ad1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c91cbf88d110d32e3585",
+      "target": "f2b9269601712da62ad1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "239d09db5758eeee0cc2",
+      "target": "f2b9269601712da62ad1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6f4608b3696d380704c2",
+      "target": "f2b9269601712da62ad1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ffdc0e50022d2d9f25db",
+      "target": "f2b9269601712da62ad1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "40861e5d91a28a940a8e",
+      "target": "c91cbf88d110d32e3585",
+      "type": "NoFilter"
+    },
+    {
+      "source": "40861e5d91a28a940a8e",
+      "target": "239d09db5758eeee0cc2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "40861e5d91a28a940a8e",
+      "target": "6f4608b3696d380704c2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "40861e5d91a28a940a8e",
+      "target": "ffdc0e50022d2d9f25db",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8eaca087e515bdc59839",
+      "target": "ffdc0e50022d2d9f25db",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8eaca087e515bdc59839",
+      "target": "6f4608b3696d380704c2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8eaca087e515bdc59839",
+      "target": "239d09db5758eeee0cc2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8eaca087e515bdc59839",
+      "target": "c91cbf88d110d32e3585",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8eaca087e515bdc59839",
+      "target": "f2b9269601712da62ad1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "40861e5d91a28a940a8e",
+      "target": "2553701fd0b0db31dd08",
+      "type": "NoFilter"
+    },
+    {
+      "source": "40861e5d91a28a940a8e",
+      "target": "893b1da57252ce290c23",
+      "type": "NoFilter"
+    },
+    {
+      "source": "40861e5d91a28a940a8e",
+      "target": "b85cf012489b813b4a90",
+      "type": "NoFilter"
+    },
+    {
+      "source": "40861e5d91a28a940a8e",
+      "target": "c694e02ac008788743ce",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8eaca087e515bdc59839",
+      "target": "2553701fd0b0db31dd08",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8eaca087e515bdc59839",
+      "target": "893b1da57252ce290c23",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8eaca087e515bdc59839",
+      "target": "b85cf012489b813b4a90",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8eaca087e515bdc59839",
+      "target": "c694e02ac008788743ce",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8eaca087e515bdc59839",
+      "target": "fff59c765c5836e27109",
+      "type": "NoFilter"
+    }
+  ]
+}

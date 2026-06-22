@@ -1,0 +1,288 @@
+table Info_Extras_Ações_EL_OS
+	isHidden
+	lineageTag: 738867a7-2ffc-4d3b-8110-adcb06fcd07a
+
+	column Indice
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 04622f51-7449-4e23-ad5a-19f621cafa6b
+		summarizeBy: sum
+		sourceColumn: Indice
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column auxiliar
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8820cad4-8e77-419c-81ba-4d1f174d3803
+		summarizeBy: sum
+		sourceColumn: auxiliar
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TítulodoProjeto
+		dataType: string
+		isHidden
+		lineageTag: 7584148e-48b1-4e3b-8c7b-5b20d560a5a6
+		summarizeBy: none
+		sourceColumn: TítulodoProjeto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ELEG. ANEXO 01'
+		dataType: string
+		isHidden
+		lineageTag: 725ad45c-c4ba-4fb4-ae27-c7c49f9e38e5
+		summarizeBy: none
+		sourceColumn: ELEG. ANEXO 01
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ELEG. ANEXO 02'
+		dataType: string
+		isHidden
+		lineageTag: 1c48ce31-57fa-49c6-9268-3df9439b5a34
+		summarizeBy: none
+		sourceColumn: ELEG. ANEXO 02
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ELEG. ANEXO 03'
+		dataType: string
+		isHidden
+		lineageTag: c78a3923-1ed0-4553-9c22-fd19f91e2af0
+		summarizeBy: none
+		sourceColumn: ELEG. ANEXO 03
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ELEG. ANEXO 04'
+		dataType: string
+		isHidden
+		lineageTag: 2e104c38-26cd-4709-99a1-b5885e1c6496
+		summarizeBy: none
+		sourceColumn: ELEG. ANEXO 04
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ELEG. ANEXO 05'
+		dataType: string
+		isHidden
+		lineageTag: 0f51d028-e82d-42d3-9730-0e2685b02d3b
+		summarizeBy: none
+		sourceColumn: ELEG. ANEXO 05
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ELEG. ANEXO 06'
+		dataType: string
+		isHidden
+		lineageTag: d31aa1ab-ca02-45eb-b76a-1551f0677206
+		summarizeBy: none
+		sourceColumn: ELEG. ANEXO 06
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ELEG. ANEXO 07'
+		dataType: string
+		isHidden
+		lineageTag: c8d49bc5-2f5a-4370-b615-20e363e9ca6b
+		summarizeBy: none
+		sourceColumn: ELEG. ANEXO 07
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OS ANEXO 01'
+		dataType: string
+		isHidden
+		lineageTag: 2e6e075a-ee1e-4319-94c6-a3b8844e3a4a
+		summarizeBy: none
+		sourceColumn: OS ANEXO 01
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OS ANEXO 02'
+		dataType: string
+		isHidden
+		lineageTag: 9c7b014e-74ce-43d5-88c6-13fd82183c35
+		summarizeBy: none
+		sourceColumn: OS ANEXO 02
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OS ANEXO 03'
+		dataType: string
+		isHidden
+		lineageTag: a7b99e27-c043-4fd9-86da-240c57fef8e2
+		summarizeBy: none
+		sourceColumn: OS ANEXO 03
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OS ANEXO 04'
+		dataType: string
+		isHidden
+		lineageTag: f6c7e54d-133f-4c87-8649-b2397334d0e4
+		summarizeBy: none
+		sourceColumn: OS ANEXO 04
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OS ANEXO 05'
+		dataType: string
+		isHidden
+		lineageTag: bfeda7fa-13d8-42aa-8f6e-e53cd5a96a9f
+		summarizeBy: none
+		sourceColumn: OS ANEXO 05
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OS ANEXO 06'
+		dataType: string
+		isHidden
+		lineageTag: 9f4da377-6e87-4218-96a3-091f60409c08
+		summarizeBy: none
+		sourceColumn: OS ANEXO 06
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OS ANEXO 07'
+		dataType: string
+		isHidden
+		lineageTag: 3dbbfc53-d2b1-4744-8b94-4a0001ac5c60
+		summarizeBy: none
+		sourceColumn: OS ANEXO 07
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OS ANEXO 08'
+		dataType: string
+		isHidden
+		lineageTag: d3b733ed-78d7-43ac-ba42-ce1e51e59dbc
+		summarizeBy: none
+		sourceColumn: OS ANEXO 08
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OS ANEXO 09'
+		dataType: string
+		isHidden
+		lineageTag: bac7ff1d-7411-4142-b78e-937d74d2a9e4
+		summarizeBy: none
+		sourceColumn: OS ANEXO 09
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OS ANEXO 10'
+		dataType: string
+		isHidden
+		lineageTag: cfddb902-5ed2-46c1-ae44-bc2aa00cd30c
+		summarizeBy: none
+		sourceColumn: OS ANEXO 10
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OS ANEXO 11'
+		dataType: string
+		isHidden
+		lineageTag: 7c651a8e-06fa-42d8-bf11-1b31751489b0
+		summarizeBy: none
+		sourceColumn: OS ANEXO 11
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OS ANEXO 12'
+		dataType: string
+		isHidden
+		lineageTag: c6342e43-9438-4a5f-8615-e0f4d2e32f62
+		summarizeBy: none
+		sourceColumn: OS ANEXO 12
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OS ANEXO 13'
+		dataType: string
+		isHidden
+		lineageTag: 2387e2d1-9207-4c3c-b3e8-db9e8f6e46b8
+		summarizeBy: none
+		sourceColumn: OS ANEXO 13
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OS ANEXO 14'
+		dataType: string
+		isHidden
+		lineageTag: 81d1ffb1-9e82-4e89-a858-c015cb7d7b67
+		summarizeBy: none
+		sourceColumn: OS ANEXO 14
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Info_Extras_Ações_EL_OS = m
+		mode: import
+		queryGroup: 'PWA_PROMORAR\MODELO_PWA\OBRA\CONSULTAS AUXILIARES'
+		source =
+				let
+				    Fonte = Excel.Workbook(Web.Contents("https://tpfecombr.sharepoint.com/sites/PMRecife-GerenciamnetoPROMORAR/Shared%20Documents/General/Em%20Elabora%C3%A7%C3%A3o%20Colaborativa/Plug/DB_PWA_PROMORAR/Cadastro_Info_Extras_Contratos_ProMorar.xlsx"), null, true),
+				    Info_Extras_Ações_EL_OS_Table = Fonte{[Item="Info_Extras_Ações_EL_OS",Kind="Table"]}[Data],
+				    #"Linhas Filtradas" = Table.SelectRows(Info_Extras_Ações_EL_OS_Table, each ([auxiliar] = 1)),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Linhas Filtradas",{{"Indice", Int64.Type}, {"auxiliar", Int64.Type}, {"TítulodoProjeto", type text}, {"ELEG. ANEXO 01", type text}, {"ELEG. ANEXO 02", type text}, {"ELEG. ANEXO 03", type text}, {"ELEG. ANEXO 04", type text}, {"ELEG. ANEXO 05", type text}, {"ELEG. ANEXO 06", type text}, {"ELEG. ANEXO 07", type text}, {"OS ANEXO 01", type text}, {"OS ANEXO 02", type text}, {"OS ANEXO 03", type text}, {"OS ANEXO 04", type text}, {"OS ANEXO 05", type text}, {"OS ANEXO 06", type text}, {"OS ANEXO 07", type text}, {"OS ANEXO 08", type text}, {"OS ANEXO 09", type text}, {"OS ANEXO 10", type text}, {"OS ANEXO 11", type text}, {"OS ANEXO 12", type text}, {"OS ANEXO 13", type text}, {"OS ANEXO 14", type text}})
+				in
+				    #"Tipo Alterado"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

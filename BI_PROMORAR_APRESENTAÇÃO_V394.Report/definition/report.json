@@ -1,0 +1,609 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY18SU07",
+      "reportVersionAtImport": {
+        "visual": "1.8.23",
+        "report": "2.0.23",
+        "page": "1.3.23"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "City_Park7320104080077445.json",
+      "reportVersionAtImport": {
+        "visual": "2.5.0",
+        "report": "3.1.0",
+        "page": "2.3.0"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "iconMapV34089C0EB522B416294AA926F71B4FDBB",
+    "ImageGrid_FC5183B9_926C_45E0_B5F7_0CE9EAF1DA9B",
+    "SunburstDD4B4E19938B4CDD9D3EFC2221D4DCF7",
+    "Gantt1448688115699",
+    "powerBIGanttChartCertificationEDB15A648FAA4257A190BB4E1117FD58",
+    "GanttC7B2FA9D6C1E83D1GI85194P4X78OR24",
+    "adwiseVisual73804AE4264848C8BCD67A31A0791911",
+    "aPGantt2DC486E54199414B99CB7E9D403FD90C",
+    "calendarVisual74934D05B71F4C31B0F79D925EE89638",
+    "htmlContent443BE3AD55E043BF878BED274D3A6855",
+    "waterfall6C9ED82ABD1F44C4A0D590CE01EB5EE7",
+    "zebraBiCards2C860CFAA9944091B75F0DBD117F20FA",
+    "advanceCardE03760C5AB684758B56AA29F9E6C257B",
+    "multiLineChartA7F3AE9EF91E48C78A2807BCA25C2765",
+    "ChartExpoMultiAxisLineChart5B71160C48904866919150C8787E05EF",
+    "textFilter25A4896A83E0487089E2B90C9AE57C8A"
+  ],
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "00029286977530284599.jpg",
+          "path": "00029286977530284599.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "335435921071482392.png",
+          "path": "335435921071482392.png",
+          "type": "Image"
+        },
+        {
+          "name": "3406462512520611485.png",
+          "path": "3406462512520611485.png",
+          "type": "Image"
+        },
+        {
+          "name": "352904375978045953.png",
+          "path": "352904375978045953.png",
+          "type": "Image"
+        },
+        {
+          "name": "366628054843769106.png",
+          "path": "366628054843769106.png",
+          "type": "Image"
+        },
+        {
+          "name": "37_(1)8993555476224405.png",
+          "path": "37_(1)8993555476224405.png",
+          "type": "Image"
+        },
+        {
+          "name": "3843800602088765406.png",
+          "path": "3843800602088765406.png",
+          "type": "Image"
+        },
+        {
+          "name": "3943927230450711774.png",
+          "path": "3943927230450711774.png",
+          "type": "Image"
+        },
+        {
+          "name": "39513704768513471.png",
+          "path": "39513704768513471.png",
+          "type": "Image"
+        },
+        {
+          "name": "4715793653804381536.png",
+          "path": "4715793653804381536.png",
+          "type": "Image"
+        },
+        {
+          "name": "AP_MarcaProMorarRecifeBRANCO2-7851235707518511.png",
+          "path": "AP_MarcaProMorarRecifeBRANCO2-7851235707518511.png",
+          "type": "Image"
+        },
+        {
+          "name": "bot_o_pep_26106683024773829.png",
+          "path": "bot_o_pep_26106683024773829.png",
+          "type": "Image"
+        },
+        {
+          "name": "bot_o_pwa_25614058575902805.png",
+          "path": "bot_o_pwa_25614058575902805.png",
+          "type": "Image"
+        },
+        {
+          "name": "Branco---20218836262352020385.png",
+          "path": "Branco---20218836262352020385.png",
+          "type": "Image"
+        },
+        {
+          "name": "Calend_rio_de_Fluxo_BID5037018087846642.png",
+          "path": "Calend_rio_de_Fluxo_BID5037018087846642.png",
+          "type": "Image"
+        },
+        {
+          "name": "capacete03601306027395201.png",
+          "path": "capacete03601306027395201.png",
+          "type": "Image"
+        },
+        {
+          "name": "check7485882928418608.png",
+          "path": "check7485882928418608.png",
+          "type": "Image"
+        },
+        {
+          "name": "City_Park7320104080077445.json",
+          "path": "City_Park7320104080077445.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "conceitos6834248650935933.png",
+          "path": "conceitos6834248650935933.png",
+          "type": "Image"
+        },
+        {
+          "name": "contrato6301430307157782.png",
+          "path": "contrato6301430307157782.png",
+          "type": "Image"
+        },
+        {
+          "name": "Controle_dem_o_de_obras_certo33750617876246747.png",
+          "path": "Controle_dem_o_de_obras_certo33750617876246747.png",
+          "type": "Image"
+        },
+        {
+          "name": "Escudo_Prefeitua2795113167950253.png",
+          "path": "Escudo_Prefeitua2795113167950253.png",
+          "type": "Image"
+        },
+        {
+          "name": "Escudo_ProMorar6723877113776052.png",
+          "path": "Escudo_ProMorar6723877113776052.png",
+          "type": "Image"
+        },
+        {
+          "name": "Fisico_financeiro_BACKGROUND5930815450336532.png",
+          "path": "Fisico_financeiro_BACKGROUND5930815450336532.png",
+          "type": "Image"
+        },
+        {
+          "name": "gantt-chart9459555246781435.png",
+          "path": "gantt-chart9459555246781435.png",
+          "type": "Image"
+        },
+        {
+          "name": "globo6044979270798927.png",
+          "path": "globo6044979270798927.png",
+          "type": "Image"
+        },
+        {
+          "name": "Grade_BI_-_PLUG3315181131433951.png",
+          "path": "Grade_BI_-_PLUG3315181131433951.png",
+          "type": "Image"
+        },
+        {
+          "name": "home_novo6153977225006156.png",
+          "path": "home_novo6153977225006156.png",
+          "type": "Image"
+        },
+        {
+          "name": "icone_casa6253471055750963.png",
+          "path": "icone_casa6253471055750963.png",
+          "type": "Image"
+        },
+        {
+          "name": "icone_seta_direita1784100028665554.png",
+          "path": "icone_seta_direita1784100028665554.png",
+          "type": "Image"
+        },
+        {
+          "name": "icone_seta_esquerda471827928628759.png",
+          "path": "icone_seta_esquerda471827928628759.png",
+          "type": "Image"
+        },
+        {
+          "name": "Legenda_Linear_-_Copia6880899345072793.png",
+          "path": "Legenda_Linear_-_Copia6880899345072793.png",
+          "type": "Image"
+        },
+        {
+          "name": "Legenda_Linear3190228595931306.png",
+          "path": "Legenda_Linear3190228595931306.png",
+          "type": "Image"
+        },
+        {
+          "name": "lei8142176841266072.png",
+          "path": "lei8142176841266072.png",
+          "type": "Image"
+        },
+        {
+          "name": "logo_cons_rcio_branco_2@2x992617107357473.png",
+          "path": "logo_cons_rcio_branco_2@2x992617107357473.png",
+          "type": "Image"
+        },
+        {
+          "name": "marcos_importantes6013082658386361.png",
+          "path": "marcos_importantes6013082658386361.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(1)_212741483601320114.png",
+          "path": "Painel_Plug_Promorar_(1)_212741483601320114.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(1)_38039839329813194.png",
+          "path": "Painel_Plug_Promorar_(1)_38039839329813194.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(1)_636131901048006254.png",
+          "path": "Painel_Plug_Promorar_(1)_636131901048006254.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(1)09812406954242336.png",
+          "path": "Painel_Plug_Promorar_(1)09812406954242336.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(10)5894905184743856.png",
+          "path": "Painel_Plug_Promorar_(10)5894905184743856.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(10)7433415355466704.png",
+          "path": "Painel_Plug_Promorar_(10)7433415355466704.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(14)9795832990989958.png",
+          "path": "Painel_Plug_Promorar_(14)9795832990989958.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(15)1981160931954178.png",
+          "path": "Painel_Plug_Promorar_(15)1981160931954178.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(16)38410672168494475.png",
+          "path": "Painel_Plug_Promorar_(16)38410672168494475.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(16)4128957292918791.png",
+          "path": "Painel_Plug_Promorar_(16)4128957292918791.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(18)22095423617388665.png",
+          "path": "Painel_Plug_Promorar_(18)22095423617388665.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(2)_119765756620243746.png",
+          "path": "Painel_Plug_Promorar_(2)_119765756620243746.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(2)6047585524087783.png",
+          "path": "Painel_Plug_Promorar_(2)6047585524087783.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(2)6213513298536814.png",
+          "path": "Painel_Plug_Promorar_(2)6213513298536814.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(2)6254754098350593.png",
+          "path": "Painel_Plug_Promorar_(2)6254754098350593.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(2)9751436675984678.png",
+          "path": "Painel_Plug_Promorar_(2)9751436675984678.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(2)984554098339017.png",
+          "path": "Painel_Plug_Promorar_(2)984554098339017.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(3)_119111287152251988.png",
+          "path": "Painel_Plug_Promorar_(3)_119111287152251988.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(3)07735634459149165.png",
+          "path": "Painel_Plug_Promorar_(3)07735634459149165.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(3)6688614546282398.png",
+          "path": "Painel_Plug_Promorar_(3)6688614546282398.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(3)6972142653554766.png",
+          "path": "Painel_Plug_Promorar_(3)6972142653554766.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(4)05959396846065357.png",
+          "path": "Painel_Plug_Promorar_(4)05959396846065357.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(4)44465881173745203.png",
+          "path": "Painel_Plug_Promorar_(4)44465881173745203.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(4)5589875340210163.png",
+          "path": "Painel_Plug_Promorar_(4)5589875340210163.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(4)7336605741077747.png",
+          "path": "Painel_Plug_Promorar_(4)7336605741077747.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(4)8023368192449303.png",
+          "path": "Painel_Plug_Promorar_(4)8023368192449303.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(5)34008658539547.png",
+          "path": "Painel_Plug_Promorar_(5)34008658539547.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(5)9443534136672476.png",
+          "path": "Painel_Plug_Promorar_(5)9443534136672476.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(6)43635319931355543.png",
+          "path": "Painel_Plug_Promorar_(6)43635319931355543.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_(7)8756597814668671.png",
+          "path": "Painel_Plug_Promorar_(7)8756597814668671.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_118186144884386675.png",
+          "path": "Painel_Plug_Promorar_118186144884386675.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_138185397226732715.png",
+          "path": "Painel_Plug_Promorar_138185397226732715.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_176948820979834816.png",
+          "path": "Painel_Plug_Promorar_176948820979834816.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_1917404278630204395.png",
+          "path": "Painel_Plug_Promorar_1917404278630204395.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_76189466135144674.png",
+          "path": "Painel_Plug_Promorar_76189466135144674.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar_Capa_PM&C3961132950834638.png",
+          "path": "Painel_Plug_Promorar_Capa_PM&C3961132950834638.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar018230595169783093.png",
+          "path": "Painel_Plug_Promorar018230595169783093.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar30769004700325786.png",
+          "path": "Painel_Plug_Promorar30769004700325786.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar47445876281634947.png",
+          "path": "Painel_Plug_Promorar47445876281634947.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar5756978129203479.png",
+          "path": "Painel_Plug_Promorar5756978129203479.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Plug_Promorar8825803300242975.png",
+          "path": "Painel_Plug_Promorar8825803300242975.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Resultados034647981724912236.png",
+          "path": "Painel_Resultados034647981724912236.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Resultados833515111642679.png",
+          "path": "Painel_Resultados833515111642679.png",
+          "type": "Image"
+        },
+        {
+          "name": "Painel_Resultados9552916123165679.png",
+          "path": "Painel_Resultados9552916123165679.png",
+          "type": "Image"
+        },
+        {
+          "name": "Papel_Parede_-_Copia_(3)7187089797886952.png",
+          "path": "Papel_Parede_-_Copia_(3)7187089797886952.png",
+          "type": "Image"
+        },
+        {
+          "name": "play-button441600096836112.png",
+          "path": "play-button441600096836112.png",
+          "type": "Image"
+        },
+        {
+          "name": "ProMorar_2_-_Copia_(3)06764151624844716.png",
+          "path": "ProMorar_2_-_Copia_(3)06764151624844716.png",
+          "type": "Image"
+        },
+        {
+          "name": "Sem_t_tul4o7851475682200224.png",
+          "path": "Sem_t_tul4o7851475682200224.png",
+          "type": "Image"
+        },
+        {
+          "name": "Sem_t_tulo_565645869055029764.png",
+          "path": "Sem_t_tulo_565645869055029764.png",
+          "type": "Image"
+        },
+        {
+          "name": "Sem_t_tulo17670803781049982.png",
+          "path": "Sem_t_tulo17670803781049982.png",
+          "type": "Image"
+        },
+        {
+          "name": "Sem_t_tulo29213448338125552.png",
+          "path": "Sem_t_tulo29213448338125552.png",
+          "type": "Image"
+        },
+        {
+          "name": "Sem_t_tulo3693262831310308.png",
+          "path": "Sem_t_tulo3693262831310308.png",
+          "type": "Image"
+        },
+        {
+          "name": "Sem_t_tulo44519346572026469.png",
+          "path": "Sem_t_tulo44519346572026469.png",
+          "type": "Image"
+        },
+        {
+          "name": "Sem_t_tulo5342096096074208.png",
+          "path": "Sem_t_tulo5342096096074208.png",
+          "type": "Image"
+        },
+        {
+          "name": "servico-de-gestao2395910250401505.png",
+          "path": "servico-de-gestao2395910250401505.png",
+          "type": "Image"
+        },
+        {
+          "name": "Setinha_nova_28809515714799112.png",
+          "path": "Setinha_nova_28809515714799112.png",
+          "type": "Image"
+        },
+        {
+          "name": "Setinha_nova7062738260092766.png",
+          "path": "Setinha_nova7062738260092766.png",
+          "type": "Image"
+        },
+        {
+          "name": "Setinha_nova8701699935745958.png",
+          "path": "Setinha_nova8701699935745958.png",
+          "type": "Image"
+        },
+        {
+          "name": "Simboo_plug8820737399711926.png",
+          "path": "Simboo_plug8820737399711926.png",
+          "type": "Image"
+        },
+        {
+          "name": "Urbaniza__o_integrada23380680362630946.png",
+          "path": "Urbaniza__o_integrada23380680362630946.png",
+          "type": "Image"
+        },
+        {
+          "name": "verde_aux10086036376421148.png",
+          "path": "verde_aux10086036376421148.png",
+          "type": "Image"
+        },
+        {
+          "name": "vgeografica_icone5076436547104312.png",
+          "path": "vgeografica_icone5076436547104312.png",
+          "type": "Image"
+        },
+        {
+          "name": "Vis_o_Geral_das_a__es9236110136258981.png",
+          "path": "Vis_o_Geral_das_a__es9236110136258981.png",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY18SU07",
+          "path": "BaseThemes/CY18SU07.json",
+          "type": "BaseTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true,
+    "enableDeveloperMode": true,
+    "customMemoryLimit": "1048576",
+    "customTimeoutLimit": "225"
+  },
+  "slowDataSourceSettings": {
+    "isCrossHighlightingDisabled": false,
+    "isSlicerSelectionsButtonEnabled": false,
+    "isFilterSelectionsButtonEnabled": false,
+    "isFieldWellButtonEnabled": false,
+    "isApplyAllButtonEnabled": false
+  }
+}

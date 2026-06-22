@@ -1,0 +1,196 @@
+table MdR_Produtos_Fin
+	lineageTag: 238346a3-7299-424e-867f-063df9ecb4ce
+
+	measure Fin_Planejado =
+			
+			CALCULATE(
+			    SUM(MdR_Produtos_Fin[Valor]),
+			    FILTER(
+			        ALL(MdR_Produtos_Fin[Ano]),
+			        MdR_Produtos_Fin[Ano] <= MAX(MdR_Produtos_Fin[Ano]) &&
+			        MdR_Produtos_Fin[Ano] <> "Cost (EOP 2029)"
+			    ),
+			    MdR_Produtos_Fin[Tipo] = "Planejado"
+			)
+		formatString: "US$"#,0.00;-"US$"#,0.00;"US$"#,0.00
+		lineageTag: b97a0431-9484-4c46-81cb-9f7a25f766c4
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-VG"}
+
+	measure Fin_Realizado =
+			
+			VAR AnoAtual = YEAR(TODAY())
+			VAR AnoSelecionado = MAX(MdR_Produtos_Fin[Ano])
+			RETURN
+			IF(
+			    VALUE(AnoSelecionado) <= AnoAtual,
+			    CALCULATE(
+			        SUM(MdR_Produtos_Fin[Valor]),
+			        FILTER(
+			            ALL(MdR_Produtos_Fin[Ano]),
+			            MdR_Produtos_Fin[Ano] <= AnoSelecionado &&
+			            MdR_Produtos_Fin[Ano] <> "Cost (EOP 2029)"
+			        ),
+			        MdR_Produtos_Fin[Tipo] = "Realizado"
+			    ),
+			    BLANK()
+			)
+		formatString: "US$"#,0.00;-"US$"#,0.00;"US$"#,0.00
+		lineageTag: 7e94c9fa-b9ee-4fd1-b472-31ba9c1e97b8
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-VG"}
+
+	measure Fin_Replanejado =
+			
+			CALCULATE(
+			    SUM(MdR_Produtos_Fin[Valor]),
+			    FILTER(
+			        ALL(MdR_Produtos_Fin[Ano]),
+			        MdR_Produtos_Fin[Ano] <= MAX(MdR_Produtos_Fin[Ano]) &&
+			        MdR_Produtos_Fin[Ano] <> "Cost (EOP 2029)"
+			    ),
+			    MdR_Produtos_Fin[Tipo] = "Replanejado"
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 8bc3c46f-8f5e-42a6-9458-c55c9a7cd457
+
+	measure Avanco_Financeiro = ```
+			
+			VAR Total_Realizado = CALCULATE(SUM(MdR_Produtos_Fin[Valor]),MdR_Produtos_Fin[Tipo]="Realizado")
+			VAR Total_Replanejado = CALCULATE(SUM(MdR_Produtos_Fin[Valor]),MdR_Produtos_Fin[Tipo]="Replanejado")
+			
+			RETURN
+			Total_Realizado / Total_Replanejado
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c3810192-5634-4ca6-93e4-54e7a120efa4
+
+	measure Avanco_Replanejado = ```
+			
+			VAR AnoAtual = FORMAT(TODAY(),"YYYY")
+			VAR Total_Replanejado_Atual = CALCULATE(SUM(MdR_Produtos_Fin[Valor]),MdR_Produtos_Fin[Tipo]="Replanejado",MdR_Produtos_Fin[Ano]<=AnoAtual)
+			VAR Total_Replanejado = CALCULATE(SUM(MdR_Produtos_Fin[Valor]),MdR_Produtos_Fin[Tipo]="Replanejado")
+			
+			RETURN
+			Total_Replanejado_Atual / Total_Replanejado
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 504170ec-c106-4611-815e-4625b0c499d8
+
+	column Tipo
+		dataType: string
+		lineageTag: a7822ca2-8816-46b2-9624-740cc083a482
+		summarizeBy: none
+		sourceColumn: Tipo
+		sortByColumn: Ordem
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Componente
+		dataType: string
+		lineageTag: 83a693fe-a757-4a0f-83f7-65dd38e858ba
+		summarizeBy: none
+		sourceColumn: Componente
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Produto
+		dataType: string
+		lineageTag: 190f102e-71b4-4f97-9dfb-99a982aa2a30
+		summarizeBy: none
+		sourceColumn: ID_Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: ea67533e-0360-45ae-8346-bdc4d3edafaa
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: string
+		lineageTag: 06488d2d-3865-44da-b92e-bc7fa11393be
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 1dc9b118-8037-44c7-a3b5-08518ec8cd8a
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Comentários sobre avanço atual'
+		dataType: string
+		lineageTag: fe5c50a6-da5e-431a-99c9-30a86b443327
+		summarizeBy: none
+		sourceColumn: Comentários sobre avanço atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: string
+		lineageTag: 804cdae8-7ba8-4296-94ef-405ac8f6c9f5
+		summarizeBy: none
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MdR_Produtos_Fin = m
+		mode: import
+		queryGroup: 'Matriz de Resultados'
+		source =
+				let
+				    Fonte = Fonte_MdR,
+				    Data = Fonte{3}[Data],
+				    #"Personalização Adicionada" = Table.AddColumn(Data, "Componente", each if Text.Contains([Column1], "Comp") then [Column1] else if Text.Contains([Column1], "Other Cost") then "Outros custos" else null),
+				    #"Erros Substituídos" = Table.ReplaceErrorValues(#"Personalização Adicionada", {{"Componente", null}}),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Erros Substituídos", "Produto", each if Text.Contains([Column1], "_") then [Column1] else null),
+				    #"Erros Substituídos1" = Table.ReplaceErrorValues(#"Personalização Adicionada1", {{"Produto", null}}),
+				    #"Preenchido Abaixo" = Table.FillDown(#"Erros Substituídos1",{"Produto", "Componente"}),
+				    #"Linhas Inferiores Removidas" = Table.RemoveLastN(#"Preenchido Abaixo",13),
+				    #"Linhas Superiores Removidas" = Table.Skip(#"Linhas Inferiores Removidas",4),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Linhas Superiores Removidas", [PromoteAllScalars=true]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Cabeçalhos Promovidos",{{"  Component: Comp 1. Urbanizacao integrada", "Componente"}, {"Column14", "Produto"}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Colunas Renomeadas", each ([Output Definition] <> "  Component: Comp 2. Infraestrutura resiliente" and [Output Definition] <> "  Component: Comp 3. Modernizacao da gestao urbana e habitacional" and [Output Definition] <> "Other Cost" and [Output Definition] <> "Output Definition") and ([Column2] <> null)),
+				    #"Texto Extraído Após o Delimitador" = Table.TransformColumns(#"Linhas Filtradas", {{"Componente", each Text.AfterDelimiter(_, ": "), type text}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Texto Extraído Após o Delimitador","","Outros custos",Replacer.ReplaceValue,{"Componente"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Valor Substituído",{"Output Definition", "Column12"}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Colunas Removidas",{"Componente", "Produto", "Column2", "2023", "2024", "2025", "2026", "2027", "2028", "2029", "Cost (EOP 2029)", "Comentários sobre avanço atual"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Colunas Reordenadas",{{"Column2", "Tipo"}}),
+				    #"Somente as Colunas Selecionadas Foram Transformadas em Linhas" = Table.Unpivot(#"Colunas Renomeadas1", {"2023", "2024", "2025", "2026", "2027", "2028", "2029", "Cost (EOP 2029)"}, "Atributo", "Valor"),
+				    #"Colunas Reordenadas1" = Table.ReorderColumns(#"Somente as Colunas Selecionadas Foram Transformadas em Linhas",{"Componente", "Produto", "Tipo", "Atributo", "Valor", "Comentários sobre avanço atual"}),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Colunas Reordenadas1",{{"Atributo", "Ano"}}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Colunas Renomeadas2",null,"-",Replacer.ReplaceValue,{"Comentários sobre avanço atual"}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Valor Substituído1","Comp 1. Urbanizacao integrada","Comp 1. Urbanização integrada",Replacer.ReplaceText,{"Componente"}),
+				    #"Valor Substituído3" = Table.ReplaceValue(#"Valor Substituído2","Comp 3. Modernizacao da gestao urbana e habitacional","Comp 3. Modernização da gestão urbana e habitacional",Replacer.ReplaceText,{"Componente"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Valor Substituído3",{{"Produto", type text}, {"Tipo", type text}, {"Valor", type number}, {"Comentários sobre avanço atual", type text}}),
+				    #"Coluna Duplicada" = Table.DuplicateColumn(#"Tipo Alterado", "Produto", "Produto - Copiar"),
+				    #"Texto Extraído Entre os Delimitadores" = Table.TransformColumns(#"Coluna Duplicada", {{"Produto - Copiar", each Text.BetweenDelimiters(_, "P", "_"), type text}}),
+				    #"Colunas Renomeadas3" = Table.RenameColumns(#"Texto Extraído Entre os Delimitadores",{{"Produto - Copiar", "ID_Produto"}}),
+				    #"Colunas Reordenadas2" = Table.ReorderColumns(#"Colunas Renomeadas3",{"Componente", "ID_Produto", "Produto", "Tipo", "Ano", "Valor", "Comentários sobre avanço atual"}),
+				    #"Valor Substituído4" = Table.ReplaceValue(#"Colunas Reordenadas2","P(a)","Replanejado",Replacer.ReplaceText,{"Tipo"}),
+				    #"Valor Substituído5" = Table.ReplaceValue(#"Valor Substituído4","P","Planejado",Replacer.ReplaceText,{"Tipo"}),
+				    #"Valor Substituído6" = Table.ReplaceValue(#"Valor Substituído5","A","Realizado",Replacer.ReplaceText,{"Tipo"}),
+				    #"Valor Substituído7" = Table.ReplaceValue(#"Valor Substituído6","Outros custos","Administração do Programa",Replacer.ReplaceText,{"Componente"}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Valor Substituído7", "Ordem", each if [Tipo] = "Planejado" then 1 else if [Tipo] = "Replanejado" then 2 else if [Tipo] = "Realizado" then 3 else null)
+				in
+				    #"Coluna Condicional Adicionada"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

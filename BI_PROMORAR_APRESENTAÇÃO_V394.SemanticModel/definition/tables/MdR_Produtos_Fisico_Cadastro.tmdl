@@ -1,0 +1,38 @@
+table MdR_Produtos_Fisico_Cadastro
+	lineageTag: daf62d14-3496-47fd-828a-d303fe76019c
+
+	column Produto-Milestone
+		dataType: string
+		lineageTag: 7848c118-8062-47ad-8c09-13a18da40080
+		summarizeBy: none
+		sourceColumn: Produto-Milestone
+		sortByColumn: Índice
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Índice
+		dataType: int64
+		formatString: 0
+		lineageTag: cb395aec-8734-47b3-9cb2-341d607fc937
+		summarizeBy: none
+		sourceColumn: Índice
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MdR_Produtos_Fisico_Cadastro = m
+		mode: import
+		queryGroup: 'Matriz de Resultados'
+		source =
+				let
+				    Fonte = MdR_Produtos_Fisico,
+				    #"Duplicatas Removidas" = Table.Distinct(Fonte, {"Produto-Milestone"}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Duplicatas Removidas",{"Produto-Milestone", "Índice"})
+				in
+				    #"Outras Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

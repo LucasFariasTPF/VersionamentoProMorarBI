@@ -1,0 +1,56 @@
+table Tabela_CadastroComponente
+	lineageTag: 5c8a71ce-c3b1-43b5-8dc9-70c4d1ebf848
+
+	column IdComponente
+		dataType: int64
+		formatString: 0
+		lineageTag: 40c0a053-4ba9-4d9b-bc1b-d5903b7ff7a9
+		summarizeBy: none
+		sourceColumn: IdComponente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Componente
+		dataType: string
+		lineageTag: a1d70762-c146-4367-b9ae-90e4c6865b6b
+		summarizeBy: none
+		sourceColumn: Componente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Componente'
+		dataType: string
+		lineageTag: 514924e5-8572-47d8-b4fe-bc777f8b0ba5
+		summarizeBy: none
+		sourceColumn: Nome do Componente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Componente Lista'
+		dataType: string
+		lineageTag: 3d889832-a4aa-4ea9-88fe-fed43c27a568
+		summarizeBy: none
+		sourceColumn: Componente Lista
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Componente PWA'
+		dataType: string
+		lineageTag: 741b6d9a-daef-48c3-a2fa-c6cc3fc7d0f9
+		summarizeBy: none
+		sourceColumn: Componente PWA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tabela_CadastroComponente = m
+		mode: import
+		source =
+				let
+				    Fonte = FONTE_Tabela_CadastroComponente
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

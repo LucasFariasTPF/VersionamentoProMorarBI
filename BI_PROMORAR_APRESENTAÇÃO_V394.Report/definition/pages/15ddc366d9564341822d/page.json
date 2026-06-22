@@ -1,0 +1,215 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "15ddc366d9564341822d",
+  "displayName": "Elegibilidade OS - Encostas",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "82c69bb093b755ea524d",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PWA_ELEGIBILIDADE"
+              }
+            },
+            "Property": "Tipo_Proj"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "PWA_ELEGIBILIDADE",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "p"
+                          }
+                        },
+                        "Property": "Tipo_Proj"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Elegibilidade'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "703dddaf2b55ade39b52",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PWA_ELEGIBILIDADE"
+              }
+            },
+            "Property": "TítulodoProjeto_Tratado"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Painel Plug Promorar (4).png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "Painel_Plug_Promorar_(4)44465881173745203.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Normal'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "2bbc67e9a841650ad685",
+      "target": "2125a53bddd54b794d26",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d91d7964eee745fe532e",
+      "target": "2bbc67e9a841650ad685",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3d817289720a383127df",
+      "target": "2bbc67e9a841650ad685",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2bbc67e9a841650ad685",
+      "target": "3d817289720a383127df",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2bbc67e9a841650ad685",
+      "target": "d91d7964eee745fe532e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2125a53bddd54b794d26",
+      "target": "2bbc67e9a841650ad685",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d18f0ef7b3ed8dd9e1ce",
+      "target": "2bbc67e9a841650ad685",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d18f0ef7b3ed8dd9e1ce",
+      "target": "2125a53bddd54b794d26",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d18f0ef7b3ed8dd9e1ce",
+      "target": "3d817289720a383127df",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d18f0ef7b3ed8dd9e1ce",
+      "target": "d91d7964eee745fe532e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "45c98181b019296c61e8",
+      "target": "2bbc67e9a841650ad685",
+      "type": "NoFilter"
+    }
+  ]
+}

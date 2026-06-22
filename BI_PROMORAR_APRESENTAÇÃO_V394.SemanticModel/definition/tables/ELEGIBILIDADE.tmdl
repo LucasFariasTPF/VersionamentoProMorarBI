@@ -1,0 +1,441 @@
+table ELEGIBILIDADE
+	lineageTag: 9dbe47e6-b15c-4bfa-9789-fd08355292e6
+
+	measure '// MEDIDA - Calendário HTML com NavegaçãoCalendario_Entregas_HTML' = ```
+			
+			// Usar offset de mês (criar um parâmetro What-if chamado "Navegador Mes" de -12 a 12)
+			VAR OffsetMes = IF(ISBLANK([Valor Navegador Mes]), 0, [Valor Navegador Mes])
+			VAR DataBase = DATE(YEAR(TODAY()), MONTH(TODAY()) + OffsetMes, 1)
+			
+			VAR MesAtual = MONTH(DataBase)
+			VAR AnoAtual = YEAR(DataBase)
+			VAR PrimeiroDiaMes = DATE(AnoAtual, MesAtual, 1)
+			VAR UltimoDiaMes = EOMONTH(PrimeiroDiaMes, 0)
+			VAR TotalDiasMes = DAY(UltimoDiaMes)
+			VAR PrimeiroDiaSemana = WEEKDAY(PrimeiroDiaMes, 2) - 1
+			
+			// Nome do mês
+			VAR NomeMes = 
+			    SWITCH(
+			        MesAtual,
+			        1, "Janeiro", 2, "Fevereiro", 3, "Março", 4, "Abril",
+			        5, "Maio", 6, "Junho", 7, "Julho", 8, "Agosto",
+			        9, "Setembro", 10, "Outubro", 11, "Novembro", 12, "Dezembro",
+			        "Mês"
+			    )
+			
+			// Função para criar célula com eventos
+			VAR CriarCelulaDia = 
+			    CONCATENATEX(
+			        GENERATESERIES(1, TotalDiasMes, 1),
+			        VAR DiaAtual = [Value]
+			        VAR DataAtual = DATE(AnoAtual, MesAtual, DiaAtual)
+			        VAR PosicaoCalendario = DiaAtual + PrimeiroDiaSemana - 1
+			        VAR NovaLinha = IF(MOD(PosicaoCalendario, 7) = 0 && PosicaoCalendario > 0, "</tr><tr>", "")
+			        
+			        // Buscar eventos de ELEGIBILIDADE com REVISÃO
+			        VAR EventosElegibilidade = 
+			            CONCATENATEX(
+			                FILTER(
+			                    CALCULATETABLE(
+			                        ELEGIBILIDADE,
+			                        NOT(ISBLANK(ELEGIBILIDADE[PREVISÃO ENVIO]))
+			                    ),
+			                    ELEGIBILIDADE[PREVISÃO ENVIO] = DataAtual
+			                ),
+			                VAR Revisao = IF(ISBLANK(ELEGIBILIDADE[REVISÃO ATUAL]), "N/A", ELEGIBILIDADE[REVISÃO ATUAL])
+			                RETURN
+			                "<div style='background-color: #5DADE2; color: white; padding: 3px 6px; margin: 2px 0; border-radius: 3px; font-size: 14px; word-wrap: break-word; word-break: break-word;'>" & 
+			                "<span style='font-weight: bold; background-color: #2874A6; padding: 1px 4px; border-radius: 2px; margin-right: 4px; font-size: 11px;'>" & Revisao & "</span>" &
+			                ELEGIBILIDADE[AÇÃO] &
+			                "</div>",
+			                "",
+			                ELEGIBILIDADE[AÇÃO],
+			                ASC
+			            )
+			        
+			        // Buscar eventos de NO PARA OS
+			        VAR EventosParaOS = 
+			            CONCATENATEX(
+			                FILTER(
+			                    CALCULATETABLE(
+			                        NO_PARA_OS,
+			                        NOT(ISBLANK(NO_PARA_OS[PREVISÃO ENVIO]))
+			                    ),
+			                    NO_PARA_OS[PREVISÃO ENVIO] = DataAtual
+			                ),
+			                "<div style='background-color: #1B5E20; color: white; padding: 3px 6px; margin: 2px 0; border-radius: 3px; font-size: 14px; word-wrap: break-word; word-break: break-word;'>" & 
+			                NO_PARA_OS[AÇÃO] & "</div>",
+			                "",
+			                NO_PARA_OS[AÇÃO],
+			                ASC
+			            )
+			        
+			        VAR EhHoje = DataAtual = TODAY()
+			        
+			        RETURN
+			        NovaLinha &
+			        "<td style='border: 1px solid #ddd; height: 100px; padding: 4px; vertical-align: top; background-color: " & 
+			        IF(EhHoje, "#FFF3CD", "white") & ";'>" & 
+			        "<div style='font-weight: bold; margin-bottom: 2px; color: " & IF(EhHoje, "#856404", "#333") & ";'>" & DiaAtual & "</div>" &
+			        "<div style='overflow-y: auto; max-height: 75px;'>" &
+			        EventosElegibilidade &
+			        EventosParaOS &
+			        "</div>" &
+			        "</td>",
+			        "",
+			        [Value],
+			        ASC
+			    )
+			
+			// Células vazias
+			VAR CelulasInicio = REPT("<td style='border: 1px solid #ddd; height: 100px; background: #f8f9fa;'></td>", PrimeiroDiaSemana)
+			VAR UltimoDiaSemana = WEEKDAY(UltimoDiaMes, 2) - 1
+			VAR CelulasFim = IF(UltimoDiaSemana < 6, REPT("<td style='border: 1px solid #ddd; height: 100px; background: #f8f9fa;'></td>", 6 - UltimoDiaSemana), "")
+			
+			// Contar entregas do mês
+			VAR TotalElegibilidadeMes = 
+			    COUNTROWS(
+			        FILTER(
+			            CALCULATETABLE(
+			                ELEGIBILIDADE,
+			                NOT(ISBLANK(ELEGIBILIDADE[PREVISÃO ENVIO]))
+			            ),
+			            MONTH(ELEGIBILIDADE[PREVISÃO ENVIO]) = MesAtual &&
+			            YEAR(ELEGIBILIDADE[PREVISÃO ENVIO]) = AnoAtual
+			        )
+			    )
+			
+			VAR TotalParaOSMes = 
+			    COUNTROWS(
+			        FILTER(
+			            CALCULATETABLE(
+			                NO_PARA_OS,
+			                NOT(ISBLANK(NO_PARA_OS[PREVISÃO ENVIO]))
+			            ),
+			            MONTH(NO_PARA_OS[PREVISÃO ENVIO]) = MesAtual &&
+			            YEAR(NO_PARA_OS[PREVISÃO ENVIO]) = AnoAtual
+			        )
+			    )
+			
+			// HTML completo
+			RETURN
+			"<div style='font-family: Arial, sans-serif; padding: 5px; background: #f5f5f5;'>
+			    <div style='background: #e0e0e0; padding: 5px; text-align: center;'>
+			        <div style='margin-top: 10px; display: flex; justify-content: center; align-items: center; gap: 8px;'>
+			            <div style='background: #333; color: white; padding: 4px 8px; border-radius: 5px; display: flex; align-items: center; gap: 6px;'>
+			                <span style='font-size: 20px; cursor: pointer;'>◀</span>
+			                <span style='font-size: 18px; font-weight: bold; min-width: 100px; text-align: center;'>" & NomeMes & " " & AnoAtual & "</span>
+			                <span style='font-size: 20px; cursor: pointer;'>▶</span>
+			            </div>
+			        <div style='margin-top: 5px; font-size: 11px; color: #666;'>
+			            Use o controle deslizante ""Navegador Mes"" para mudar o mês
+			        </div>
+			    </div>
+			    
+			    <div style='background: white; padding: 5px; display: flex; justify-content: center; gap: 10px; border-bottom: 1px solid #ddd;'>
+			        <div>
+			            <span style='font-weight: bold; color: #5DADE2;'>●</span> ELEGIBILIDADE: <strong>" & IF(ISBLANK(TotalElegibilidadeMes), 0, TotalElegibilidadeMes) & " entregas</strong>
+			        </div>
+			        <div>
+			            <span style='font-weight: bold; color: #1B5E20;'>●</span> NO PARA OS: <strong>" & IF(ISBLANK(TotalParaOSMes), 0, TotalParaOSMes) & " entregas</strong>
+			        </div>
+			    </div>
+			    
+			    <table style='width: 100%; background: white; border-collapse: collapse;'>
+			        <tr style='background: #fafafa;'>
+			            <th style='border: 1px solid #ddd; padding: 8px; width: 14.28%;'>SEG</th>
+			            <th style='border: 1px solid #ddd; padding: 8px; width: 14.28%;'>TER</th>
+			            <th style='border: 1px solid #ddd; padding: 8px; width: 14.28%;'>QUA</th>
+			            <th style='border: 1px solid #ddd; padding: 8px; width: 14.28%;'>QUI</th>
+			            <th style='border: 1px solid #ddd; padding: 8px; width: 14.28%;'>SEX</th>
+			            <th style='border: 1px solid #ddd; padding: 8px; width: 14.28%;'>SÁB</th>
+			            <th style='border: 1px solid #ddd; padding: 8px; width: 14.28%;'>DOM</th>
+			        </tr>
+			        <tr>" &
+			        CelulasInicio &
+			        CriarCelulaDia &
+			        CelulasFim &
+			        "</tr>
+			    </table>
+			    
+			    <div style='margin-top: 10px; padding: 10px; background: white;'>
+			        <div style='font-weight: bold; margin-bottom: 5px;'>Legenda:</div>
+			        <div style='display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px;'>
+			            <div>
+			                <span style='display: inline-block; width: 15px; height: 12px; background: #5DADE2; margin-right: 5px; vertical-align: middle;'></span>
+			                ELEGIBILIDADE <span style='background: #2874A6; color: white; padding: 1px 4px; border-radius: 2px; font-size: 12px;'>RX</span> = Revisão
+			            </div>
+			            <div>
+			                <span style='display: inline-block; width: 15px; height: 12px; background: #1B5E20; margin-right: 5px; vertical-align: middle;'></span>
+			                NO PARA OS
+			            </div>
+			            <div>
+			                <span style='display: inline-block; width: 15px; height: 12px; background: #FFF3CD; border: 1px solid #856404; margin-right: 5px; vertical-align: middle;'></span>
+			                Hoje
+			            </div>
+			        </div>
+			    </div>
+			</div>"
+			```
+		lineageTag: 3efa067b-67da-43f9-9286-253df3df73c7
+
+	column AÇÃO
+		dataType: string
+		lineageTag: 880dcd67-f3ed-4ff3-bd56-eb2b7db982a8
+		summarizeBy: none
+		sourceColumn: AÇÃO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ETAPA FLUXO'
+		dataType: string
+		lineageTag: 56e4aaf8-9383-4e56-b22d-6282092987d8
+		summarizeBy: none
+		sourceColumn: ETAPA FLUXO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'REVISÃO ATUAL'
+		dataType: string
+		lineageTag: 5cc3f1ad-28d0-43cd-b46d-6fd09bc7b3a9
+		summarizeBy: none
+		sourceColumn: REVISÃO ATUAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 01'
+		dataType: string
+		lineageTag: f7f54fe4-7ae6-4828-bb59-676c5b91ee7c
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 01
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 01PERFIL DE PROJETO'
+		dataType: string
+		lineageTag: c6678bd3-286f-4706-a5c9-1f38be3a705d
+		summarizeBy: none
+		sourceColumn: ANEXO 01PERFIL DE PROJETO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 1.1'
+		dataType: string
+		lineageTag: fb780323-2dff-4579-b1d4-add3a6c73db3
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 1.1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 1.1POSSE DE TERRENO (REGUL. FUNDIÁRIA)'
+		dataType: string
+		lineageTag: 448f0952-2d9d-4d13-aad9-4ac56a643a74
+		summarizeBy: none
+		sourceColumn: ANEXO 1.1POSSE DE TERRENO (REGUL. FUNDIÁRIA)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 02'
+		dataType: string
+		lineageTag: aafc9533-1537-440b-937b-3bb278c200f7
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 02
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 02NARRATIVA DE RISCOS'
+		dataType: string
+		lineageTag: 20d8bc80-f098-4a15-aa7a-ac950bac934f
+		summarizeBy: none
+		sourceColumn: ANEXO 02NARRATIVA DE RISCOS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 03'
+		dataType: string
+		lineageTag: 14a0f03d-d57e-489a-a085-d04d258016d9
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 03
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 03CATEGORIZAÇÃO AMB.'
+		dataType: string
+		lineageTag: 20d3cf0c-7b16-4ce8-b9f9-bf3195ef4a98
+		summarizeBy: none
+		sourceColumn: ANEXO 03CATEGORIZAÇÃO AMB.
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 04'
+		dataType: string
+		lineageTag: 1cb80f16-2e86-45b5-b051-6520ff6a7d2b
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 04
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 04RTA'
+		dataType: string
+		lineageTag: 88bff550-c9e5-4447-8955-26a94b33b576
+		summarizeBy: none
+		sourceColumn: ANEXO 04RTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 05'
+		dataType: string
+		lineageTag: b76c28b9-a2bd-4f69-ac49-b9d6c7b3eea7
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 05
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 05LICENÇA PRÉVIASMAS'
+		dataType: string
+		lineageTag: 41c814d7-8f1b-4455-9902-bfa1a41066ce
+		summarizeBy: none
+		sourceColumn: ANEXO 05LICENÇA PRÉVIASMAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 06'
+		dataType: string
+		lineageTag: 996bd925-bfc5-4130-af8d-cd50630dc232
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 06
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 06ESPECIFICAÇÕES TÉCNICAS / ASB'
+		dataType: string
+		lineageTag: 7f44f419-a984-4765-952f-c0a2123a1e82
+		summarizeBy: none
+		sourceColumn: ANEXO 06ESPECIFICAÇÕES TÉCNICAS / ASB
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 07'
+		dataType: string
+		lineageTag: e385c573-ffe1-414e-ae60-1763d199d712
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 07
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 07ESTIMATIVADE CUSTOS'
+		dataType: string
+		lineageTag: cb801a93-1d99-453d-9e2f-f282b69816c1
+		summarizeBy: none
+		sourceColumn: ANEXO 07ESTIMATIVADE CUSTOS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 08'
+		dataType: string
+		lineageTag: 4b5d27f4-7739-43c4-8e2b-675b1dce958f
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 08
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 08RESPOSTA AO OFÍCIO'
+		dataType: string
+		lineageTag: dce79ab1-5063-4a41-967f-e0536790dc8c
+		summarizeBy: none
+		sourceColumn: ANEXO 08RESPOSTA AO OFÍCIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ÚLTIMA ATUALIZAÇÃO'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b4903afb-416f-451d-bf8b-0a9b99e0d06a
+		summarizeBy: none
+		sourceColumn: ÚLTIMA ATUALIZAÇÃO
+
+		variation Variation
+			isDefault
+			relationship: d142268a-c25a-44ba-97d1-af63b1d541f8
+			defaultHierarchy: LocalDateTable_7817c8e6-87dc-4d3a-bf5e-bf9e047b1827.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'ÚLTIMO ENVIO'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a2a148c4-62df-42d1-9b17-6a66572c32bf
+		summarizeBy: none
+		sourceColumn: ÚLTIMO ENVIO
+
+		variation Variation
+			isDefault
+			relationship: 7d498bc9-7cf6-46e8-aa27-9601e63207c3
+			defaultHierarchy: LocalDateTable_356981da-959e-45d2-843e-b6b46b7494b6.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'PREVISÃO ENVIO'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 26ac1fde-1723-47a6-bf5d-2504f928d341
+		summarizeBy: none
+		sourceColumn: PREVISÃO ENVIO
+
+		variation Variation
+			isDefault
+			relationship: 36f5cf8c-ca19-4ace-889f-e28d5d00821e
+			defaultHierarchy: LocalDateTable_2ff67ed9-57bb-4a28-8ef7-4df2e5dbbd55.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column OBS
+		dataType: string
+		lineageTag: c324dfcd-bca6-4434-b471-fa31379abdd7
+		summarizeBy: none
+		sourceColumn: OBS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ACESSO ÀS PASTAS'
+		dataType: string
+		lineageTag: b390d38e-b252-44f9-99a4-6d78bd552110
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: ACESSO ÀS PASTAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inserido no Cronograma'
+		dataType: string
+		lineageTag: 8c214026-4345-4e06-ac73-e31850127e56
+		summarizeBy: none
+		sourceColumn: Inserido no Cronograma
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ELEGIBILIDADE = m
+		mode: import
+		queryGroup: 'Fluxo BID'
+		source =
+				let
+				    Fonte = FONTE_FLUXO_BID,
+				    ELEGIBILIDADE_Sheet = Fonte{[Item="ELEGIBILIDADE",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(ELEGIBILIDADE_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"COMPONENTE", type text}, {"AÇÃO", type text}, {"ETAPA FLUXO", type text}, {"REVISÃO ATUAL", type text}, {"STATUS ARQUIVO#(lf)ANEXO 01", type text}, {"ANEXO 01#(lf)PERFIL DE PROJETO", type text}, {"STATUS ARQUIVO#(lf)ANEXO 1.1", type text}, {"ANEXO 1.1#(lf)POSSE DE TERRENO (REGUL. FUNDIÁRIA)", type text}, {"STATUS ARQUIVO#(lf)ANEXO 02", type text}, {"ANEXO 02#(lf)NARRATIVA DE RISCOS", type text}, {"STATUS ARQUIVO#(lf)ANEXO 03", type text}, {"ANEXO 03#(lf)CATEGORIZAÇÃO AMB.", type text}, {"STATUS ARQUIVO#(lf)ANEXO 04", type text}, {"ANEXO 04#(lf)RTA", type text}, {"STATUS ARQUIVO#(lf)ANEXO 05", type text}, {"ANEXO 05#(lf)LICENÇA PRÉVIA#(lf)SMAS", type text}, {"STATUS ARQUIVO#(lf)ANEXO 06", type text}, {"ANEXO 06#(lf)ESPECIFICAÇÕES TÉCNICAS / ASB", type text}, {"STATUS ARQUIVO#(lf)ANEXO 07", type text}, {"ANEXO 07#(lf)ESTIMATIVA#(lf)DE CUSTOS", type text}, {"STATUS ARQUIVO#(lf)ANEXO 08", type text}, {"ANEXO 08#(lf)RESPOSTA AO OFÍCIO", type text}, {"ÚLTIMA ATUALIZAÇÃO", type date}, {"ÚLTIMO ENVIO", type date}, {"PREVISÃO ENVIO", type date}, {"OBS", type text}, {"ACESSO ÀS PASTAS", type text}, {"Inserido no Cronograma", type text}}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado",{"AÇÃO", "ETAPA FLUXO", "REVISÃO ATUAL", "STATUS ARQUIVO#(lf)ANEXO 01", "ANEXO 01#(lf)PERFIL DE PROJETO", "STATUS ARQUIVO#(lf)ANEXO 1.1", "ANEXO 1.1#(lf)POSSE DE TERRENO (REGUL. FUNDIÁRIA)", "STATUS ARQUIVO#(lf)ANEXO 02", "ANEXO 02#(lf)NARRATIVA DE RISCOS", "STATUS ARQUIVO#(lf)ANEXO 03", "ANEXO 03#(lf)CATEGORIZAÇÃO AMB.", "STATUS ARQUIVO#(lf)ANEXO 04", "ANEXO 04#(lf)RTA", "STATUS ARQUIVO#(lf)ANEXO 05", "ANEXO 05#(lf)LICENÇA PRÉVIA#(lf)SMAS", "STATUS ARQUIVO#(lf)ANEXO 06", "ANEXO 06#(lf)ESPECIFICAÇÕES TÉCNICAS / ASB", "STATUS ARQUIVO#(lf)ANEXO 07", "ANEXO 07#(lf)ESTIMATIVA#(lf)DE CUSTOS", "STATUS ARQUIVO#(lf)ANEXO 08", "ANEXO 08#(lf)RESPOSTA AO OFÍCIO", "ÚLTIMA ATUALIZAÇÃO", "ÚLTIMO ENVIO", "PREVISÃO ENVIO", "OBS", "ACESSO ÀS PASTAS", "Inserido no Cronograma"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Outras Colunas Removidas", each ([AÇÃO] <> null))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

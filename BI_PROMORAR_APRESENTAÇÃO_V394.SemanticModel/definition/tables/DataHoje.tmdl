@@ -1,0 +1,32 @@
+table DataHoje
+	lineageTag: 1d03ccec-0e49-491e-9391-04a8e3f82828
+
+	column DataHoje
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e88bcc1d-69bd-467f-826d-dd80c6be9368
+		summarizeBy: none
+		sourceColumn: DataHoje
+
+		variation Variation
+			isDefault
+			relationship: a2b62535-5efc-43a2-a865-85a2498b78ce
+			defaultHierarchy: LocalDateTable_dd364073-5cd0-481b-9aa4-390a14b57e65.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition DataHoje = m
+		mode: import
+		queryGroup: VARIAVEIS
+		source =
+				let
+				    Fonte = Date.From(DateTimeZone.SwitchZone(DateTimeZone.UtcNow(),-3))
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Date
+

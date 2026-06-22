@@ -1,0 +1,40 @@
+table Avanço_Evolução_Total_Reassentamento
+	lineageTag: 06ba9a06-b3ab-4543-83db-374770aa9d8b
+
+	column Ação
+		dataType: string
+		lineageTag: d5ebf6af-a52d-4eee-8e9f-80eb0656a5d6
+		summarizeBy: none
+		sourceColumn: Ação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total
+		dataType: double
+		lineageTag: 1076e13c-83b9-4cb1-b254-6ac9462f3b9e
+		summarizeBy: none
+		sourceColumn: Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Avanço_Evolução_Total_Reassentamento = m
+		mode: import
+		queryGroup: 'Avanço Físico das Obras'
+		source =
+				let
+				    Fonte = Fonte_Avanços,
+				    Content = Fonte{3}[Content],
+				    #"Pasta de Trabalho Importada do Excel" = Excel.Workbook(Content),
+				    #"Evolução Física Total_Sheet" = #"Pasta de Trabalho Importada do Excel"{[Item="Evolução Física Total",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Evolução Física Total_Sheet", [PromoteAllScalars=true]),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Cabeçalhos Promovidos",{"Ação", "Total"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Outras Colunas Removidas",{{"Total", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

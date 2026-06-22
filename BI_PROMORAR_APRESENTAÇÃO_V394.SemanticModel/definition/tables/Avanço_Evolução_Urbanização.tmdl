@@ -1,0 +1,97 @@
+table Avanço_Evolução_Urbanização
+	lineageTag: e4b88706-3223-4b79-a449-247df7d7fdbb
+
+	column Ação
+		dataType: string
+		lineageTag: ff73ea72-db3d-4263-b414-f069e84286cc
+		summarizeBy: none
+		sourceColumn: Ação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sistema
+		dataType: string
+		lineageTag: 21a77d3e-45e7-486d-a350-efc0795690e6
+		summarizeBy: none
+		sourceColumn: Sistema
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor/Unidade
+		dataType: double
+		lineageTag: e140d556-d6d1-428e-9f1a-2dbb526ec7e4
+		summarizeBy: sum
+		sourceColumn: Valor/Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Peso Financeiro'
+		dataType: double
+		lineageTag: 4e8aead5-ecc3-472c-a76f-0a98f153720b
+		summarizeBy: sum
+		sourceColumn: Peso Financeiro
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Total
+		dataType: double
+		lineageTag: bc3a6192-a3b2-4448-9d7e-c4496f47c705
+		summarizeBy: sum
+		sourceColumn: Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Executado
+		dataType: double
+		lineageTag: 54ce9209-0ebb-404a-ad21-83c4806f8c83
+		summarizeBy: sum
+		sourceColumn: Executado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Avanço Físico'
+		dataType: double
+		lineageTag: 639fe0c4-13f8-4b30-9f4e-50ad2e9c9895
+		summarizeBy: sum
+		sourceColumn: Avanço Físico
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Avanço Financeiro'
+		dataType: double
+		lineageTag: 7c9c3c93-30f6-4110-9df0-2da165f58300
+		summarizeBy: sum
+		sourceColumn: Avanço Financeiro
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Avanço_Evolução_Urbanização = m
+		mode: import
+		queryGroup: 'Avanço Físico das Obras'
+		source =
+				let
+				    Fonte = Fonte_Avanços,
+				    Content = Fonte{0}[Content],
+				    #"Pasta de Trabalho Importada do Excel" = Excel.Workbook(Content),
+				    #"Evolução Física_Sheet" = #"Pasta de Trabalho Importada do Excel"{[Item="Evolução Física",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Evolução Física_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Valor/Unidade", type number}, {"Peso Financeiro", Percentage.Type}, {"Avanço Físico", Percentage.Type}, {"Avanço Financeiro", Percentage.Type}, {"Total", type number}, {"Executado", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

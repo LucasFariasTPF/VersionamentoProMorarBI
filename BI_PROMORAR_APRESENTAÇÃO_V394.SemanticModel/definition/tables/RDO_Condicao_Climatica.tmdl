@@ -1,0 +1,109 @@
+table RDO_Condicao_Climatica
+	lineageTag: f23b78e2-9e7d-4c67-b3ab-76daf4308049
+
+	column ID_da_Obra
+		dataType: string
+		lineageTag: ee37a941-1cdb-4319-9e29-99a70c483f10
+		summarizeBy: none
+		sourceColumn: ID_da_Obra
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_do_Relatorio
+		dataType: string
+		lineageTag: 85133e1b-573c-4d16-bd49-48e15f0393b2
+		summarizeBy: none
+		sourceColumn: ID_do_Relatorio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Num_Relatorio
+		dataType: string
+		lineageTag: 0a370366-0c9b-4c08-90f2-78f632f393aa
+		summarizeBy: none
+		sourceColumn: Num_Relatorio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_do_Relatorio
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 49b8cdee-007e-4927-b229-79185d02dd30
+		summarizeBy: none
+		sourceColumn: Data_do_Relatorio
+
+		variation Variation
+			isDefault
+			relationship: d8d7049a-2141-4bc8-80e3-565bdaf8052b
+			defaultHierarchy: LocalDateTable_c493fa19-81ff-4161-9792-f3880e7e184e.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Periodo_do_Dia
+		dataType: string
+		lineageTag: 2e2344af-f3f6-4287-8ea4-7937b56a196c
+		summarizeBy: none
+		sourceColumn: Periodo_do_Dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Condicao_do_Tempo
+		dataType: string
+		lineageTag: 86a2e733-9b0a-4a5e-bfb8-c55291418e95
+		summarizeBy: none
+		sourceColumn: Condicao_do_Tempo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Condicao_de_Trabalho
+		dataType: string
+		lineageTag: 68d87107-0089-4d15-85a2-c5a5d64ec7a4
+		summarizeBy: none
+		sourceColumn: Condicao_de_Trabalho
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indice_Pluviometrico
+		dataType: string
+		lineageTag: 944eb98c-8e3b-4110-a564-e216edcd5b9f
+		summarizeBy: none
+		sourceColumn: Indice_Pluviometrico
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês/Ano = FORMAT([Data_do_Relatorio],"MMM/YYYY")
+		lineageTag: 2d7f1a49-6227-49e5-84a6-4a26dd6c41e7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		dataType: string
+		lineageTag: 066eb6e4-9e48-4eeb-9225-7ca357984513
+		summarizeBy: none
+		sourceColumn: Dia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RDO_Condicao_Climatica = m
+		mode: import
+		queryGroup: 'RDO''s'
+		source =
+				let
+				    Fonte = DB_PLUG,
+				    dbo_RDO_Condicao_Climatica = Fonte{[Schema="dbo",Item="RDO_Condicao_Climatica"]}[Data],
+				    #"Coluna Duplicada" = Table.DuplicateColumn(dbo_RDO_Condicao_Climatica, "Data_do_Relatorio", "Data_do_Relatorio - Copiar"),
+				    #"Dividir Coluna por Delimitador" = Table.SplitColumn(#"Coluna Duplicada", "Data_do_Relatorio - Copiar", Splitter.SplitTextByDelimiter("/", QuoteStyle.Csv), {"Data_do_Relatorio - Copiar.1", "Data_do_Relatorio - Copiar.2", "Data_do_Relatorio - Copiar.3"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Dividir Coluna por Delimitador",{"Data_do_Relatorio - Copiar.2", "Data_do_Relatorio - Copiar.3"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas",{{"Data_do_Relatorio - Copiar.1", "Dia"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

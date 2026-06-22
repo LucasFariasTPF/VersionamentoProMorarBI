@@ -1,0 +1,197 @@
+table 'PWA_ELEGIBILIDADE_TAREFAS_PROJETOS baseCompleta'
+	lineageTag: ff046b46-49bc-4def-9301-a7fe3bb6e844
+
+	column NomedoProjeto_Tratado
+		dataType: string
+		lineageTag: 85f5aab7-84ea-41a7-96c9-62106718fe0a
+		summarizeBy: none
+		sourceColumn: NomedoProjeto_Tratado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NomedaTarefa.1'
+		dataType: string
+		lineageTag: 1bf888c8-90a4-44c4-8f16-d8243626407b
+		summarizeBy: none
+		sourceColumn: NomedaTarefa.1
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedeTarefaPai
+		dataType: string
+		lineageTag: a09366a5-fefb-45b3-b262-d346208cf2bd
+		summarizeBy: none
+		sourceColumn: NomedeTarefaPai
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatadeIníciodaTarefa
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ddb749a8-c60c-4e78-b22f-246a0cf1f0c0
+		summarizeBy: none
+		sourceColumn: DatadeIníciodaTarefa
+
+		variation Variation
+			isDefault
+			relationship: 649e50d1-052f-4ea9-9076-a708a1853acc
+			defaultHierarchy: LocalDateTable_f267564d-e8a7-4bce-add9-6a731aa03001.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DatadeTérminodaTarefa
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fb05b9d8-c1f1-4894-a62d-f4320d6e269d
+		summarizeBy: none
+		sourceColumn: DatadeTérminodaTarefa
+
+		variation Variation
+			isDefault
+			relationship: f791b988-cfde-4a66-97a9-feefcd1e8c8e
+			defaultHierarchy: LocalDateTable_68473b8b-bd85-48c0-a2c3-8db5e20f6b09.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DuraçãodaTarefa
+		dataType: double
+		lineageTag: 6228c0d1-aa12-406f-9493-f8b17fe0097a
+		summarizeBy: sum
+		sourceColumn: DuraçãodaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DatadeInícioRealdaTarefa
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ff8145ae-9a11-48aa-9f89-a8b17f50355b
+		summarizeBy: none
+		sourceColumn: DatadeInícioRealdaTarefa
+
+		variation Variation
+			isDefault
+			relationship: f5eeaaea-7b13-4431-a4cb-4ddc480df026
+			defaultHierarchy: LocalDateTable_9e53c9d4-4299-4ddc-bb28-a346d4e32222.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DatadeTérminoRealdaTarefa
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d3468006-541f-4170-a10b-1c6cfac21928
+		summarizeBy: none
+		sourceColumn: DatadeTérminoRealdaTarefa
+
+		variation Variation
+			isDefault
+			relationship: 3feb17cb-4973-4dba-8270-a74868311eb4
+			defaultHierarchy: LocalDateTable_7d560d79-87df-4a52-acb8-65e216ce9dbe.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DuraçãoRealdaTarefa
+		dataType: double
+		lineageTag: 96aaa4c2-8e67-44dd-b7cd-1dec2b045e00
+		summarizeBy: sum
+		sourceColumn: DuraçãoRealdaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Classificação
+		dataType: string
+		lineageTag: 9c109917-60b0-4889-8895-4db871ef61bb
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: ef664749-4974-4046-adea-4836b53f3e86
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Demanda
+		dataType: string
+		lineageTag: b92196c5-81c5-4305-96c4-6638337a1ee4
+		summarizeBy: none
+		sourceColumn: Demanda
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orgão
+		dataType: string
+		lineageTag: 76dd9355-3d55-4933-b53b-53a7f010f063
+		summarizeBy: none
+		sourceColumn: Orgão
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Revisão Corrente'
+		dataType: string
+		lineageTag: 83bf8a10-e9e1-4060-be1e-585e75b67c63
+		summarizeBy: none
+		sourceColumn: Revisão Corrente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fase
+		dataType: string
+		lineageTag: 87876f46-854e-4295-937a-87331fc7e656
+		summarizeBy: none
+		sourceColumn: Fase
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'PWA_ELEGIBILIDADE_TAREFAS_PROJETOS baseCompleta' = m
+		mode: import
+		queryGroup: PWA_ELEGIBILIDADE_TAREFAS_PROJETOS
+		source =
+				let
+				    Fonte = PWA_ELEGIBILIDADE_TAREFAS,
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"NomedaTarefa", "NomedeTarefaPai", "DatadeIníciodaTarefa", "DatadeTérminodaTarefa", "DatadeInícioRealdaTarefa", "DatadeTérminoRealdaTarefa", "DuraçãodaTarefa", "DuraçãoRealdaTarefa", "NomedoProjeto_Tratado"}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Outras Colunas Removidas",{"NomedoProjeto_Tratado", "NomedaTarefa", "NomedeTarefaPai", "DatadeIníciodaTarefa", "DatadeTérminodaTarefa", "DuraçãodaTarefa", "DatadeInícioRealdaTarefa", "DatadeTérminoRealdaTarefa", "DuraçãoRealdaTarefa"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Reordenadas",{{"DatadeTérminoRealdaTarefa", type date}, {"DatadeInícioRealdaTarefa", type date}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([NomedeTarefaPai] = "1. Projeto" or [NomedeTarefaPai] = "3. Aprovação")),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Linhas Filtradas", "Personalizar", each if not Text.Contains([NomedaTarefa], "Aprovação") then "Projeto"
+				
+				  else if Text.Contains([NomedaTarefa], "Aprovação") and Text.Contains([NomedaTarefa], "GGP") then "GGP"
+				
+				  else if Text.Contains([NomedaTarefa], "Aprovação") and not Text.Contains([NomedaTarefa], "GGP") then "Órgão"
+				
+				  else null),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Personalização Adicionada",{{"Personalizar", "Classificação"}}),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Colunas Renomeadas", "Status", each if [DatadeInícioRealdaTarefa] = null then "A Iniciar"
+				else if [DatadeInícioRealdaTarefa] <> null and [DatadeTérminoRealdaTarefa] <> null then "Concluído"
+				else if [DatadeInícioRealdaTarefa] <> null and [DatadeTérminoRealdaTarefa] = null then "Em Andamento"
+				
+				else "x"),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada1",{{"Status", type text}, {"Classificação", type text}}),
+				    #"Personalização Adicionada2" = Table.AddColumn(#"Tipo Alterado1", "Personalizar", each if Text.Contains([NomedaTarefa], "Urbanístico") then "Plano Urbanístico" else if Text.Contains([NomedaTarefa], "Viário") then "Projeto Viário" else if Text.Contains([NomedaTarefa], "Macrodrenagem") then "Projeto de Drenagem" else if Text.Contains([NomedaTarefa], "Drenagem") then "Projeto de Drenagem" else if Text.Contains([NomedaTarefa], "SAA") then "Projeto de SAA" else if Text.Contains([NomedaTarefa], "SES") then "Projeto de SES" else if Text.Contains([NomedaTarefa], "Iluminação") then "Projeto de Iluminação Pública" else if Text.Contains([NomedaTarefa], "Orçamento") then "Orçamento" else if Text.Contains([NomedaTarefa], "PEO") then "PEO" else if Text.Contains([NomedaTarefa], "Legal") then "Projeto Legal" else if Text.Contains([NomedaTarefa], "Engenharia") then "Projeto de Engenharia" else if Text.Contains([NomedaTarefa], "Licenciamento") then "Licenciamento" else if Text.Contains([NomedaTarefa], "Cênica") then "Projeto de Iluminação Cênica" else if Text.Contains([NomedaTarefa], "Arquitetura") then "Projeto de Arquitetura" else if Text.Contains([NomedaTarefa], "Estrutural") then "Projeto Estrutural" else if Text.Contains([NomedaTarefa], "Elétrico") then "Projeto Elétrico" else if Text.Contains([NomedaTarefa], "Elétricas") then "Projeto de Instalações Elétricas" else if Text.Contains([NomedaTarefa], "Hidrossanitário") then "Projeto Hidrossanitário" else if Text.Contains([NomedaTarefa], "Hidrossanitario") then "Projeto Hidrossanitário" else if Text.Contains([NomedaTarefa], "PCI") then "Projeto de PCI" else if Text.Contains([NomedaTarefa], "Cabeamento") then "Projeto de Cabeamento" else if Text.Contains([NomedaTarefa], "Interligação") then "Projeto de Interligação" else if Text.Contains([NomedaTarefa], "Interligações") then "Projeto de Interligação" else if Text.Contains([NomedaTarefa], "Terraplanagem") then "Projeto de Terraplanagem" else if Text.Contains([NomedaTarefa], "Pavimentação") then "Projeto de Pavimentação" else if Text.Contains([NomedaTarefa], "Sinalização") then "Projeto de Sinalização" else if Text.Contains([NomedaTarefa], "Geométrico") then "Projeto Geométrico" else if Text.Contains([NomedaTarefa], "Paisagismo") then "Projeto Paisagismo" else if Text.Contains([NomedaTarefa], "Impermeabilização") then "Projeto de Impermeabilização" else if Text.Contains([NomedaTarefa], "Coberta") then "Projeto da Coberta" else if Text.Contains([NomedaTarefa], "Legal") then "Projeto Legal" else if Text.Contains([NomedaTarefa], "Estudos Preliminares") then "Estudos Preliminares" else if Text.Contains([NomedaTarefa], "Licenciamento") then "Licenciamento" else if Text.Contains([NomedaTarefa], "Licença") then "Licenciamento" else if Text.Contains([NomedaTarefa], "DUP") then "Declaração de Utilidade Pública - DUP" else if Text.Contains([NomedaTarefa], "Utilidade Pública") then "Declaração de Utilidade Pública - DUP" else if Text.Contains([NomedaTarefa], "Vistorias") then "Vistorias e Laudos de Reassentamento" else if Text.Contains([NomedaTarefa], "Licitação") then "Pacote de Projetos para Licitação" else if Text.Contains([NomedaTarefa], "Plano de Execução") then "Plano de Execução de Obra" else if Text.Contains([NomedaTarefa], "Pacote de Projetos para Obra") then "Pacote de Projetos para Obra" else if Text.Contains([NomedaTarefa], "Projeto Executivo") then "Projeto Executivo (Geral)" else if Text.Contains([NomedaTarefa], "Projeto Básico") then "Projeto Básico (Geral)" else if Text.Contains([NomedaTarefa], "Projeto Conceitual") then "Projeto Conceitual (Geral)" else if Text.Contains([NomedaTarefa], "Negociações") then "Negociações para Reassentamento" else if Text.Contains([NomedaTarefa], "Terraplenagem") then "Projeto de Terraplenagem" else if Text.Contains([NomedaTarefa], "Geometrico") then "Projeto Geométrico" else if Text.Contains([NomedaTarefa], "Arquitetônico") then "Projeto Arquitetônico" else if Text.Contains([NomedaTarefa], "Urbanismo") then "Projeto Urbanismo" else if Text.Contains([NomedaTarefa], "Irrigação") then "Projeto Irrigação" else if Text.Contains([NomedaTarefa], "SPDA") then "Projeto de SPDA" else if Text.Contains([NomedaTarefa], "Urbanização") then "Projeto de Urbanização" else if Text.Contains([NomedaTarefa], "Climatização") then "Projeto de Climatização" else if Text.Contains([NomedaTarefa], "Dique") then "Projeto do Dique" else null),
+				    #"Personalização Adicionada3" = Table.AddColumn(#"Personalização Adicionada2", "Personalizar.1", each Text.Trim(Text.BetweenDelimiters([NomedaTarefa], "Aprovação ", " -"))),
+				    #"Personalização Adicionada4" = Table.AddColumn(#"Personalização Adicionada3", "Fase", each if Text.Contains([NomedaTarefa], "Conceitual") then "Conceitual" else if Text.Contains([NomedaTarefa], "Básico") then "Básico" else if Text.Contains([NomedaTarefa], "Executivo") then "Executivo" else null),
+				    #"Dividir Coluna por Delimitador" = Table.SplitColumn(#"Personalização Adicionada4", "NomedaTarefa", Splitter.SplitTextByDelimiter("(", QuoteStyle.Csv), {"NomedaTarefa.1", "NomedaTarefa.2"}),
+				    #"Colunas Reordenadas1" = Table.ReorderColumns(#"Dividir Coluna por Delimitador",{"NomedoProjeto_Tratado", "NomedaTarefa.1", "NomedeTarefaPai", "DatadeIníciodaTarefa", "DatadeTérminodaTarefa", "DuraçãodaTarefa", "DatadeInícioRealdaTarefa", "DatadeTérminoRealdaTarefa", "DuraçãoRealdaTarefa", "Classificação", "Status", "Personalizar", "Personalizar.1", "NomedaTarefa.2", "Fase"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Colunas Reordenadas1",{{"NomedaTarefa.2", "Revisão Corrente"}, {"Personalizar.1", "Orgão"}, {"Personalizar", "Demanda"}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Colunas Renomeadas1",")","",Replacer.ReplaceText,{"Revisão Corrente"})
+				in
+				    #"Valor Substituído"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

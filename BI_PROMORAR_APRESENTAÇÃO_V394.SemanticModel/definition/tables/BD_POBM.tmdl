@@ -1,0 +1,234 @@
+table BD_POBM
+	lineageTag: d02b24a6-13be-475d-8144-43942c12b736
+
+	column Id_Contrato
+		dataType: int64
+		formatString: 0
+		lineageTag: f11df5d9-a035-4c58-828a-3c8d5ce679e5
+		summarizeBy: sum
+		sourceColumn: Id_Contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumContrato
+		dataType: string
+		lineageTag: a5716e8c-3d37-4e99-92e7-50c1fefdce74
+		summarizeBy: none
+		sourceColumn: NumContrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: 9ef08563-28dc-4b29-8f8f-2100b26f0a68
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descricao_PO
+		dataType: string
+		lineageTag: 2282e897-0289-4bdb-aac9-306390af81fa
+		summarizeBy: none
+		sourceColumn: Descricao_PO
+
+		annotation SummarizationSetBy = Automatic
+
+	column Und
+		dataType: string
+		lineageTag: 017160ab-3394-4ff2-859b-3cd0acdb75d1
+		summarizeBy: none
+		sourceColumn: Und
+
+		annotation SummarizationSetBy = Automatic
+
+	column BM
+		dataType: double
+		lineageTag: 874052ec-5720-4205-8d0f-efd7be58423e
+		summarizeBy: sum
+		sourceColumn: BM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtdPrevista_PO
+		dataType: double
+		lineageTag: 834e20d5-6a9b-44f6-be18-91c3f29e62eb
+		summarizeBy: sum
+		sourceColumn: QtdPrevista_PO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PrecoUnitario_PO
+		dataType: double
+		lineageTag: 30040dcb-ba82-49e9-a4b6-0012b514baa5
+		summarizeBy: sum
+		sourceColumn: PrecoUnitario_PO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PrecoTotalPrevisto_PO
+		dataType: double
+		lineageTag: a1bf3864-9501-4d08-bf3d-3480ee195f76
+		summarizeBy: sum
+		sourceColumn: PrecoTotalPrevisto_PO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtdAcumuladaAnterior_PO
+		dataType: double
+		lineageTag: b8bf314f-57a1-416f-a1f3-67e4e317ade4
+		summarizeBy: sum
+		sourceColumn: QtdAcumuladaAnterior_PO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ValorAcumuladoAnterior_PO
+		dataType: double
+		lineageTag: 7b5f4d8f-a6e5-4ce5-9c58-8f1280ecbf96
+		summarizeBy: sum
+		sourceColumn: ValorAcumuladoAnterior_PO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtdMedida_PO
+		dataType: double
+		lineageTag: cd8b1f57-cdbf-49ba-93bd-f9db2b007039
+		summarizeBy: sum
+		sourceColumn: QtdMedida_PO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ValorMedido_PO
+		dataType: double
+		lineageTag: 118ded46-25ca-48a8-b859-2d9d079cf3c0
+		summarizeBy: sum
+		sourceColumn: ValorMedido_PO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtdAcumulada_PO
+		dataType: double
+		lineageTag: 140a63f1-73c2-4e7a-9099-4afcf0ff3f66
+		summarizeBy: sum
+		sourceColumn: QtdAcumulada_PO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ValorAcumulado_PO
+		dataType: double
+		lineageTag: fccd898e-5e1d-4f7f-ad79-cb6fdfda0d1a
+		summarizeBy: sum
+		sourceColumn: ValorAcumulado_PO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DataInicio
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ece7376e-1784-4f3e-9cba-01ceab6d8281
+		summarizeBy: none
+		sourceColumn: DataInicio
+
+		variation Variation
+			isDefault
+			relationship: 03bcc16b-5a27-4f9f-916a-8ef496613e49
+			defaultHierarchy: LocalDateTable_9badc493-9e4e-4fbd-9243-dfe9296c22af.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataTermino
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a74142e6-d25a-479b-ac28-58b431be3898
+		summarizeBy: none
+		sourceColumn: DataTermino
+
+		variation Variation
+			isDefault
+			relationship: d404d3f1-d1e3-4a98-96ed-ce1f5461389d
+			defaultHierarchy: LocalDateTable_a9fffd42-a8a9-4d5e-bed7-3c034d693732.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column N1
+		dataType: string
+		lineageTag: d5345582-f665-4233-a09f-02043e948a55
+		summarizeBy: none
+		sourceColumn: N1
+
+		annotation SummarizationSetBy = Automatic
+
+	column N2
+		dataType: string
+		lineageTag: 76a7b270-5fa1-41d6-b545-8e1337629ed4
+		summarizeBy: none
+		sourceColumn: N2
+
+		annotation SummarizationSetBy = Automatic
+
+	column N3
+		dataType: string
+		lineageTag: bc1a1db7-2ec6-4f27-84ab-c3968f4ff695
+		summarizeBy: none
+		sourceColumn: N3
+
+		annotation SummarizationSetBy = Automatic
+
+	column N4
+		dataType: string
+		lineageTag: 94310ad7-33d2-4730-b550-906017032cda
+		summarizeBy: none
+		sourceColumn: N4
+
+		annotation SummarizationSetBy = Automatic
+
+	column N5
+		dataType: string
+		lineageTag: b8312706-6830-4b79-8070-bdd754563bbf
+		summarizeBy: none
+		sourceColumn: N5
+
+		annotation SummarizationSetBy = Automatic
+
+	column N6
+		dataType: string
+		lineageTag: 7b5a9e8b-aa22-469e-8090-5aef278a3d61
+		summarizeBy: none
+		sourceColumn: N6
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BD_POBM = m
+		mode: import
+		queryGroup: BD_
+		source =
+				let
+				    Fonte = DB_PLUG,
+				    dbo_BD_POBM = Fonte{[Schema="dbo",Item="BD_POBM"]}[Data]
+				in
+				    dbo_BD_POBM
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

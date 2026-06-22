@@ -1,0 +1,210 @@
+table PWA_PROBLEMAS
+	lineageTag: 5de6a23a-1d6c-4001-8a40-280d601c0585
+
+	column IddeProjeto
+		dataType: string
+		lineageTag: 330398dd-1ea3-49e5-b4b8-547fe2c1ba35
+		summarizeBy: none
+		sourceColumn: IddeProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column IddeProblema
+		dataType: string
+		lineageTag: 52a7094c-d1f0-4fc4-8495-ad1da5087191
+		summarizeBy: none
+		sourceColumn: IddeProblema
+
+		annotation SummarizationSetBy = Automatic
+
+	column AtribuídoARecurso
+		dataType: string
+		lineageTag: 24643c55-83cb-43d2-977a-1416819c9ece
+		summarizeBy: none
+		sourceColumn: AtribuídoARecurso
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		dataType: string
+		lineageTag: 851cf809-82d4-487f-9cb1-18d046c88d8c
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column CriarPorRecurso
+		dataType: string
+		lineageTag: 7779be63-16d3-4e27-b467-a5be1d70fdd5
+		summarizeBy: none
+		sourceColumn: CriarPorRecurso
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatadeCriação
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 134eee3e-d552-40c8-92d1-ac5273510617
+		summarizeBy: none
+		sourceColumn: DatadeCriação
+
+		variation Variation
+			isDefault
+			relationship: e100fc50-23db-430c-b2a7-f76467019993
+			defaultHierarchy: LocalDateTable_da129161-d650-4c01-ac2e-5c7dbc692619.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discussão
+		dataType: string
+		lineageTag: 2e43da1b-d455-450f-8ed8-883564282ec0
+		summarizeBy: none
+		sourceColumn: Discussão
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatadeConclusão
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 69642517-4d3f-48a3-84f0-8622206ccb5d
+		summarizeBy: none
+		sourceColumn: DatadeConclusão
+
+		variation Variation
+			isDefault
+			relationship: fb18d14c-8136-416c-bbfa-2dd02d24cc3f
+			defaultHierarchy: LocalDateTable_c13f582d-4e9c-47a4-8643-4d195bf4f94a.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ÉPasta
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f32013d2-b41c-4a25-8719-39a900e71094
+		summarizeBy: none
+		sourceColumn: ÉPasta
+
+		annotation SummarizationSetBy = Automatic
+
+	column CaminhodeUrlRelativodeItem
+		dataType: string
+		lineageTag: 31b0f25f-9507-493a-8160-93efebeac1e6
+		summarizeBy: none
+		sourceColumn: CaminhodeUrlRelativodeItem
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModificadoPorRecurso
+		dataType: string
+		lineageTag: 623331a4-6eb6-4ec5-8ae5-75aef1386331
+		summarizeBy: none
+		sourceColumn: ModificadoPorRecurso
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatadeModificação
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3e2ae6e4-13f5-4ab2-ac00-356a0770f545
+		summarizeBy: none
+		sourceColumn: DatadeModificação
+
+		variation Variation
+			isDefault
+			relationship: aaad3019-d66d-4c47-b031-08e7fc65c081
+			defaultHierarchy: LocalDateTable_0ef71cf9-e909-4683-aebf-4b9a8a4df895.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column NúmeroDeAnexos
+		dataType: int64
+		formatString: 0
+		lineageTag: 791197c5-5550-4fce-8277-d2b8a1d7fa43
+		summarizeBy: sum
+		sourceColumn: NúmeroDeAnexos
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proprietário
+		dataType: string
+		lineageTag: 7efde4ea-31de-41a1-96e7-e24525767c35
+		summarizeBy: none
+		sourceColumn: Proprietário
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prioridade
+		dataType: string
+		lineageTag: b1a58aa8-7794-42e9-8b80-1f4722707879
+		summarizeBy: none
+		sourceColumn: Prioridade
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedoProjeto
+		dataType: string
+		lineageTag: b8e43535-e288-43cb-ab65-5e94ee9bda04
+		summarizeBy: none
+		sourceColumn: NomedoProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Resolução
+		dataType: string
+		lineageTag: ecca15a1-87d0-4cfe-bb28-b47cfbd9e3dc
+		summarizeBy: none
+		sourceColumn: Resolução
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 7e1b4bbc-ba70-4c36-94fa-238c0d3c8017
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Título
+		dataType: string
+		lineageTag: edf775d1-d0e7-40d1-946f-0cfd14f409aa
+		summarizeBy: none
+		sourceColumn: Título
+
+		annotation SummarizationSetBy = Automatic
+
+	column IddeTarefa
+		dataType: string
+		lineageTag: 6af00e71-3b74-4c98-a2ef-15d79e7fc26b
+		summarizeBy: none
+		sourceColumn: IddeTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PWA_PROBLEMAS = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+		source =
+				let
+				    Fonte = DB_PWA,
+				    Problemas_table = Fonte{[Name="Problemas",Signature="table"]}[Data],
+				    #"Colunas Removidas" = Table.RemoveColumns(Problemas_table,{"Subproblemas", "RiscosRelacionados", "Projeto"}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Colunas Removidas", "Personalizar", each Table.AddColumn(
+				    [Tarefas],
+				    "Tarefas_Simplificada",
+				    each Table.SelectColumns([Tarefas], {"IddeProjeto", "IddeTarefa"}),
+				    type table
+				)),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Personalização Adicionada",{"Tarefas"}),
+				    #"Personalizar Expandido" = Table.ExpandTableColumn(#"Colunas Removidas1", "Personalizar", {"IddeProjeto", "IddeTarefa"}, {"Personalizar.IddeProjeto", "Personalizar.IddeTarefa"}),
+				    #"Colunas Removidas2" = Table.RemoveColumns(#"Personalizar Expandido",{"Personalizar.IddeProjeto"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas2",{{"Personalizar.IddeTarefa", "IddeTarefa"}}),
+				    #"Linhas Classificadas" = Table.Sort(#"Colunas Renomeadas",{{"DatadeCriação", Order.Ascending}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Linhas Classificadas",{{"IddeTarefa", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

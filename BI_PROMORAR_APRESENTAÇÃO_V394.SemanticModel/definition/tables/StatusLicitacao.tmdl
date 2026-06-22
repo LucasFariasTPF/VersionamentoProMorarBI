@@ -1,0 +1,49 @@
+table StatusLicitacao
+	lineageTag: 8df3c057-c291-4a87-a7ce-c0149369ebef
+
+	column Status
+		lineageTag: cb9df7bc-908a-4810-8eff-134d933f05a8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Status]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cor
+		lineageTag: 6427cb80-d213-4c3a-9b8b-4878b36cb9a7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Cor]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Icone
+		lineageTag: bf62da61-ac7d-47e5-b497-cb384fb17b61
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Icone]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition StatusLicitacao = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Status", STRING,
+				    "Cor", STRING,
+				    "Icone", STRING,
+				    {
+				        { "NÃO SE APLICA", "#a5a5a5", " " },
+				        { "APROVADO EM REV ANTERIOR", "#28A745", "✓" },
+				        { "PENDENTE", "#f7afa6", "🕐" },
+				        { "EM ELABORAÇÃO", "#17A2B8", "🔄" },
+				        { "CONCLUÍDO", "#7cc536", "🗂️" },
+				        { "ATENDIDO COM RECOMENDAÇÃO", "#6F42C1", "⚠️" },
+				        { "ATENDIDO", "#28A745", "✓" },
+				        { "REVISÃO PENDENTE", "#b10202", "↻" }
+				    }
+				)
+
+	annotation PBI_Id = 359969c577e3416095da774154e3ab82
+

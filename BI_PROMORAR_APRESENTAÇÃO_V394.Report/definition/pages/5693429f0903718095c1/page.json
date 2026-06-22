@@ -1,0 +1,159 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "5693429f0903718095c1",
+  "displayName": "VISAO_GERAL_DOS_PROJETOS",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Painel Plug Promorar (1) 2.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "Painel_Plug_Promorar_(1)_212741483601320114.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Normal'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "8b6b18af8202006d3c60",
+      "target": "bd0e0337de99d3ab506b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "318ed721a408e8b1c077",
+      "target": "bd0e0337de99d3ab506b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4f0c12f3c0da3115b60c",
+      "target": "bd0e0337de99d3ab506b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ccbd7aa00bc721e441c4",
+      "target": "bd0e0337de99d3ab506b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d9574fab387805e56c07",
+      "target": "bd0e0337de99d3ab506b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f83895f8320968700c69",
+      "target": "bd0e0337de99d3ab506b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bd0e0337de99d3ab506b",
+      "target": "f83895f8320968700c69",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bd0e0337de99d3ab506b",
+      "target": "d9574fab387805e56c07",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bd0e0337de99d3ab506b",
+      "target": "ccbd7aa00bc721e441c4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bd0e0337de99d3ab506b",
+      "target": "4f0c12f3c0da3115b60c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bd0e0337de99d3ab506b",
+      "target": "318ed721a408e8b1c077",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bd0e0337de99d3ab506b",
+      "target": "8b6b18af8202006d3c60",
+      "type": "NoFilter"
+    },
+    {
+      "source": "591ddc8878db9c06b0a9",
+      "target": "bd0e0337de99d3ab506b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "206e10930774dbfcfe08",
+      "target": "bd0e0337de99d3ab506b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "20523923e3892780c001",
+      "target": "bd0e0337de99d3ab506b",
+      "type": "NoFilter"
+    }
+  ]
+}

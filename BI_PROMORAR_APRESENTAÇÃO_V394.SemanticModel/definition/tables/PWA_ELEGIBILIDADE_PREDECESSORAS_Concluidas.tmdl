@@ -1,0 +1,44 @@
+table PWA_ELEGIBILIDADE_PREDECESSORAS_Concluidas
+	lineageTag: c03d88ea-edf3-4f4e-834f-7fe8b6dd23c7
+
+	column IddeProjeto
+		dataType: string
+		lineageTag: 1a4132c4-c576-44ab-876e-384383577fc8
+		summarizeBy: none
+		sourceColumn: IddeProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column IddeTarefa
+		dataType: string
+		lineageTag: 7cfc6d6c-3f8d-4d90-a35c-d97ad822e3ef
+		summarizeBy: none
+		sourceColumn: IddeTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column PredecessorasConcluidas
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cba6dec6-bf01-453b-87d0-a5f0f0b95181
+		summarizeBy: none
+		sourceColumn: PredecessorasConcluidas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PWA_ELEGIBILIDADE_PREDECESSORAS_Concluidas = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+		source =
+				let
+				    Fonte = PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS,
+				    #"Agrupado" = Table.Group(Fonte, {"IddeProjeto", "IddeTarefa"}, {
+				        {"PredecessorasConcluidas", each List.AllTrue(List.Transform(_[DatadeTérminoRealdaTarefa], each _ <> null)), type logical}
+				    })
+				in
+				    #"Agrupado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

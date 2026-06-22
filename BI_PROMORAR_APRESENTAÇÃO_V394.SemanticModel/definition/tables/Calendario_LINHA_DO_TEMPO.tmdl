@@ -1,0 +1,96 @@
+table Calendario_LINHA_DO_TEMPO
+	lineageTag: a5b9f734-014e-43ba-8245-8749ccb32a59
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3ebd66ae-5ec3-4c21-9ec1-5577266b8998
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variation
+			isDefault
+			relationship: c856b8cb-7931-46fc-9a2d-8c6dbcf07909
+			defaultHierarchy: LocalDateTable_3864eb4c-1e6d-4d0f-ad56-017b66225152.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 425b1462-8107-430e-b2f6-ff08c294973c
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: int64
+		formatString: 0
+		lineageTag: cb6eeb79-3017-43cc-8aca-5761dcb0e69c
+		summarizeBy: none
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		dataType: int64
+		formatString: 0
+		lineageTag: 71f19022-56ce-4418-b9a5-6d89cda2d4ad
+		summarizeBy: sum
+		sourceColumn: Dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana do Mês'
+		dataType: int64
+		formatString: 0
+		lineageTag: baf5adf3-4b2f-4299-9721-7cb5a3908c82
+		summarizeBy: none
+		sourceColumn: Semana do Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana do Ano'
+		dataType: int64
+		formatString: 0
+		lineageTag: 96a4abfb-ea21-4399-b169-def2e138c819
+		summarizeBy: sum
+		sourceColumn: Semana do Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario_LINHA_DO_TEMPO = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+		source = ```
+				let
+				    Fonte = PWA_ELEGIBILIDADE_TAREFAS,
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"DatadeIníciodaTarefa", "DatadeTérminodaTarefa"}),
+				    DataMinima = List.Min(#"Outras Colunas Removidas"[DatadeIníciodaTarefa]),
+				    DataMaxima = List.Max(#"Outras Colunas Removidas"[DatadeTérminodaTarefa]),
+				    NumeroDias = Duration.Days(DataMaxima - DataMinima) + 1,
+				    ListaDatas = List.Dates(DataMinima, NumeroDias, #duration(1,0,0,0)),
+				    TabelaDatas = Table.FromList(ListaDatas, Splitter.SplitByNothing(), {"Data"}),
+				    AlterarTipo = Table.TransformColumnTypes(TabelaDatas, {{"Data", type date}}),
+				    
+				    AdicionarAno = Table.AddColumn(AlterarTipo, "Ano", each Date.Year([Data]), Int64.Type),
+				    AdicionarMes = Table.AddColumn(AdicionarAno, "Mês", each Date.Month([Data]), Int64.Type),
+				    AdicionarDia = Table.AddColumn(AdicionarMes, "Dia", each Date.Day([Data]), Int64.Type),
+				    
+				    // === SEMANA DO MÊS ===
+				    AdicionarSemanaDoMes = Table.AddColumn(AdicionarDia, "Semana do Mês", each Date.WeekOfMonth([Data]), Int64.Type),
+				    
+				    // Semana do Ano (para comparação)
+				    AdicionarSemanaDoAno = Table.AddColumn(AdicionarSemanaDoMes, "Semana do Ano", each Date.WeekOfYear([Data]), Int64.Type)
+				
+				in
+				    AdicionarSemanaDoAno
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

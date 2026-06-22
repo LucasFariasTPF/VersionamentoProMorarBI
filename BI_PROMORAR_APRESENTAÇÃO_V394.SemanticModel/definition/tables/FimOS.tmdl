@@ -1,0 +1,18 @@
+table FimOS
+	lineageTag: 13a2b7de-1448-4e15-949d-7acaa3a9f100
+
+	column Column
+		formatString: 0
+		lineageTag: ea1cc56d-942a-48b0-b535-90e6085251e6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FimOS = calculated
+		mode: import
+		source = RESUMO[Emissão de OS] + 1
+
+	annotation PBI_Id = b49aaecc91e0440cbbc3092d1c672a95
+

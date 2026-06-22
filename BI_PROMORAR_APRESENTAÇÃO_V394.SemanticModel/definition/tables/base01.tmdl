@@ -1,0 +1,939 @@
+table base01
+	lineageTag: a19b139c-ed90-44f0-8672-0f96ace7774a
+
+	measure Calendario_Seletor_Livre = ```
+			
+			
+			// Obter mês e ano selecionados (padrão = mês atual)
+			VAR MesSelecionado = IF(ISBLANK(SELECTEDVALUE(Seletor_Mes_Ordenado[MesNumero])), MONTH(TODAY()), SELECTEDVALUE(Seletor_Mes_Ordenado[MesNumero]))
+			VAR AnoSelecionado = IF(ISBLANK(SELECTEDVALUE(Seletor_Mes_Ordenado[Ano])), YEAR(TODAY()), SELECTEDVALUE(Seletor_Mes_Ordenado[Ano]))
+			
+			VAR MesAtual = MesSelecionado
+			VAR AnoAtual = AnoSelecionado
+			VAR PrimeiroDiaMes = DATE(AnoAtual, MesAtual, 1)
+			VAR TotalDiasMes = DAY(EOMONTH(PrimeiroDiaMes, 0))
+			
+			// Detectar filtro de tipo de evento
+			VAR TipoFiltro = IF(ISBLANK(SELECTEDVALUE(Filtro_Tipo_Evento[TipoEvento])), "TODOS", SELECTEDVALUE(Filtro_Tipo_Evento[TipoEvento]))
+			
+			// Nome do mês
+			VAR NomeMes = 
+			    SWITCH(
+			        MesAtual,
+			        1, "Janeiro", 2, "Fevereiro", 3, "Março", 4, "Abril",
+			        5, "Maio", 6, "Junho", 7, "Julho", 8, "Agosto",
+			        9, "Setembro", 10, "Outubro", 11, "Novembro", 12, "Dezembro",
+			        "Mês"
+			    )
+			
+			// Criar calendário apenas com dias úteis (SEG-SEX) respeitando filtro de tipo
+			VAR CriarCalendarioUteis = 
+			    CONCATENATEX(
+			        GENERATESERIES(1, TotalDiasMes, 1),
+			        VAR DiaAtual = [Value]
+			        VAR DataAtual = DATE(AnoAtual, MesAtual, DiaAtual)
+			        VAR DiaSemana = WEEKDAY(DataAtual, 2) // 1=SEG, 7=DOM
+			        
+			        // Apenas processar dias úteis (SEG a SEX)
+			        VAR ProcessarDia = DiaSemana <= 5
+			        
+			        VAR CelulaHTML = 
+			            IF(ProcessarDia,
+			                VAR EhHoje = DataAtual = TODAY()
+			                VAR NovaLinha = IF(DiaSemana = 1, "</tr><tr>", "") // Nova linha toda segunda
+			                
+			                // Buscar eventos baseado no filtro de tipo
+			                VAR EventosCS = 
+			                    IF(TipoFiltro = "TODOS" || TipoFiltro = "CS",
+			                        CONCATENATEX(
+			                            FILTER(
+			                                -- CORRIGIDO: Usa a coluna de tarefa correta
+			                                CALCULATETABLE(
+			                                    PWA_ELEGIBILIDADE_TAREFAS, 
+			                                    NOT(ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa])),
+			                                    --PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa] = "Cadastro socioeconômico"
+			                                    PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa] = "Cadastro Socioeconômico"
+			                                ),
+			                                PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa] = DataAtual
+			                            ),
+			                            "<div style='background-color: #FF6B6B; color: white; padding: 3px 4px; margin: 1px 0; border-radius: 2px; font-size: 11px; word-wrap: break-word; line-height: 1.2;'>" & 
+			                            "<span style='font-weight: bold;'>CS</span> - " & PWA_ELEGIBILIDADE_TAREFAS[NomedoProjeto_Tratado] & "</div>",
+			                            "", PWA_ELEGIBILIDADE_TAREFAS[NomedoProjeto_Tratado], ASC
+			                        ),
+			                        ""
+			                    )
+			                
+			                VAR EventosPER = 
+			                    IF(TipoFiltro = "TODOS" || TipoFiltro = "PER",
+			                        CONCATENATEX(
+			                            FILTER(
+			                                -- CORRIGIDO: Usa a coluna de tarefa correta
+			                                CALCULATETABLE(
+			                                    PWA_ELEGIBILIDADE_TAREFAS, 
+			                                    NOT(ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa])),
+			                                    --PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa] = "Análise BID (PER)"
+			                                    CONTAINSSTRING(PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa], "Aprovação BID - PER")
+			                                ),
+			                                PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa] = DataAtual
+			                            ),
+			                            "<div style='background-color: #4ECDC4; color: white; padding: 3px 4px; margin: 1px 0; border-radius: 2px; font-size: 11px; word-wrap: break-word; line-height: 1.2;'>" & 
+			                            "<span style='font-weight: bold;'>PER</span> - " & PWA_ELEGIBILIDADE_TAREFAS[NomedoProjeto_Tratado] & "</div>",
+			                            "", PWA_ELEGIBILIDADE_TAREFAS[NomedoProjeto_Tratado], ASC
+			                        ),
+			                        ""
+			                    )
+			                
+			                VAR EventosPGAS = 
+			                    IF(TipoFiltro = "TODOS" || TipoFiltro = "PGAS",
+			                        CONCATENATEX(
+			                            FILTER(
+			                                -- CORRIGIDO: Usa a coluna de tarefa correta
+			                                CALCULATETABLE(
+			                                    PWA_ELEGIBILIDADE_TAREFAS, 
+			                                    NOT(ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa])),
+			                                    --PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa] = "Análise BID (AIAS e PGAS)"
+			                                    CONTAINSSTRING(PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa],"Aprovação BID - PGAS e AIAS")
+			                                ),
+			                                PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa] = DataAtual
+			                            ),
+			                            "<div style='background-color: #45B7D1; color: white; padding: 3px 4px; margin: 1px 0; border-radius: 2px; font-size: 11px; word-wrap: break-word; line-height: 1.2;'>" & 
+			                            "<span style='font-weight: bold;'>PGAS</span> - " & PWA_ELEGIBILidade_TAREFAS[NomedoProjeto_Tratado] & "</div>",
+			                            "", PWA_ELEGIBILIDADE_TAREFAS[NomedoProjeto_Tratado], ASC
+			                        ),
+			                        ""
+			                    )
+			                
+			                VAR EventosCP = 
+			                    IF(TipoFiltro = "TODOS" || TipoFiltro = "CP",
+			                        CONCATENATEX(
+			                            FILTER(
+			                                -- CORRIGIDO: Usa a coluna de tarefa correta
+			                                CALCULATETABLE(
+			                                    PWA_ELEGIBILIDADE_TAREFAS, 
+			                                    NOT(ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa])),
+			                                    PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa] = "Consulta Pública"
+			                                ),
+			                                PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa] = DataAtual
+			                            ),
+			                            "<div style='background-color: #8bd996; color: white; padding: 3px 4px; margin: 1px 0; border-radius: 2px; font-size: 11px; word-wrap: break-word; line-height: 1.2;'>" & 
+			                            "<span style='font-weight: bold;'>CP</span> - " & PWA_ELEGIBILIDADE_TAREFAS[NomedoProjeto_Tratado] & "</div>",
+			                            "", PWA_ELEGIBILIDADE_TAREFAS[NomedoProjeto_Tratado], ASC
+			                        ),
+			                        ""
+			                    )
+			                
+			                // Altura dinâmica baseada em eventos
+			                VAR TemEventos = EventosCS <> "" || EventosPER <> "" || EventosPGAS <> "" || EventosCP <> ""
+			                VAR AlturaCelula = IF(TemEventos, 100, 50)
+			                VAR AlturaConteudo = AlturaCelula - 20
+			                
+			                VAR CelulaCompleta = 
+			                    "<td style='border: 1px solid #ddd; height: " & AlturaCelula & "px; padding: 2px; vertical-align: top; background-color: " & 
+			                    IF(EhHoje, "#FFF8DC", "white") & "; width: 20%;'>" & 
+			                    "<div style='font-weight: bold; font-size: 16px; margin-bottom: 2px; color: " & IF(EhHoje, "#B8860B", "#333") & ";'>" & DiaAtual & "</div>" &
+			                    "<div style='overflow-y: auto; max-height: " & AlturaConteudo & "px; font-size: 11px; scrollbar-width: thin; scrollbar-color: #888 #f1f1f1;'>" &
+			                    EventosCS & EventosPER & EventosPGAS & EventosCP &
+			                    "</div></td>"
+			                
+			                RETURN NovaLinha & CelulaCompleta,
+			                "" // Não processar finais de semana
+			            )
+			        
+			        RETURN CelulaHTML,
+			        "", [Value], ASC
+			    )
+			
+			// Contar entregas do mês selecionado baseado no filtro
+			VAR TotalCSMes = 
+			    IF(TipoFiltro = "TODOS" || TipoFiltro = "CS",
+			        COUNTROWS(
+			            FILTER(
+			                -- CORRIGIDO: Usa a coluna de tarefa correta
+			                CALCULATETABLE(
+			                    PWA_ELEGIBILIDADE_TAREFAS, 
+			                    NOT(ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa])),
+			                    --PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa] = "Cadastro socioeconômico"
+			                    PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa] = "Cadastro Socioeconômico"
+			                ),
+			                MONTH(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa]) = MesAtual && YEAR(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa]) = AnoAtual
+			            )
+			        ),
+			        0
+			    )
+			
+			VAR TotalPERMes = 
+			    IF(TipoFiltro = "TODOS" || TipoFiltro = "PER",
+			        COUNTROWS(
+			            FILTER(
+			                -- CORRIGIDO: Usa a coluna de tarefa correta
+			                CALCULATETABLE(
+			                    PWA_ELEGIBILIDADE_TAREFAS, 
+			                    NOT(ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa])),
+			                    --PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa] = "Análise BID (PER)"
+			                    CONTAINSSTRING(PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa], "Aprovação BID - PER")
+			                ),
+			                MONTH(PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa]) = MesAtual && YEAR(PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa]) = AnoAtual
+			            )
+			        ),
+			        0
+			    )
+			
+			VAR TotalPGASMes = 
+			    IF(TipoFiltro = "TODOS" || TipoFiltro = "PGAS",
+			        COUNTROWS(
+			            FILTER(
+			                -- CORRIGIDO: Usa a coluna de tarefa correta
+			                CALCULATETABLE(
+			                    PWA_ELEGIBILIDADE_TAREFAS, 
+			                    NOT(ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa])),
+			                    ---PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa] = "Análise BID (AIAS e PGAS)"
+			                    CONTAINSSTRING(PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa],"Aprovação BID - PGAS e AIAS")
+			                ),
+			                MONTH(PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa]) = MesAtual && YEAR(PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa]) = AnoAtual
+			            )
+			        ),
+			        0
+			    )
+			
+			VAR TotalCPMes = 
+			    IF(TipoFiltro = "TODOS" || TipoFiltro = "CP",
+			        COUNTROWS(
+			            FILTER(
+			                -- CORRIGIDO: Usa a coluna de tarefa correta
+			                CALCULATETABLE(
+			                    PWA_ELEGIBILIDADE_TAREFAS, 
+			                    NOT(ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa])),
+			                    PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa] = "Consulta Pública"
+			                ),
+			                MONTH(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa]) = MesAtual && YEAR(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa]) = AnoAtual
+			            )
+			        ),
+			        0
+			    )
+			
+			// Indicador de filtro ativo
+			VAR TextoFiltro = 
+			    SWITCH(
+			        TipoFiltro,
+			        "CS", "Filtro: Cadastro Socioec.",
+			        "PER", "Filtro: PER",
+			        "PGAS", "Filtro: PGAS & AIAs",
+			        "CP", "Filtro: Consulta Pública",
+			        "Apenas Dias Úteis"
+			    )
+			
+			VAR CorFiltro = 
+			    SWITCH(
+			        TipoFiltro,
+			        "CS", "#FF6B6B",
+			        "PER", "#4ECDC4", 
+			        "PGAS", "#45B7D1",
+			        "CP", "#8bd996",
+			        "#2196F3"
+			    )
+			
+			// HTML completo - Layout apenas dias úteis com filtro de tipo
+			// HTML completo - Layout apenas dias úteis com filtro de tipo
+			RETURN
+			"<div style='font-family: Arial, sans-serif; width: 800px; height: 500px; background: #f5f5f5; display: flex; flex-direction: column;'>
+			    
+			    <div style='background: #e0e0e0; padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;'>
+			        <div style='background: #333; color: white; padding: 6px 12px; border-radius: 5px;'>
+			            <span style='font-size: 18px; font-weight: bold;'>" & NomeMes & " " & AnoAtual & "</span>
+			        </div>
+			        <div style='display: flex; gap: 6px; align-items: center;'>
+			            <div style='background: " & CorFiltro & "; color: white; padding: 4px 8px; border-radius: 3px; font-size: 16px;'>
+			                " & TextoFiltro & "
+			            </div>
+			        </div>
+			    </div>
+			    
+			    <div style='background: white; padding: 4px; display: flex; justify-content: center; gap: 15px; border-bottom: 1px solid #ddd; flex-shrink: 0; font-size: 16px;'>
+			        " & IF(TipoFiltro = "TODOS" || TipoFiltro = "CS", "<div><span style='color: #FF6B6B; font-weight: bold;'>●</span> CS: <strong>" & TotalCSMes & "</strong></div>", "") & "
+			        " & IF(TipoFiltro = "TODOS" || TipoFiltro = "PER", "<div><span style='color: #4ECDC4; font-weight: bold;'>●</span> PER: <strong>" & TotalPERMes & "</strong></div>", "") & "
+			        " & IF(TipoFiltro = "TODOS" || TipoFiltro = "PGAS", "<div><span style='color: #45B7D1; font-weight: bold;'>●</span> PGAS: <strong>" & TotalPGASMes & "</strong></div>", "") & "
+			        " & IF(TipoFiltro = "TODOS" || TipoFiltro = "CP", "<div><span style='color: #8bd996, font-weight: bold;'>●</span> CP> <strong>" & TotalCPMes & "</strong></div>", "") & "
+			    </div>
+			    
+			    <div style='flex: 1; overflow: auto; padding: 2px;'>
+			        <table style='width: 100%; background: white; border-collapse: collapse; table-layout: fixed;'>
+			            <tr style='background: #fafafa; height: 30px;'>
+			                <th style='border: 1px solid #ddd; padding: 6px; font-size: 13px; font-weight: bold; width: 20%;'>SEGUNDA</th>
+			                <th style='border: 1px solid #ddd; padding: 6px; font-size: 13px; font-weight: bold; width: 20%;'>TERÇA</th>
+			                <th style='border: 1px solid #ddd; padding: 6px; font-size: 13px; font-weight: bold; width: 20%;'>QUARTA</th>
+			                <th style='border: 1px solid #ddd; padding: 6px; font-size: 13px; font-weight: bold; width: 20%;'>QUINTA</th>
+			                <th style='border: 1px solid #ddd; padding: 6px; font-size: 13px; font-weight: bold; width: 20%;'>SEXTA</th>
+			            </tr>
+			            <tr>" & CriarCalendarioUteis & "</tr>
+			        </table>
+			    </div>
+			    
+			    <div style='padding: 5px; background: white; border-top: 1px solid #ddd; flex-shrink: 0; text-align: center;'>
+			        <div style='font-weight: bold; margin-bottom: 3px; font-size: 13px;'>Legenda:</div>
+			        <div style='display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; font-size: 11px;'>
+			            " & IF(TipoFiltro = "TODOS" || TipoFiltro = "CS", "<div><span style='display: inline-block; width: 12px; height: 8px; background: #FF6B6B; margin-right: 3px;'></span>Cadastro Socioec.</div>", "") & "
+			            " & IF(TipoFiltro = "TODOS" || TipoFiltro = "PER", "<div><span style='display: inline-block; width: 12px; height: 8px; background: #4ECDC4; margin-right: 3px;'></span>PER</div>", "") & "
+			            " & IF(TipoFiltro = "TODOS" || TipoFiltro = "PGAS", "<div><span style='display: inline-block; width: 12px; height: 8px; background: #45B7D1; margin-right: 3px;'></span>PGAS & AIAs</div>", "") & "
+			            " & IF(TipoFiltro = "TODOS" || TipoFiltro = "CP", "<div><span style='display: inline-block; width: 12px; height: 8px; background: #8bd996; margin-right: 3px;'></span>CP</div>", "") & "
+			            <div><span style='display: inline-block; width: 12px; height: 8px; background: #FFF8DC; border: 1px solid #B8860B; margin-right: 3px;'></span>Hoje</div>
+			        </div>
+			    </div>
+			</div>"
+			```
+		lineageTag: edfddb22-2880-46ae-beed-d49f422d9146
+
+	measure Codigo_SVG_Barra_Progresso_Novo = ```
+			
+			
+			// 1. Obter status da ação selecionada
+			VAR AcaoSelecionada = SELECTEDVALUE('PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado])
+			VAR TemAcaoSelecionada = NOT(ISBLANK(AcaoSelecionada))
+			
+			// -----------------------------------------------------------------------
+			// BLOCO 1: CADASTRO SOCIOECONÔMICO
+			// -----------------------------------------------------------------------
+			VAR StatusCadastro = 
+			    IF(TemAcaoSelecionada,
+			        VAR ValorBruto = CALCULATE(
+			            MAX('PWA_ELEGIBILIDADE_TAREFAS'[Status_Cad_Socio]),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado] = AcaoSelecionada,
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "Cadastro socioeconômico"
+			        )
+			        VAR StatusLimpo = TRIM(UPPER(SUBSTITUTE(SUBSTITUTE(ValorBruto, ".", ""), " ", "")))
+			        RETURN
+			            SWITCH(
+			                StatusLimpo,
+			                "CONCLUIDO", "Concluído",
+			                "CONCLUÍDA", "Concluído", 
+			                "EMANDAMENTO", "Em Andamento",
+			                "PENDENTE", "Pendente",
+			                "NAOSEAPLICA", "Não Se Aplica",
+			                "NÃO SE APLICA", "Não Se Aplica",
+			                IF(ISBLANK(StatusLimpo), "Pendente", StatusLimpo)
+			            ),
+			        "Pendente"
+			    )
+			
+			// -----------------------------------------------------------------------
+			// BLOCO 2: PER
+			// -----------------------------------------------------------------------
+			VAR StatusPER = 
+			    IF(TemAcaoSelecionada,
+			        VAR ValorCalculado = CALCULATE(
+			            MAX('PWA_ELEGIBILIDADE_TAREFAS'[Status_PER]),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado] = AcaoSelecionada
+			        )
+			        RETURN 
+			            IF(ISBLANK(ValorCalculado), "Pendente", ValorCalculado),
+			        "Pendente"
+			    )
+			
+			// -----------------------------------------------------------------------
+			// BLOCO 3: PGAS & AIAS
+			// -----------------------------------------------------------------------
+			VAR StatusPGAS = 
+			    IF(TemAcaoSelecionada,
+			        VAR ValorCalculado = CALCULATE(
+			            MAX('PWA_ELEGIBILIDADE_TAREFAS'[Status_PGAS_AIAS]),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado] = AcaoSelecionada
+			        )
+			        RETURN 
+			            IF(ISBLANK(ValorCalculado), "Pendente", ValorCalculado),
+			        "Pendente"
+			    )
+			
+			// -----------------------------------------------------------------------
+			// BLOCO 4: CONSULTA PÚBLICA
+			// -----------------------------------------------------------------------
+			VAR StatusConsulta = 
+			    IF(TemAcaoSelecionada,
+			        VAR ValorCalculado = CALCULATE(
+			            MAX('PWA_ELEGIBILIDADE_TAREFAS'[Status_Consulta_Publica]),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado] = AcaoSelecionada
+			        )
+			        RETURN 
+			            IF(ISBLANK(ValorCalculado), "Pendente", ValorCalculado),
+			        "Pendente"
+			    )
+			
+			// -----------------------------------------------------------------------
+			// VISUAL (Cores)
+			// -----------------------------------------------------------------------
+			VAR CorCirculoCadastro =
+			    SWITCH(TRUE(),
+			        StatusCadastro = "Concluído", "#4CAF50",
+			        StatusCadastro = "Em Andamento", "#2196F3",
+			        StatusCadastro = "Não Se Aplica" || StatusCadastro = "Não se aplica", "#FFA500",
+			        "#E5E5EA"
+			    )
+			VAR CorTextoCadastro = IF(StatusCadastro = "Pendente", "#999999", "#000000")
+			
+			VAR CorCirculoPER =
+			    SWITCH(TRUE(),
+			        StatusPER = "Concluído", "#4CAF50",
+			        StatusPER = "Em Andamento", "#2196F3",
+			        StatusPER = "Não Se Aplica" || StatusPER = "Não se aplica", "#FFA500",
+			        "#E5E5EA"
+			    )
+			VAR CorTextoPER = IF(StatusPER = "Pendente", "#999999", "#000000")
+			
+			VAR CorCirculoPGAS =
+			    SWITCH(TRUE(),
+			        StatusPGAS = "Concluído", "#4CAF50",
+			        StatusPGAS = "Em Andamento", "#2196F3",
+			        StatusPGAS = "Não Se Aplica" || StatusPGAS = "Não se aplica", "#FFA500",
+			        "#E5E5EA"
+			    )
+			VAR CorTextoPGAS = IF(StatusPGAS = "Pendente", "#999999", "#000000")
+			
+			VAR CorCirculoConsulta =
+			    SWITCH(TRUE(),
+			        StatusConsulta = "Concluído", "#4CAF50",
+			        StatusConsulta = "Em Andamento", "#2196F3",
+			        StatusConsulta = "Não Se Aplica" || StatusConsulta = "Não se aplica", "#FFA500",
+			        "#E5E5EA"
+			    )
+			VAR CorTextoConsulta = IF(StatusConsulta = "Pendente", "#999999", "#000000")
+			
+			VAR Segmento1 =
+			    IF(StatusCadastro = "Concluído" && StatusPER = "Concluído", "#4CAF50",
+			       IF((StatusCadastro = "Em Andamento" || StatusCadastro = "Concluído") &&
+			          (StatusPER = "Em Andamento" || StatusPER = "Concluído"), "#2196F3", "#E5E5EA"))
+			
+			VAR Segmento2 =
+			    IF(StatusPER = "Concluído" && StatusPGAS = "Concluído", "#4CAF50",
+			       IF((StatusPER = "Em Andamento" || StatusPER = "Concluído") &&
+			          (StatusPGAS = "Em Andamento" || StatusPGAS = "Concluído"), "#2196F3", "#E5E5EA"))
+			
+			VAR Segmento3 =
+			    IF(StatusPGAS = "Concluído" && StatusConsulta = "Concluído", "#4CAF50",
+			       IF((StatusPGAS = "Em Andamento" || StatusPGAS = "Concluído") &&
+			          (StatusConsulta = "Em Andamento" || StatusConsulta = "Concluído"), "#2196F3", "#E5E5EA"))
+			
+			VAR NomeAcaoExibir = 
+			    IF(TemAcaoSelecionada,
+			        "AÇÃO: " & LEFT(AcaoSelecionada, 35) & IF(LEN(AcaoSelecionada) > 35, "...", ""),
+			        "PROGRESSO DA AÇÃO"
+			    )
+			
+			RETURN
+			"<!DOCTYPE html>
+			<html>
+			<head>
+			<style>
+			  * { margin: 0; padding: 0; box-sizing: border-box; }
+			  html, body {
+			    width: 100%;
+			    height: 100%;
+			    overflow: hidden;
+			    font-family: 'Segoe UI', sans-serif;
+			    background: transparent;
+			  }
+			  .container {
+			    width: 100%;
+			    height: 100%;
+			    background: #f5f5f5;
+			    border: 1px solid #dddddd;
+			    border-radius: 8px;
+			    display: flex;
+			    flex-direction: column;
+			    justify-content: center;
+			    padding: 12px 20px;
+			  }
+			  .titulo {
+			    text-align: center;
+			    font-size: clamp(9px, 1.5vw, 14px);
+			    font-weight: bold;
+			    color: #333333;
+			    margin-bottom: 10px;
+			    white-space: nowrap;
+			    overflow: hidden;
+			    text-overflow: ellipsis;
+			  }
+			  .barra-wrapper {
+			    position: relative;
+			    width: 100%;
+			    height: 8px;
+			    background: #E5E5EA;
+			    border-radius: 4px;
+			    margin-bottom: 14px;
+			  }
+			  .seg { position: absolute; height: 8px; border-radius: 4px; }
+			  .seg1 { left: 0%;    width: 29.3%; background: " & Segmento1 & "; }
+			  .seg2 { left: 35.3%; width: 29.4%; background: " & Segmento2 & "; }
+			  .seg3 { left: 64.7%; width: 29.3%; background: " & Segmento3 & "; }
+			  .nos {
+			    display: flex;
+			    justify-content: space-between;
+			    align-items: flex-start;
+			  }
+			  .no {
+			    display: flex;
+			    flex-direction: column;
+			    align-items: center;
+			    width: 22%;
+			  }
+			  .no:first-child { align-items: flex-start; }
+			  .no:last-child  { align-items: flex-end; }
+			  .circulo {
+			    width: clamp(10px, 1.8vw, 18px);
+			    height: clamp(10px, 1.8vw, 18px);
+			    border-radius: 50%;
+			    border: 2px solid white;
+			    margin-bottom: 6px;
+			    flex-shrink: 0;
+			  }
+			  .no-label {
+			    font-size: clamp(8px, 1.2vw, 12px);
+			    font-weight: bold;
+			    color: #000000;
+			    text-align: center;
+			    white-space: nowrap;
+			  }
+			  .no-status {
+			    font-size: clamp(7px, 1vw, 11px);
+			    color: #666666;
+			    text-align: center;
+			    white-space: nowrap;
+			  }
+			</style>
+			</head>
+			<body>
+			<div class='container'>
+			  <div class='titulo'>" & NomeAcaoExibir & "</div>
+			  <div class='barra-wrapper'>
+			    <div class='seg seg1'></div>
+			    <div class='seg seg2'></div>
+			    <div class='seg seg3'></div>
+			  </div>
+			  <div class='nos'>
+			    <div class='no'>
+			      <div class='circulo' style='background:" & CorCirculoCadastro & ";'></div>
+			      <div class='no-label' style='color:" & CorTextoCadastro & ";'>CADASTRO</div>
+			      <div class='no-status'>" & StatusCadastro & "</div>
+			    </div>
+			    <div class='no'>
+			      <div class='circulo' style='background:" & CorCirculoPER & ";'></div>
+			      <div class='no-label' style='color:" & CorTextoPER & ";'>PER</div>
+			      <div class='no-status'>" & StatusPER & "</div>
+			    </div>
+			    <div class='no'>
+			      <div class='circulo' style='background:" & CorCirculoPGAS & ";'></div>
+			      <div class='no-label' style='color:" & CorTextoPGAS & ";'>PGAS & AIAs</div>
+			      <div class='no-status'>" & StatusPGAS & "</div>
+			    </div>
+			    <div class='no'>
+			      <div class='circulo' style='background:" & CorCirculoConsulta & ";'></div>
+			      <div class='no-label' style='color:" & CorTextoConsulta & ";'>CONSULTA PÚBLICA</div>
+			      <div class='no-status'>" & StatusConsulta & "</div>
+			    </div>
+			  </div>
+			</div>
+			</body>
+			</html>"
+			```
+		lineageTag: 461f5753-467d-4165-9341-e6d3d453a0b1
+
+	measure Codigo_SVG_Barra_Progresso_Original = ```
+			
+			
+			// 1. Obter status da ação selecionada
+			VAR AcaoSelecionada = SELECTEDVALUE('PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado])
+			VAR TemAcaoSelecionada = NOT(ISBLANK(AcaoSelecionada))
+			
+			// -----------------------------------------------------------------------
+			// BLOCO 1: CADASTRO SOCIOECONÔMICO
+			// Corrigido: Agora filtra corretamente a tarefa de Cadastro e busca o valor na coluna de status
+			// -----------------------------------------------------------------------
+			VAR StatusCadastro = 
+			    IF(TemAcaoSelecionada,
+			        VAR ValorBruto = CALCULATE(
+			            MAX('PWA_ELEGIBILIDADE_TAREFAS'[Status_Cad_Socio]), -- 1. A coluna que tem o valor (Texto: Concluído, etc)
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado] = AcaoSelecionada, -- 2. Filtro do Projeto
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "Cadastro socioeconômico" -- 3. Filtro da Tarefa (Corrigido o nome aqui)
+			        )
+			        VAR StatusLimpo = TRIM(UPPER(SUBSTITUTE(SUBSTITUTE(ValorBruto, ".", ""), " ", "")))
+			        RETURN
+			            SWITCH(
+			                StatusLimpo,
+			                "CONCLUIDO", "Concluído",
+			                "CONCLUÍDA", "Concluído", 
+			                "EMANDAMENTO", "Em Andamento",
+			                "PENDENTE", "Pendente",
+			                "NAOSEAPLICA", "Não Se Aplica",
+			                "NÃO SE APLICA", "Não Se Aplica",
+			                IF(ISBLANK(StatusLimpo), "Pendente", StatusLimpo)
+			            ),
+			        "Pendente"
+			    )
+			
+			// -----------------------------------------------------------------------
+			// BLOCO 2: PER (Mantido - usa coluna calculada)
+			// -----------------------------------------------------------------------
+			VAR StatusPER = 
+			    IF(TemAcaoSelecionada,
+			        VAR ValorCalculado = CALCULATE(
+			            MAX('PWA_ELEGIBILIDADE_TAREFAS'[Status_PER]),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado] = AcaoSelecionada
+			        )
+			        RETURN 
+			            IF(ISBLANK(ValorCalculado), "Pendente", ValorCalculado),
+			        "Pendente"
+			    )
+			
+			// -----------------------------------------------------------------------
+			// BLOCO 3: PGAS & AIAS (Mantido - usa coluna calculada)
+			// -----------------------------------------------------------------------
+			VAR StatusPGAS = 
+			    IF(TemAcaoSelecionada,
+			        VAR ValorCalculado = CALCULATE(
+			            MAX('PWA_ELEGIBILIDADE_TAREFAS'[Status_PGAS_AIAS]),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado] = AcaoSelecionada
+			        )
+			        RETURN 
+			            IF(ISBLANK(ValorCalculado), "Pendente", ValorCalculado),
+			        "Pendente"
+			    )
+			
+			// -----------------------------------------------------------------------
+			// BLOCO 4: CONSULTA PÚBLICA
+			// Corrigido: Movido o filtro para fora do MAX
+			// -----------------------------------------------------------------------
+			VAR StatusConsulta = 
+			    IF(TemAcaoSelecionada,
+			        VAR ValorCalculado = CALCULATE(
+			            MAX('PWA_ELEGIBILIDADE_TAREFAS'[Status_Consulta_Publica]), -- Pega da nova coluna criada
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado] = AcaoSelecionada
+			        )
+			        RETURN 
+			            IF(ISBLANK(ValorCalculado), "Pendente", ValorCalculado),
+			        "Pendente"
+			    )
+			// -----------------------------------------------------------------------
+			// VISUAL (Cores e SVG) - Mantido igual
+			// -----------------------------------------------------------------------
+			
+			VAR CorCirculoCadastro =
+			    SWITCH(TRUE(),
+			        StatusCadastro = "Concluído", "#4CAF50",
+			        StatusCadastro = "Em Andamento", "#2196F3",
+			        StatusCadastro = "Não Se Aplica" || StatusCadastro = "Não se aplica", "#FFA500",
+			        "#E5E5EA"
+			    )
+			VAR TamanhoCirculoCadastro = IF(StatusCadastro = "Em Andamento", "12", "10")
+			VAR CorTextoCadastro = IF(StatusCadastro = "Pendente", "#999999", "#000000")
+			
+			VAR CorCirculoPER =
+			    SWITCH(TRUE(),
+			        StatusPER = "Concluído", "#4CAF50",
+			        StatusPER = "Em Andamento", "#2196F3",
+			        StatusPER = "Não Se Aplica" || StatusPER = "Não se aplica", "#FFA500",
+			        "#E5E5EA"
+			    )
+			VAR TamanhoCirculoPER = IF(StatusPER = "Em Andamento", "12", "10")
+			VAR CorTextoPER = IF(StatusPER = "Pendente", "#999999", "#000000")
+			
+			VAR CorCirculoPGAS =
+			    SWITCH(TRUE(),
+			        StatusPGAS = "Concluído", "#4CAF50",
+			        StatusPGAS = "Em Andamento", "#2196F3",
+			        StatusPGAS = "Não Se Aplica" || StatusPGAS = "Não se aplica", "#FFA500",
+			        "#E5E5EA"
+			    )
+			VAR TamanhoCirculoPGAS = IF(StatusPGAS = "Em Andamento", "12", "10")
+			VAR CorTextoPGAS = IF(StatusPGAS = "Pendente", "#999999", "#000000")
+			
+			VAR CorCirculoConsulta =
+			    SWITCH(TRUE(),
+			        StatusConsulta = "Concluído", "#4CAF50",
+			        StatusConsulta = "Em Andamento", "#2196F3",
+			        StatusConsulta = "Não Se Aplica" || StatusConsulta = "Não se aplica", "#FFA500",
+			        "#E5E5EA"
+			    )
+			VAR TamanhoCirculoConsulta = IF(StatusConsulta = "Em Andamento", "12", "10")
+			VAR CorTextoConsulta = IF(StatusConsulta = "Pendente", "#999999", "#000000")
+			
+			VAR Segmento1 =
+			    IF(StatusCadastro = "Concluído" && StatusPER = "Concluído", "#4CAF50",
+			       IF((StatusCadastro = "Em Andamento" || StatusCadastro = "Concluído") &&
+			          (StatusPER = "Em Andamento" || StatusPER = "Concluído"), "#2196F3", "#E5E5EA"))
+			
+			VAR Segmento2 =
+			    IF(StatusPER = "Concluído" && StatusPGAS = "Concluído", "#4CAF50",
+			       IF((StatusPER = "Em Andamento" || StatusPER = "Concluído") &&
+			          (StatusPGAS = "Em Andamento" || StatusPGAS = "Concluído"), "#2196F3", "#E5E5EA"))
+			
+			VAR Segmento3 =
+			    IF(StatusPGAS = "Concluído" && StatusConsulta = "Concluído", "#4CAF50",
+			       IF((StatusPGAS = "Em Andamento" || StatusPGAS = "Concluído") &&
+			          (StatusConsulta = "Em Andamento" || StatusConsulta = "Concluído"), "#2196F3", "#E5E5EA"))
+			
+			VAR NomeAcaoExibir = 
+			    IF(TemAcaoSelecionada,
+			        "AÇÃO: " & LEFT(AcaoSelecionada, 35) & IF(LEN(AcaoSelecionada) > 35, "...", ""),
+			        "PROGRESSO DA AÇÃO"
+			    )
+			
+			RETURN
+			"<svg viewBox='0 0 1000 170' xmlns='http://www.w3.org/2000/svg'>
+			  <rect x='10' y='10' width='980' height='105' rx='8' ry='8' fill='#f5f5f5' stroke='#dddddd' stroke-width='1'/>
+			  <text x='500' y='30' font-family='SEGOE UI semibold, Arial, sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='#333333'>" & NomeAcaoExibir & "</text>
+			  <rect x='60' y='55' width='880' height='8' rx='4' ry='4' fill='#E5E5EA'/>
+			  <rect x='60' y='55' width='293' height='8' rx='4' ry='4' fill='" & Segmento1 & "'/>
+			  <rect x='353' y='55' width='294' height='8' rx='4' ry='4' fill='" & Segmento2 & "'/>
+			  <rect x='647' y='55' width='293' height='8' rx='4' ry='4' fill='" & Segmento3 & "'/>
+			  
+			  <circle cx='60' cy='59' r='" & TamanhoCirculoCadastro & "' fill='" & CorCirculoCadastro & "' stroke='#ffffff' stroke-width='2'/>
+			  <text x='60' y='85' font-family='SEGOE UI semibold, Arial, sans-serif' font-size='11' text-anchor='middle' fill='" & CorTextoCadastro & "' font-weight='bold'>CADASTRO</text>
+			  <text x='60' y='100' font-family='SEGOE UI semibold, Arial, sans-serif' font-size='10' text-anchor='middle' fill='#666666'>" & StatusCadastro & "</text>
+			  
+			  <circle cx='353' cy='59' r='" & TamanhoCirculoPER & "' fill='" & CorCirculoPER & "' stroke='#ffffff' stroke-width='2'/>
+			  <text x='353' y='85' font-family='SEGOE UI semibold, Arial, sans-serif' font-size='11' text-anchor='middle' fill='" & CorTextoPER & "' font-weight='bold'>PER</text>
+			  <text x='353' y='100' font-family='SEGOE UI semibold, Arial, sans-serif' font-size='10' text-anchor='middle' fill='#666666'>" & StatusPER & "</text>
+			  
+			  <circle cx='647' cy='59' r='" & TamanhoCirculoPGAS & "' fill='" & CorCirculoPGAS & "' stroke='#ffffff' stroke-width='2'/>
+			  <text x='647' y='85' font-family='SEGOE UI semibold, Arial, sans-serif' font-size='11' text-anchor='middle' fill='" & CorTextoPGAS & "' font-weight='bold'>PGAS & AIAs</text>
+			  <text x='647' y='100' font-family='SEGOE UI semibold, Arial, sans-serif' font-size='10' text-anchor='middle' fill='#666666'>" & StatusPGAS & "</text>
+			  
+			  <circle cx='940' cy='59' r='" & TamanhoCirculoConsulta & "' fill='" & CorCirculoConsulta & "' stroke='#ffffff' stroke-width='2'/>
+			  <text x='940' y='85' font-family='SEGOE UI semibold, Arial, sans-serif' font-size='11' text-anchor='middle' fill='" & CorTextoConsulta & "' font-weight='bold'>CONSULTA PÚBLICA</text>
+			  <text x='940' y='100' font-family='SEGOE UI semibold, Arial, sans-serif' font-size='10' text-anchor='middle' fill='#666666'>" & StatusConsulta & "</text>
+			</svg>"
+			```
+		lineageTag: b124e4c9-3aee-434f-88a1-07f4390b40d8
+
+	column COMP
+		dataType: int64
+		formatString: 0
+		lineageTag: ca649b1a-f53b-44e5-a4d6-e5fb684a942e
+		summarizeBy: sum
+		sourceColumn: COMP
+
+		annotation SummarizationSetBy = Automatic
+
+	column AÇÃO
+		dataType: string
+		lineageTag: 934f24e7-ee67-42bf-92cb-8114e1f40e8b
+		summarizeBy: none
+		sourceColumn: AÇÃO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Cadastro Socioec.'
+		dataType: string
+		lineageTag: 600d9264-cb9d-4ae5-a676-652a419563cb
+		summarizeBy: none
+		sourceColumn: Status Cadastro Socioec.
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'previsãode conclusãoCS'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0bfa31c1-ef2b-4232-a3a2-58051988df45
+		summarizeBy: none
+		sourceColumn: previsãode conclusãoCS
+
+		variation Variation
+			isDefault
+			relationship: 849d5169-52ab-48c8-a6ae-fd11379d882e
+			defaultHierarchy: LocalDateTable_5aaab685-8252-4e3a-88ea-abb41dd5b72b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column StatusPER
+		dataType: string
+		lineageTag: c4c8c124-6e62-4864-9f48-879da5904235
+		summarizeBy: none
+		sourceColumn: StatusPER
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'previsãode envio BID(calendário PER)'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 88b10d79-ad10-4740-a582-5a76a2ea5e90
+		summarizeBy: none
+		sourceColumn: previsãode envio BID(calendário PER)
+
+		variation Variation
+			isDefault
+			relationship: d65b7c82-4c17-413e-bf03-dcb6e0fbadb8
+			defaultHierarchy: LocalDateTable_2c79dcdd-d3f1-4654-9de5-d7ce3d81cbc2.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'StatusPGAS & AIAs'
+		dataType: string
+		lineageTag: 63a24fbd-c817-4264-b02a-fa110309f373
+		summarizeBy: none
+		sourceColumn: StatusPGAS & AIAs
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'previsãode envio BID(calendário PGAS)'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e5a0eba6-4a55-4694-9dca-8d9d9184c2db
+		summarizeBy: none
+		sourceColumn: previsãode envio BID(calendário PGAS)
+
+		variation Variation
+			isDefault
+			relationship: 2b5d6917-7543-432c-9a37-67854d8d7665
+			defaultHierarchy: LocalDateTable_1d405851-a302-417f-9014-fd5afc1407a2.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ConsultaPública
+		dataType: string
+		lineageTag: 640bc736-cfca-4d61-b73e-7076486cdeeb
+		summarizeBy: none
+		sourceColumn: ConsultaPública
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'previsão de conclusão (consulta pública)'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aa449951-2085-4898-b63f-478fac409177
+		summarizeBy: none
+		sourceColumn: previsão de conclusão (consulta pública)
+
+		variation Variation
+			isDefault
+			relationship: 5284c244-852c-473b-a0cf-7ea45b1ce8f6
+			defaultHierarchy: LocalDateTable_e77310fb-6f19-4a08-b204-ea524794dd64.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'envio preliminar PER'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 263414dc-10cc-40cc-8641-dd669182c1fc
+		summarizeBy: none
+		sourceColumn: envio preliminar PER
+
+		variation Variation
+			isDefault
+			relationship: 60c49e74-8928-45ca-9fee-bfa2a65fd8d8
+			defaultHierarchy: LocalDateTable_68df13b9-9742-4e00-9fd0-75ad13c81a5e.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'aprovação preliminar PER'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 45b41764-0fba-45a1-a165-c10bd385ed70
+		summarizeBy: none
+		sourceColumn: aprovação preliminar PER
+
+		variation Variation
+			isDefault
+			relationship: 4dd41ce8-fa94-47b4-8777-b33716b0f903
+			defaultHierarchy: LocalDateTable_9940d882-9c27-4acf-afb8-cacf29903c55.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'envio preliminar PGAS'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: bf0a683d-73ac-4b02-bf8f-fd3f460d57b4
+		summarizeBy: none
+		sourceColumn: envio preliminar PGAS
+
+		variation Variation
+			isDefault
+			relationship: 6c34deac-f31b-41cc-a245-ee924237fefa
+			defaultHierarchy: LocalDateTable_ff4bfb7a-b523-40d7-8ce9-52341718cd4d.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'aprovação preliminar PGAS'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c2b3ddf8-46e8-4e17-8ae6-28b301d06beb
+		summarizeBy: none
+		sourceColumn: aprovação preliminar PGAS
+
+		variation Variation
+			isDefault
+			relationship: 94c16028-cf2c-4420-a403-9cef0d1a8f82
+			defaultHierarchy: LocalDateTable_14319b29-f89a-44e4-8b3d-4469b63415a8.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Realização de Consulta Púbica'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 115ef178-d49f-4591-bdd4-87a0f9adaa31
+		summarizeBy: none
+		sourceColumn: Realização de Consulta Púbica
+
+		variation Variation
+			isDefault
+			relationship: c62fa8f0-1894-4f2f-98f0-a61b41565b4e
+			defaultHierarchy: LocalDateTable_b0d3433a-996b-4e2a-a801-67cb95f23d6d.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Envio do Relatório de Consulta Pública'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bc40e967-7f67-46d7-8a33-1c1ee87529ad
+		summarizeBy: none
+		sourceColumn: Envio do Relatório de Consulta Pública
+
+		variation Variation
+			isDefault
+			relationship: c07bb92e-378d-4302-be9d-de53161aefac
+			defaultHierarchy: LocalDateTable_e6d124e7-052b-4c0a-a3af-2e81addd4d06.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column OBSERVAÇÕES
+		dataType: string
+		lineageTag: b80681b9-572f-4250-9b71-c25d08e26531
+		summarizeBy: none
+		sourceColumn: OBSERVAÇÕES
+
+		annotation SummarizationSetBy = Automatic
+
+	partition base01 = m
+		mode: import
+		queryGroup: 'Fluxo BID'
+		source =
+				let
+				    Fonte = Excel.Workbook(Web.Contents("https://tpfecombr.sharepoint.com/sites/PMRecife-GerenciamnetoPROMORAR/Shared%20Documents/General/Em%20Elabora%C3%A7%C3%A3o%20Colaborativa/Plug/Fluxo%20BID/Panorama%20Documentos%20SocioAmbientais.xlsx"), null, true),
+				    #"base 01_Sheet" = Fonte{[Item="base 01",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"base 01_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"COMP", Int64.Type}, {"AÇÃO", type text}, {"Status Cadastro Socioec.", type text}, {"previsão#(lf)de conclusão#(lf)CS", type date}, {"Status#(lf)PER", type text}, {"previsão#(lf)de envio BID#(lf)(calendário PER)", type date}, {"Status#(lf)PGAS & AIAs", type text}, {"previsão#(lf)de envio BID#(lf)(calendário PGAS)", type date}, {"Consulta#(lf)Pública", type text}, {"previsão de conclusão (consulta pública)", type date}, {"envio preliminar PER", type date}, {"aprovação preliminar PER", type date}, {"envio preliminar PGAS", type date}, {"aprovação preliminar PGAS", type date}, {"Realização de Consulta Púbica", type date}, {"Envio do Relatório de Consulta Pública", type date}, {"#(lf)OBSERVAÇÕES", type text}}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado",{"COMP", "AÇÃO", "Status Cadastro Socioec.", "previsão#(lf)de conclusão#(lf)CS", "Status#(lf)PER", "previsão#(lf)de envio BID#(lf)(calendário PER)", "Status#(lf)PGAS & AIAs", "previsão#(lf)de envio BID#(lf)(calendário PGAS)", "Consulta#(lf)Pública", "previsão de conclusão (consulta pública)", "envio preliminar PER", "aprovação preliminar PER", "envio preliminar PGAS", "aprovação preliminar PGAS", "Realização de Consulta Púbica", "Envio do Relatório de Consulta Pública", "#(lf)OBSERVAÇÕES"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Outras Colunas Removidas", each ([AÇÃO] <> null))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

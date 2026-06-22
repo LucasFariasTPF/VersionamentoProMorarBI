@@ -1,0 +1,204 @@
+table RDO_Relatorios
+	lineageTag: 6389ed87-3683-460e-91df-0a74f7d64160
+
+	measure qtdRODFaltantes = if(max(Dados_Contratuais[Situacao_do_Contrato]) = "Concluído", 0, DATEDIFF(MAX('Dados_Contratuais'[Data_de_Autorizacao_do_Servico]),today(),DAY) - COUNT('RDO_Relatorios'[Num_Relatorio]))
+		lineageTag: ad2aa304-1381-44d0-96e5-7b87c5f4012f
+
+	measure Titulo = SELECTEDVALUE(Dados_Contratuais[Objeto_Reduzido])
+		lineageTag: 810d270d-4acc-4700-bf57-bb728c1e2e49
+
+	column ID_da_Obra
+		dataType: string
+		lineageTag: 3a37da22-457b-42b8-a9ba-3f214ef8cc74
+		summarizeBy: none
+		sourceColumn: ID_da_Obra
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_do_Relatorio
+		dataType: string
+		lineageTag: fdfa155a-c687-4c72-8812-beec83de3c04
+		summarizeBy: none
+		sourceColumn: ID_do_Relatorio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Num_Relatorio
+		dataType: string
+		lineageTag: 62480b52-e168-44d1-911c-1d7f1fe5aac6
+		summarizeBy: none
+		sourceColumn: Num_Relatorio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_RDO
+		dataType: string
+		lineageTag: 1fcb8370-e092-456e-a24d-14508fd588c4
+		summarizeBy: none
+		sourceColumn: Status_RDO
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_RDO
+		dataType: string
+		lineageTag: 4da67046-bb94-4c2a-9ed8-59680325d7a3
+		summarizeBy: none
+		sourceColumn: Tipo_RDO
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 12e6dd9e-7354-4c5b-9c77-daad3a78905c
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variation
+			isDefault
+			relationship: 56a3b4ce-b535-457b-af4e-d894509e514b
+			defaultHierarchy: LocalDateTable_f34d75db-0853-44ed-8145-f7d71ef1c5c8.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Link_PDF
+		dataType: string
+		lineageTag: 07c8d821-1591-49ff-aa09-266f597ea963
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Link_PDF
+
+		annotation SummarizationSetBy = Automatic
+
+	column Inicio_Semana = 'RDO_Relatorios'[Data] - WEEKDAY('RDO_Relatorios'[Data], 2) + 1
+		formatString: General Date
+		lineageTag: 2a390fa7-f1c3-40ff-a44e-530411695a54
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: f689d211-f1e0-4fc3-855b-001348573bde
+			defaultHierarchy: LocalDateTable_f42b310c-84e0-40bc-80fd-f9b0a570c8f7.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fim_Semana = 'RDO_Relatorios'[Inicio_Semana] + 6
+		formatString: General Date
+		lineageTag: 1fc9f205-c157-44bb-9c15-a3276ed63c69
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 3b071a79-17b5-49d7-8b89-a2b32a067fd8
+			defaultHierarchy: LocalDateTable_1d4124fb-a7ac-4593-b07d-ed26b3699af9.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Criado_Por
+		dataType: string
+		lineageTag: b4f27811-8e6c-40fe-acad-e8c62fc613d9
+		summarizeBy: none
+		sourceColumn: Criado_Por
+
+		annotation SummarizationSetBy = Automatic
+
+	column Criado_Em
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1abe2c3b-2f3c-42b6-aef7-344cbc1180fb
+		summarizeBy: none
+		sourceColumn: Criado_Em
+
+		variation Variation
+			isDefault
+			relationship: 27f5819b-2782-4e46-a3b6-eb4feb624a6f
+			defaultHierarchy: LocalDateTable_7cec296c-7b7c-4cde-9d65-eb4daa0eeb50.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modificado_Em
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c672af58-0462-4fc3-8e55-577863d812a4
+		summarizeBy: none
+		sourceColumn: Modificado_Em
+
+		variation Variation
+			isDefault
+			relationship: e479938f-271f-4ef2-b7be-d06eb6486814
+			defaultHierarchy: LocalDateTable_35e5a7e4-6a2e-4108-a918-0058a4d849a7.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modificado_Por
+		dataType: string
+		lineageTag: 424cbbb3-f564-454b-b317-62f7f1025207
+		summarizeBy: none
+		sourceColumn: Modificado_Por
+
+		annotation SummarizationSetBy = Automatic
+
+	column Aprovado_Por_1
+		dataType: string
+		lineageTag: 8ceab7ac-0ddb-4e0d-b036-cb2add16dde4
+		summarizeBy: none
+		sourceColumn: Aprovado_Por_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Aprovado_Por_2
+		dataType: string
+		lineageTag: d5e13a7b-2a64-4a7f-8f86-c867a40bc848
+		summarizeBy: none
+		sourceColumn: Aprovado_Por_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Aprovado_Por_3
+		dataType: string
+		lineageTag: 4da42d99-8d8a-442f-91e2-9a4f9f2d40c3
+		summarizeBy: none
+		sourceColumn: Aprovado_Por_3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Aprovado_Por_4
+		dataType: string
+		lineageTag: 45412ff0-ba78-431f-b7fd-337e4876ec9d
+		summarizeBy: none
+		sourceColumn: Aprovado_Por_4
+
+		annotation SummarizationSetBy = Automatic
+
+	column Aprovado_Por_5
+		dataType: string
+		lineageTag: 69ca0c44-43ed-4665-be89-2a70051d5d15
+		summarizeBy: none
+		sourceColumn: Aprovado_Por_5
+
+		annotation SummarizationSetBy = Automatic
+
+	column Aprovado_Por_6
+		dataType: string
+		lineageTag: 5cdb27ac-7a0b-4c19-894d-d768937240b7
+		summarizeBy: none
+		sourceColumn: Aprovado_Por_6
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RDO_Relatorios = m
+		mode: import
+		queryGroup: 'RDO''s'
+		source =
+				let
+				    Fonte = DB_PLUG,
+				    dbo_RDO_Relatorios = Fonte{[Schema="dbo",Item="RDO_Relatorios"]}[Data]
+				in
+				    dbo_RDO_Relatorios
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

@@ -1,0 +1,58 @@
+table Atualização_BI
+	lineageTag: 76d8473c-951d-4d36-97ab-a01b02000bea
+
+	measure Data_Status = ```
+			
+			VAR DataValor = 
+			    CALCULATE(
+			        SELECTEDVALUE('Atualização_BI'[Valor]),
+			        'Atualização_BI'[Campo] = "Data"
+			    )
+			RETURN
+			    "Última Atualização: " & DataValor
+			```
+		lineageTag: c24af616-4bf7-44ab-a976-6f27ac8e6348
+
+	column Campo
+		dataType: string
+		lineageTag: c90c0259-6509-42b9-bec2-599bbbeab4ab
+		summarizeBy: none
+		sourceColumn: Campo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: string
+		lineageTag: c9106528-622a-4520-b39f-e5e9ea510901
+		summarizeBy: none
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Atualização_BI = m
+		mode: import
+		source = ```
+				let
+				    HoraRecife = DateTime.FixedLocalNow(),
+				    
+				    Tabela = #table(
+				        {"Campo", "Valor"}, 
+				        {
+				            {"Última Atualização", DateTime.ToText(HoraRecife, "dd/MM/yyyy HH:mm:ss")},
+				            {"Data", DateTime.ToText(HoraRecife, "dd/MM/yyyy")},
+				            {"Hora", DateTime.ToText(HoraRecife, "HH:mm:ss")},
+				            {"Fuso Horário", "Recife (UTC-3)"}
+				        }
+				    ),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(
+				        Tabela,
+				        {{"Campo", type text}, {"Valor", type text}}
+				    )
+				in
+				    #"Tipo Alterado"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

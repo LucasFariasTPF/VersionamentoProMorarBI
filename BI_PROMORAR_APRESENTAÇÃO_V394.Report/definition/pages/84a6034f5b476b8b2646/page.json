@@ -1,0 +1,169 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "84a6034f5b476b8b2646",
+  "displayName": "PWA_ELEGIBILIDADE_VISAO_GERAL_COORDENAÇÕES",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Painel Plug Promorar.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "Painel_Plug_Promorar8825803300242975.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Normal'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "b7e7bd4e05d7670da784",
+      "target": "d5ceed06a9303414e227",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b7e7bd4e05d7670da784",
+      "target": "622789d07415b3ec202e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d5ceed06a9303414e227",
+      "target": "622789d07415b3ec202e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "de96187276609d30b27e",
+      "target": "622789d07415b3ec202e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "00afd23d854828c10ced",
+      "target": "622789d07415b3ec202e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b87ee60622d006ec94ca",
+      "target": "622789d07415b3ec202e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7cbf399bb07cc9e173a6",
+      "target": "622789d07415b3ec202e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cacb1cbd40b2b621d9e5",
+      "target": "622789d07415b3ec202e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cacb1cbd40b2b621d9e5",
+      "target": "d5ceed06a9303414e227",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cacb1cbd40b2b621d9e5",
+      "target": "b87ee60622d006ec94ca",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cacb1cbd40b2b621d9e5",
+      "target": "7cbf399bb07cc9e173a6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cacb1cbd40b2b621d9e5",
+      "target": "00afd23d854828c10ced",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cacb1cbd40b2b621d9e5",
+      "target": "de96187276609d30b27e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b7e7bd4e05d7670da784",
+      "target": "7cbf399bb07cc9e173a6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b7e7bd4e05d7670da784",
+      "target": "b87ee60622d006ec94ca",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b7e7bd4e05d7670da784",
+      "target": "00afd23d854828c10ced",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b7e7bd4e05d7670da784",
+      "target": "de96187276609d30b27e",
+      "type": "NoFilter"
+    }
+  ]
+}

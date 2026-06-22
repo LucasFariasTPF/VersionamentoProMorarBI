@@ -1,0 +1,23 @@
+table Calendário
+	lineageTag: db8c2d97-90c5-4527-a7d3-5f67727f87f8
+
+	column Date
+		formatString: Short Date
+		lineageTag: bc144399-43ff-44c7-a0c9-155db5e4cc96
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 7b48e17b-6274-4308-bc77-aba0ad30af28
+			defaultHierarchy: LocalDateTable_4b3fbf9d-2e52-4765-89ff-04f62a6ecf92.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendário = calculated
+		mode: import
+		source = CALENDAR(DATE(2020,1,1),DATE(2029,4,15))
+
+	annotation PBI_Id = e8aa3fd49e75471e845ef6aec45619b3
+

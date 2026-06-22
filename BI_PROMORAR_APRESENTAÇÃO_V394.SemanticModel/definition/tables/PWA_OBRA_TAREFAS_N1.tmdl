@@ -1,0 +1,518 @@
+table PWA_OBRA_TAREFAS_N1
+	lineageTag: 2728f93d-5a70-4d9f-b2cd-df144ea600d5
+
+	column IddeProjeto
+		dataType: string
+		lineageTag: 1c644a60-5e88-4af6-a75b-b5c3b9a23480
+		summarizeBy: none
+		sourceColumn: IddeProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedoProjeto
+		dataType: string
+		lineageTag: 3f87c345-ddca-48a2-82b3-89f112757560
+		summarizeBy: none
+		sourceColumn: NomedoProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column IddeTarefa
+		dataType: string
+		lineageTag: aabd9ec6-6902-4dc6-89c0-7a52891983c7
+		summarizeBy: none
+		sourceColumn: IddeTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedaTarefa
+		dataType: string
+		lineageTag: 8da82fc6-28c4-4484-8081-9d14229d7c7b
+		summarizeBy: none
+		sourceColumn: NomedaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column IddeTarefaPai
+		dataType: string
+		lineageTag: 32420433-4d03-4a5a-a942-9aa12af93317
+		summarizeBy: none
+		sourceColumn: IddeTarefaPai
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedeTarefaPai
+		dataType: string
+		lineageTag: 0dd2de17-5d6f-41f4-81d7-036411a2d877
+		summarizeBy: none
+		sourceColumn: NomedeTarefaPai
+
+		annotation SummarizationSetBy = Automatic
+
+	column NúmerodeLinhadeBase
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a09e768-b820-46c8-ba5a-f10b6483cb90
+		summarizeBy: sum
+		sourceColumn: NúmerodeLinhadeBase
+
+		annotation SummarizationSetBy = Automatic
+
+	column DuraçãodeLinhadeBasedeTarefa
+		dataType: double
+		lineageTag: d271fe33-1d31-4c09-aedb-abd9c1ff0e1b
+		summarizeBy: sum
+		sourceColumn: DuraçãodeLinhadeBasedeTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DatadeIníciodeLinhadeBasedeTarefa
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 70da030a-08f5-4fc3-aefd-e0eb1be96001
+		summarizeBy: none
+		sourceColumn: DatadeIníciodeLinhadeBasedeTarefa
+
+		variation Variation
+			isDefault
+			relationship: 082b29be-5098-48b8-8b24-4205608a2fd9
+			defaultHierarchy: LocalDateTable_7a6854e6-a6e0-4e58-8adc-9405e100868f.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DatadeTérminodeLinhadeBasedeTarefa
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1bc3eada-9134-47f3-bdb6-7d2500931263
+		summarizeBy: none
+		sourceColumn: DatadeTérminodeLinhadeBasedeTarefa
+
+		variation Variation
+			isDefault
+			relationship: 91839dea-eec3-4e7c-9c9f-7624d1e16ed6
+			defaultHierarchy: LocalDateTable_ec1d664b-ef25-47ae-9742-54a19b37d222.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DuraçãodaTarefa
+		dataType: double
+		lineageTag: 5932e945-1eb9-4c1f-8c70-76d2d9b84130
+		summarizeBy: sum
+		sourceColumn: DuraçãodaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DatadeIníciodaTarefa
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: dc690403-d258-45f2-bc5a-a65841b29db4
+		summarizeBy: none
+		sourceColumn: DatadeIníciodaTarefa
+
+		variation Variation
+			isDefault
+			relationship: 4269e192-898f-4836-b225-420e7674075d
+			defaultHierarchy: LocalDateTable_edc52b0c-fc50-408c-be07-da45bbdd3893.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DatadeTérminodaTarefa
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ef12b708-97f0-47a4-9213-cc4d694f9515
+		summarizeBy: none
+		sourceColumn: DatadeTérminodaTarefa
+
+		variation Variation
+			isDefault
+			relationship: 21c915ab-6c19-4c0c-a999-ba3faae89ad4
+			defaultHierarchy: LocalDateTable_ea3cb71d-3d4b-4475-b79b-bd819f678e0a.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ÍndicedaTarefa
+		dataType: int64
+		formatString: 0
+		lineageTag: 583e9b78-87ca-4930-bb2c-b8d8953c6d8a
+		summarizeBy: sum
+		sourceColumn: ÍndicedaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column TarefaÉResumo
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7e34cc8a-38bb-4b95-8629-dc4e2cfc7c6b
+		summarizeBy: none
+		sourceColumn: TarefaÉResumo
+
+		annotation SummarizationSetBy = Automatic
+
+	column TarefaÉResumodoProjeto
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6fa708ed-c63f-46ad-922c-3a7e4180e564
+		summarizeBy: none
+		sourceColumn: TarefaÉResumodoProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatadeInícioRealdaTarefa
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 2d798b2c-986e-4c99-a70e-132283efd1e5
+		summarizeBy: none
+		sourceColumn: DatadeInícioRealdaTarefa
+
+		variation Variation
+			isDefault
+			relationship: 97c93f96-cd9e-4bcc-8085-f93fa012accc
+			defaultHierarchy: LocalDateTable_36caeb19-994f-4f88-acf8-ef6f034233c4.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatadeTérminoRealdaTarefa
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 99cc0201-c08b-4101-a4e9-790cc085d3cc
+		summarizeBy: none
+		sourceColumn: DatadeTérminoRealdaTarefa
+
+		variation Variation
+			isDefault
+			relationship: bd913981-00fd-4604-a32b-fc1227ff918b
+			defaultHierarchy: LocalDateTable_0aa62ab2-5c9f-474a-b064-c50665393118.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column DuraçãoRealdaTarefa
+		dataType: double
+		lineageTag: e3914418-d3e4-40fc-98c6-5e42c77b0e27
+		summarizeBy: sum
+		sourceColumn: DuraçãoRealdaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TarefaÉMarco
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c203399b-a071-4bd3-ad4a-e0cd5a79b3ab
+		summarizeBy: none
+		sourceColumn: TarefaÉMarco
+
+		annotation SummarizationSetBy = Automatic
+
+	column TarefaÉExterna
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 95f1ed3e-94a7-4bfc-be63-91dfe2984889
+		summarizeBy: none
+		sourceColumn: TarefaÉExterna
+
+		annotation SummarizationSetBy = Automatic
+
+	column TarefaÉCrítica
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 048c8bd1-aa3a-4787-87c3-8328342201c9
+		summarizeBy: none
+		sourceColumn: TarefaÉCrítica
+
+		annotation SummarizationSetBy = Automatic
+
+	column TarefaEstáAtiva
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0acc8bac-15bd-4df4-ad72-48a75c38b47b
+		summarizeBy: none
+		sourceColumn: TarefaEstáAtiva
+
+		annotation SummarizationSetBy = Automatic
+
+	column NíveldaEstruturadeTópicosdaTarefa
+		dataType: int64
+		formatString: 0
+		lineageTag: 2483975e-25b8-42fc-b7b9-ded024f72067
+		summarizeBy: sum
+		sourceColumn: NíveldaEstruturadeTópicosdaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column NúmerodaEstruturadeTópicosdaTarefa
+		dataType: string
+		lineageTag: bd11909f-5b94-4c04-b49a-f20dd79f0edd
+		summarizeBy: none
+		sourceColumn: NúmerodaEstruturadeTópicosdaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column WBSdaTarefa
+		dataType: int64
+		formatString: 0
+		lineageTag: 31b6fe3f-553a-4ae9-8d9a-593f2a6f0c6e
+		summarizeBy: sum
+		sourceColumn: WBSdaTarefa
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Peso
+		dataType: double
+		lineageTag: 43a491a9-7c70-48e0-a07d-a568471bacae
+		summarizeBy: sum
+		sourceColumn: Peso
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PorcFisicaPlanejada
+		dataType: double
+		lineageTag: d75e2acd-4600-4a28-803d-4af5cdaf0a2a
+		summarizeBy: sum
+		sourceColumn: PorcFisicaPlanejada
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PorcFisicaRealizada
+		dataType: double
+		lineageTag: 7430c1b1-c70b-4abf-8e2f-fb7c1e2b378a
+		summarizeBy: sum
+		sourceColumn: PorcFisicaRealizada
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VariaçãodeDuraçãodaTarefa
+		dataType: double
+		lineageTag: 18539d66-4538-4541-9a46-f2c42fae9d7d
+		summarizeBy: sum
+		sourceColumn: VariaçãodeDuraçãodaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VariaçãodeTérminodaTarefa
+		dataType: double
+		lineageTag: 4031c40d-ee6f-404f-b6f8-f117158d23ea
+		summarizeBy: sum
+		sourceColumn: VariaçãodeTérminodaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Valor Contrato'
+		dataType: double
+		lineageTag: 4373517a-8f54-4a91-a1bf-1c6403cf6264
+		summarizeBy: sum
+		sourceColumn: Valor Contrato
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Valor Aditivos'
+		dataType: double
+		lineageTag: 1d44db50-bd8d-46a8-875c-1238d967dd49
+		summarizeBy: sum
+		sourceColumn: Valor Aditivos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Tipo_Proj
+		dataType: string
+		lineageTag: 23556ac5-64a2-4627-b2d8-de073729dda3
+		summarizeBy: none
+		sourceColumn: Tipo_Proj
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedoProjeto_Tratado
+		dataType: string
+		lineageTag: f2a13d2b-f4b3-44bb-ae87-6685b7ff50e9
+		summarizeBy: none
+		sourceColumn: NomedoProjeto_Tratado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PWA_OBRA.IddeProjeto'
+		dataType: string
+		lineageTag: 8e5de223-f794-4fce-bb94-8053181a911f
+		summarizeBy: none
+		sourceColumn: PWA_OBRA.IddeProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Atraso = ```
+			
+			IF(
+			    PWA_OBRA_TAREFAS_N1[PorcFisicaRealizada] = 100, 
+			    "Finalizada", 
+			    IF(
+			        PWA_OBRA_TAREFAS_N1[DatadeTérminodeLinhadeBasedeTarefa] < TODAY() 
+			        && PWA_OBRA_TAREFAS_N1[PorcFisicaRealizada] < 100, 
+			        "Atrasada", 
+			        "Em dia"
+			    )
+			)
+			
+			```
+		lineageTag: ea02192d-4d91-4541-ae30-b4f06bb23337
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Situação_OBRA_TAREFAS_N1_Tabela = ```
+			
+			
+			--IF(
+			--    PWA_OBRA_TAREFAS_N1[PorcFisicaRealizada] = 100, "Concluído", 
+			--    IF(AND(AND(PWA_OBRA_TAREFAS_N1[PorcFisicaRealizada]>0, PWA_OBRA_TAREFAS_N1[PorcFisicaRealizada]<100),PWA_OBRA_TAREFAS_N1[PorcFisicaRealizada]>=PWA_OBRA_TAREFAS_N1[PorcFisicaPlanejada]),"Em Dia", 
+			--    IF(AND(AND(PWA_OBRA_TAREFAS_N1[PorcFisicaRealizada]>0, PWA_OBRA_TAREFAS_N1[PorcFisicaRealizada]<100),PWA_OBRA_TAREFAS_N1[PorcFisicaPlanejada]>PWA_OBRA_TAREFAS_N1[PorcFisicaRealizada]),"Atrasado",
+			--    IF(AND(PWA_OBRA_TAREFAS_N1[PorcFisicaRealizada] = 0, PWA_OBRA_TAREFAS_N1[PorcFisicaPlanejada] = 0),"A Iniciar",
+			--    IF(AND(PWA_OBRA_TAREFAS_N1[PorcFisicaRealizada] = 0, PWA_OBRA_TAREFAS_N1[PorcFisicaPlanejada] > 0), "Atrasado", "X")))))
+			
+			IF(
+			    PWA_OBRA_TAREFAS_N1[PorcFisicaRealizada] = 100, "Concluído", 
+			    IF(AND(AND(PWA_OBRA_TAREFAS_N1[PorcFisicaRealizada]>0, PWA_OBRA_TAREFAS_N1[PorcFisicaRealizada]<100),PWA_OBRA_TAREFAS_N1[PorcFisicaRealizada]>=PWA_OBRA_TAREFAS_N1[PorcFisicaPlanejada_V2]),"Em Dia", 
+			    IF(AND(AND(PWA_OBRA_TAREFAS_N1[PorcFisicaRealizada]>0, PWA_OBRA_TAREFAS_N1[PorcFisicaRealizada]<100),PWA_OBRA_TAREFAS_N1[PorcFisicaPlanejada_V2]>PWA_OBRA_TAREFAS_N1[PorcFisicaRealizada]),"Atrasado",
+			    IF(AND(PWA_OBRA_TAREFAS_N1[PorcFisicaRealizada] = 0, PWA_OBRA_TAREFAS_N1[PorcFisicaPlanejada_V2] = 0),"A Iniciar",
+			    IF(AND(PWA_OBRA_TAREFAS_N1[PorcFisicaRealizada] = 0, PWA_OBRA_TAREFAS_N1[PorcFisicaPlanejada_V2] > 0), "Atrasado", "-")))))
+			```
+		lineageTag: ae412090-08ee-4451-b02c-2c07c4d72299
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'T. Replan_Tarefas_N1' =
+			
+			
+			IF(PWA_OBRA_TAREFAS_N1[DatadeTérminodeLinhadeBasedeTarefa] = PWA_OBRA_TAREFAS_N1[DatadeTérminodaTarefa], BLANK(),PWA_OBRA_TAREFAS_N1[DatadeTérminodaTarefa])
+		formatString: Short Date
+		lineageTag: 045bcf5e-7bd4-487a-ac05-7f59a8da4352
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: cf99d1da-2f66-44f7-a3fa-f7cfccdb53e4
+			defaultHierarchy: LocalDateTable_3df47940-23b7-43cd-8432-a611656234aa.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'T. Replan_Tarefas_N1 Cartão' =
+			
+			
+			IF(PWA_OBRA_TAREFAS_N1[DatadeTérminodeLinhadeBasedeTarefa] = PWA_OBRA_TAREFAS_N1[DatadeTérminodaTarefa], " - ",FORMAT(PWA_OBRA_TAREFAS_N1[DatadeTérminodaTarefa], "dd/MM/yyyy"))
+		lineageTag: 94db5e20-b976-4672-98e7-e5c536390c03
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdentificadorDoProjeto
+		dataType: string
+		lineageTag: 8ac6984d-950f-4716-937e-2364511879ba
+		summarizeBy: none
+		sourceColumn: IdentificadorDoProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Id
+		dataType: string
+		lineageTag: 08f953cf-50c1-47c7-b23e-03c7db16d8ba
+		summarizeBy: none
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PWAP_Planejado_Financeiro_OBRAS_TAREFAS.Valor'
+		dataType: double
+		lineageTag: ac5bbddf-6470-4234-8e42-6cc08c5c8576
+		summarizeBy: sum
+		sourceColumn: PWAP_Planejado_Financeiro_OBRAS_TAREFAS.Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Contrato_Id
+		dataType: string
+		lineageTag: d36b252e-b2d7-4f20-8b62-b11caaad121d
+		summarizeBy: none
+		sourceColumn: Contrato_Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column PorcFisicaPlanejada_V2 =
+			
+			
+			PWA_OBRA_TAREFAS_N1[PWAP_Planejado_Financeiro_OBRAS_TAREFAS.Valor]/PWA_OBRA_TAREFAS_N1[PWA_Planejado_Financeiro_Totais.Valor]*100
+		formatString: 0.00
+		lineageTag: d6433d3c-43c7-40f6-acc3-52ec3e7ac414
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatadeModificaçãodaTarefa
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c9dedefa-4c72-41d3-b5b8-6b3218c1c51b
+		summarizeBy: none
+		sourceColumn: DatadeModificaçãodaTarefa
+
+		variation Variation
+			isDefault
+			relationship: ffdee677-9c4a-48b6-be7f-4152bfcba657
+			defaultHierarchy: LocalDateTable_113c96d0-3b5a-4893-b91b-7e654bf42fde.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'PWA_Planejado_Financeiro_Totais.Valor'
+		dataType: double
+		lineageTag: 24c22ca0-3f75-46dc-a7f1-c3fb23111de4
+		summarizeBy: sum
+		sourceColumn: PWA_Planejado_Financeiro_Totais.Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition PWA_OBRA_TAREFAS_N1 = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\OBRA
+		source =
+				let
+				    Fonte = PWA_OBRA_TAREFAS,
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([NíveldaEstruturadeTópicosdaTarefa] = 1)),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Linhas Filtradas",null,0,Replacer.ReplaceValue,{"PorcFisicaRealizada"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído",null,0,Replacer.ReplaceValue,{"PorcFisicaPlanejada"})
+				in
+				    #"Valor Substituído1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

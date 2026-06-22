@@ -1,0 +1,180 @@
+table MdR_Produtos_Fisico
+	lineageTag: b5e4f4bb-76e4-4877-b507-47fba897e5ea
+
+	measure Avanco_Fisico =
+			
+			VAR Total_Realizado = CALCULATE(SUM(MdR_Produtos_Fisico[Valor]),MdR_Produtos_Fisico[Tipo]="Realizado")
+			VAR Total_Replanejado = CALCULATE(SUM(MdR_Produtos_Fisico[Valor]),MdR_Produtos_Fisico[Tipo]="Replanejado")
+			
+			RETURN
+			Total_Realizado / Total_Replanejado
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 482814b7-9910-462f-be00-bc4e61cf83bc
+
+	measure Avanco_Fisico_Replanejado = ```
+			
+			VAR AnoAtual = FORMAT(TODAY(),"YYYY")
+			VAR Total_Replanejado_Atual = CALCULATE(SUM(MdR_Produtos_Fisico[Valor]),MdR_Produtos_Fisico[Tipo]="Replanejado",MdR_Produtos_Fisico[Ano]<=AnoAtual)
+			VAR Total_Replanejado = CALCULATE(SUM(MdR_Produtos_Fisico[Valor]),MdR_Produtos_Fisico[Tipo]="Replanejado")
+			
+			RETURN
+			Total_Replanejado_Atual / Total_Replanejado
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b9e8ecb8-1f1e-447e-9fd0-61c26d23f400
+
+	column Produto-Milestone
+		dataType: string
+		lineageTag: 7dc99e69-319d-4af0-a411-a651a25d2b95
+		summarizeBy: none
+		sourceColumn: Produto-Milestone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: c4482c87-6312-41b1-91eb-263bca610330
+		summarizeBy: none
+		sourceColumn: Tipo
+		sortByColumn: Ordem
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Componente
+		dataType: string
+		lineageTag: fa8727bc-4c2f-4e5c-b3a3-9e45470ffa7d
+		summarizeBy: none
+		sourceColumn: Componente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dado
+		dataType: string
+		lineageTag: edb48859-0f1e-4070-8a13-c44f4cb117e2
+		summarizeBy: none
+		sourceColumn: Dado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unidade
+		dataType: string
+		lineageTag: f0e48d34-2bc7-47cd-a3fe-2cead1274c51
+		summarizeBy: none
+		sourceColumn: Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: string
+		lineageTag: f70d5c97-5621-4ab6-abf5-5b527973c0c9
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: int64
+		formatString: #,0
+		lineageTag: 53bd4e05-9130-4def-91c2-1cef88653696
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column 'Comentários sobre avanço atual'
+		dataType: string
+		lineageTag: c3b26c30-2f06-45b9-989a-00acdd135675
+		summarizeBy: none
+		sourceColumn: Comentários sobre avanço atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: string
+		lineageTag: 3db0650a-f843-4db7-b7ba-5d2719d77ffe
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Índice
+		dataType: int64
+		formatString: 0
+		lineageTag: cfd050a2-7fa8-4fb8-a004-e14fb4386b7f
+		summarizeBy: sum
+		sourceColumn: Índice
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: string
+		lineageTag: 2ee32491-51bb-4f62-bce5-d29a629ca3f5
+		summarizeBy: none
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MdR_Produtos_Fisico = m
+		mode: import
+		queryGroup: 'Matriz de Resultados'
+		source =
+				let
+				    Fonte = Fonte_MdR,
+				    Data = Fonte{2}[Data],
+				    #"Personalização Adicionada" = Table.AddColumn(Data, "Componente", each if Text.Contains([Column2], "Comp") then [Column2] else null),
+				    #"Erros Substituídos" = Table.ReplaceErrorValues(#"Personalização Adicionada", {{"Componente", null}}),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Erros Substituídos", "Produto", each if Text.Contains([Column2], "_") then [Column2] else null),
+				    #"Erros Substituídos1" = Table.ReplaceErrorValues(#"Personalização Adicionada1", {{"Produto", null}}),
+				    #"Personalização Adicionada2" = Table.AddColumn(#"Erros Substituídos1", "Milestone", each if Text.Contains([Column3], "_") then [Column3] else null),
+				    #"Erros Substituídos2" = Table.ReplaceErrorValues(#"Personalização Adicionada2", {{"Milestone", null}}),
+				    #"Personalização Adicionada3" = Table.AddColumn(#"Erros Substituídos2", "Produto-Milestone", each if [Produto] <> null then [Produto] else if [Milestone] <> null then [Milestone] else null),
+				    #"Preenchido Abaixo" = Table.FillDown(#"Personalização Adicionada3",{"Componente", "Produto-Milestone"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Preenchido Abaixo",{"Column1", "Column2", "Column3", "Produto", "Milestone"}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Colunas Removidas",{"Componente", "Produto-Milestone", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", "Column11", "Column12", "Column13", "Column14"}),
+				    #"Linhas Superiores Removidas" = Table.Skip(#"Colunas Reordenadas",4),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Linhas Superiores Removidas", [PromoteAllScalars=true]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Cabeçalhos Promovidos",{{"Component: Comp 1. Urbanizacao integrada", "Componente"}, {"Column2", "Produto-Milestone"}, {"Column4", "Tipo"}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Colunas Renomeadas", each ([Unit Of Measure] <> "Unit Of Measure")),
+				    #"Preenchido Abaixo1" = Table.FillDown(#"Linhas Filtradas",{"Unit Of Measure"}),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Preenchido Abaixo1", each ([Tipo] <> null)),
+				    #"Texto Extraído Após o Delimitador" = Table.TransformColumns(#"Linhas Filtradas1", {{"Componente", each Text.AfterDelimiter(_, ": "), type text}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Texto Extraído Após o Delimitador","Comp 1. Urbanizacao integrada","Comp 1. Urbanização integrada",Replacer.ReplaceText,{"Componente"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído","Comp 3. Modernizacao da gestao urbana e habitacional","Comp 3. Modernização da gestão urbana e habitacional",Replacer.ReplaceText,{"Componente"}),
+				    #"Somente as Colunas Selecionadas Foram Transformadas em Linhas" = Table.Unpivot(#"Valor Substituído1", {"2023", "2024", "2025", "2026", "2027", "2028", "2029", "EOP 2029"}, "Atributo", "Valor"),
+				    #"Colunas Reordenadas1" = Table.ReorderColumns(#"Somente as Colunas Selecionadas Foram Transformadas em Linhas",{"Componente", "Produto-Milestone", "Unit Of Measure", "Tipo", "Atributo", "Valor", "Comentários sobre avanço atual"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Colunas Reordenadas1",{{"Atributo", "Ano"}}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Colunas Renomeadas1",null,"-",Replacer.ReplaceValue,{"Comentários sobre avanço atual"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Valor Substituído2",{{"Produto-Milestone", type text}, {"Unit Of Measure", type text}, {"Tipo", type text}, {"Valor", type number}, {"Comentários sobre avanço atual", type text}}),
+				    #"Coluna Duplicada" = Table.DuplicateColumn(#"Tipo Alterado", "Produto-Milestone", "Produto-Milestone - Copiar"),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Coluna Duplicada",{{"Produto-Milestone - Copiar", "ID_Produto"}}),
+				    #"Texto Extraído Antes do Delimitador" = Table.TransformColumns(#"Colunas Renomeadas2", {{"ID_Produto", each Text.BeforeDelimiter(_, "_"), type text}}),
+				    #"Valor Substituído3" = Table.ReplaceValue(#"Texto Extraído Antes do Delimitador","",null,Replacer.ReplaceValue,{"ID_Produto"}),
+				    #"Preenchido Abaixo2" = Table.FillDown(#"Valor Substituído3",{"ID_Produto"}),
+				    #"Colunas Reordenadas2" = Table.ReorderColumns(#"Preenchido Abaixo2",{"Componente", "ID_Produto", "Produto-Milestone", "Unit Of Measure", "Tipo", "Ano", "Valor", "Comentários sobre avanço atual"}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Colunas Reordenadas2", "Dado", each if Text.StartsWith([#"Produto-Milestone"], "P") then "Produto" else if Text.StartsWith([#"Produto-Milestone"], "M") then "Milestone" else null),
+				    #"Colunas Reordenadas3" = Table.ReorderColumns(#"Coluna Condicional Adicionada",{"Componente", "ID_Produto", "Produto-Milestone", "Dado", "Unit Of Measure", "Tipo", "Ano", "Valor", "Comentários sobre avanço atual"}),
+				    #"Colunas Renomeadas3" = Table.RenameColumns(#"Colunas Reordenadas3",{{"Unit Of Measure", "Unidade"}}),
+				    #"Valor Substituído4" = Table.ReplaceValue(#"Colunas Renomeadas3","P","",Replacer.ReplaceText,{"ID_Produto"}),
+				    #"Valor Substituído5" = Table.ReplaceValue(#"Valor Substituído4","M","",Replacer.ReplaceText,{"ID_Produto"}),
+				    #"Valor Substituído6" = Table.ReplaceValue(#"Valor Substituído5","P(a)","Replanejado",Replacer.ReplaceText,{"Tipo"}),
+				    #"Valor Substituído7" = Table.ReplaceValue(#"Valor Substituído6","P","Planejado",Replacer.ReplaceText,{"Tipo"}),
+				    #"Valor Substituído8" = Table.ReplaceValue(#"Valor Substituído7","A","Realizado",Replacer.ReplaceText,{"Tipo"}),
+				    #"Coluna Duplicada1" = Table.DuplicateColumn(#"Valor Substituído8", "ID_Produto", "ID_Produto - Copiar"),
+				    #"Colunas Renomeadas4" = Table.RenameColumns(#"Coluna Duplicada1",{{"ID_Produto - Copiar", "ID"}}),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Colunas Renomeadas4",{"ID_Produto"}),
+				    #"Índice Adicionado" = Table.AddIndexColumn(#"Colunas Removidas1", "Índice", 1, 1, Int64.Type),
+				    #"Coluna Condicional Adicionada1" = Table.AddColumn(#"Índice Adicionado", "Ordem", each if [Tipo] = "Planejado" then 1 else if [Tipo] = "Replanejado" then 2 else if [Tipo] = "Realizado" then 3 else null)
+				in
+				    #"Coluna Condicional Adicionada1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

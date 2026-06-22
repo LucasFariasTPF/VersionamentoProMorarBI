@@ -1,0 +1,79 @@
+table MdR_Produtos_Fin_Custo_Total
+	lineageTag: c5169d5b-7ca3-45d3-b585-67bb7de7a89d
+
+	column Tipo
+		dataType: string
+		lineageTag: 000b316c-e124-4601-82e6-fcd0b09e5e60
+		summarizeBy: none
+		sourceColumn: Tipo
+		sortByColumn: Ordem
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: string
+		lineageTag: 46936472-eb37-4096-9970-135738a94e38
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: double
+		formatString: "US$"#,0.00;-"US$"#,0.00;"US$"#,0.00
+		lineageTag: 9acc1ade-c8a6-48e5-82e8-5c79f1ffbf34
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-VG"}
+
+	column 'Comentários sobre avanço atual'
+		dataType: string
+		lineageTag: 9e2493fd-21e3-4914-a968-572ff1083b58
+		summarizeBy: none
+		sourceColumn: Comentários sobre avanço atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: string
+		lineageTag: 94347e9a-16aa-4b35-b766-f68d8c75ff66
+		summarizeBy: none
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MdR_Produtos_Fin_Custo_Total = m
+		mode: import
+		queryGroup: 'Matriz de Resultados'
+		source =
+				let
+				    Fonte = Fonte_MdR,
+				    Data = Fonte{3}[Data],
+				    #"Preenchido Abaixo1" = Table.FillDown(Data,{"Column1"}),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Preenchido Abaixo1", each ([Column1] = "Total Cost")),
+				    #"Cabeçalhos Promovidos1" = Table.PromoteHeaders(#"Linhas Filtradas1", [PromoteAllScalars=true]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Cabeçalhos Promovidos1",{{"Column2", "Tipo"}, {"Total Cost", "Custo Total"}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Colunas Renomeadas",null,"-",Replacer.ReplaceValue,{"Comentários sobre avanço atual"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Valor Substituído",{"Column12"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Colunas Removidas", each ([Tipo] <> null)),
+				    #"Somente as Colunas Selecionadas Foram Transformadas em Linhas" = Table.Unpivot(#"Linhas Filtradas", {"2023", "2024", "2025", "2026", "2027", "2028", "2029", "Cost (EOP 2029)"}, "Atributo", "Valor"),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Somente as Colunas Selecionadas Foram Transformadas em Linhas",{"Custo Total", "Tipo", "Atributo", "Valor", "Comentários sobre avanço atual"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Colunas Reordenadas",{{"Atributo", "Ano"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas1",{{"Custo Total", type text}, {"Tipo", type text}, {"Valor", type number}, {"Comentários sobre avanço atual", type text}}),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Tipo Alterado",{"Custo Total"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Colunas Removidas1","P(a)","Replanejado",Replacer.ReplaceText,{"Tipo"}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Valor Substituído1","P","Planejado",Replacer.ReplaceText,{"Tipo"}),
+				    #"Valor Substituído3" = Table.ReplaceValue(#"Valor Substituído2","A","Realizado",Replacer.ReplaceText,{"Tipo"}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Valor Substituído3", "Ordem", each if [Tipo] = "Planejado" then 1 else if [Tipo] = "Replanejado" then 2 else if [Tipo] = "Realizado" then 3 else null)
+				in
+				    #"Coluna Condicional Adicionada"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

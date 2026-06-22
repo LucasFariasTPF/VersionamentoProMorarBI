@@ -1,0 +1,752 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "34e4e9f023cba00b3d6b",
+  "position": {
+    "x": 719.07904834996168,
+    "y": 288.8104374520338,
+    "z": 0,
+    "height": 425.84804297774372,
+    "width": 1183.2386799693018,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "calendarVisual74934D05B71F4C31B0F79D925EE89638",
+    "query": {
+      "queryState": {
+        "StartDate": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PWA_FLUXO_BID"
+                    }
+                  },
+                  "Property": "ELEGIBILIDADE PREVISÃO ENVIO"
+                }
+              },
+              "queryRef": "PWA_FLUXO_BID.ELEGIBILIDADE PREVISÃO ENVIO",
+              "nativeQueryRef": "ELEGIBILIDADE PREVISÃO ENVIO"
+            }
+          ]
+        },
+        "EndDate": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PWA_FLUXO_BID"
+                    }
+                  },
+                  "Property": "ELEGIBILIDADE PREVISÃO ENVIO"
+                }
+              },
+              "queryRef": "PWA_FLUXO_BID.ELEGIBILIDADE PREVISÃO ENVIO",
+              "nativeQueryRef": "ELEGIBILIDADE PREVISÃO ENVIO"
+            }
+          ]
+        },
+        "events": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PWA_FLUXO_BID"
+                    }
+                  },
+                  "Property": "AÇÃO"
+                }
+              },
+              "queryRef": "PWA_FLUXO_BID.AÇÃO",
+              "nativeQueryRef": "AÇÃO"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "PWA_FLUXO_BID"
+                  }
+                },
+                "Property": "ELEGIBILIDADE PREVISÃO ENVIO"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "persistCalendarDate": [
+        {
+          "properties": {
+            "persistedDate": {
+              "expr": {
+                "Literal": {
+                  "Value": "'today'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "caption": [
+        {
+          "properties": {
+            "captionValue": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"Canal Gregório de Caldas\":\"#E74685\",\"Encosta Lote 14\":\"#e669b9\",\"Encosta Lote 15\":\"#e669b9\",\"Encosta Novo Lote 01\":\"#E74685\",\"Encosta Novo Lote 20\":\"#E74685\",\"Encosta Novo Lote 21\":\"#E74685\",\"Encosta Novo Lote 22\":\"#E74685\",\"Habitacional Bulgária Dancing Days\":\"#007ABB\",\"Habitacional Paris Dancing Days\":\"#007ABB\",\"Habitacional São José\":\"#007ABB\",\"Parque Urbano Túnel Augusto Lucena\":\"#007ABB\",\"Urbanização Areinha\":\"#007ABB\",\"Urbanização Beira Rio Joca\":\"#007ABB\",\"Urbanização Dancing Days\":\"#007ABB\",\"Urbanização Vila Brasil\":\"#007ABB\",\"null\":\"#118DFF\",\"Encosta Lote 14 P02\":\"#E74685\",\"Encosta Lote 15 P01\":\"#E74685\",\"Encosta Lote 14 P01\":\"#E74685\",\"Encosta Lote 15 P02\":\"#E74685\",\"Complexo de Lazer de Areinha (Coque)\":\"#007ABB\",\"Construção de espaços sociais (Espaços Vazios, Ecoestação e Centro de Reciclagem) Comunidde do Bem\":\"#007ABB\",\"Creche Vila do Papel\":\"#007ABB\",\"Dique Avenida Recife\":\"#E74685\",\"Habitacional Areinha\":\"#007ABB\",\"Parque de agricultura Urbana de Vila Brasil\":\"#007ABB\",\"Parque Linear Campo do Sena\":\"#E74685\",\"Parque Linear Campo do Sena Fase 2\":\"#E74685\",\"Parque Linear Campo do Sena Fase 3\":\"#E74685\",\"Parque Linear Coelhos\":\"#E74685\",\"Parque Linear Jardim Uchôa\":\"#E74685\",\"Perfilamento Rio Tejipió\":\"#E74685\",\"Reservatório BR-101\":\"#E74685\",\"Reservatório BR-232\":\"#E74685\",\"Reservatórios Imbiribeira\":\"#E74685\",\"Reservatórios Imbiribeira Etapa 2\":\"#E74685\",\"Urbanização Chico Mendes\":\"#007ABB\",\"Urbanização Coelhos\":\"#007ABB\",\"Urbanização Comunidade do Bem\":\"#007ABB\",\"Urbanização Invasões da Chesf/Vietnã\":\"#007ABB\",\"Urbanização Vila do Papel\":\"#007ABB\",\"USF Comunidade do Bem\":\"#007ABB\",\"Arrecifes Comunidade do Bem\":\"#007ABB\",\"Canais Chesf e Vietnã\":\"#E74685\",\"Complexo de Lazer Vila do Papel\":\"#007ABB\",\"Comporta Dancing Days\":\"#E74685\",\"Habitacional Comunidade do Bem\":\"#007ABB\",\"Perfilamento Rio Tejipió Etapa 2\":\"#E74685\",\"Urbanização Jardim Uchoa\":\"#007ABB\",\"Ampliação Lazer Vila do Papel\":\"#007ABB\",\"Creche Comunidade do Bem\":\"#007ABB\",\"Construção de espaços sociais (Espaços Vazios, Ecoestação e Centro de Reciclagem) Comunidade do Bem\":\"#EC008C\",\"Encosta Novo Lote 23\":\"#E74685\",\"Encosta Novo Lote 24\":\"#E74685\",\"Mudança Famílias\":\"#1D901D\",\"Projeto LAB Jovem - Consultoria\":\"#007ABB\",\"Supervisão Comunidade do Bem\":\"#1D901D\",\"Auditoria Financeira\":\"#1D901D\",\"Gerenciadora do Moradia Primeiro\":\"#1D901D\",\"Construção de espaços sociais (Espaços Vazios, Ecoestação e Centro de Reciclagem)\":\"#8AA3EB\",\"Reservatórios Imbiribeira Etapa 4\":\"#E74685\",\"Via Parque Comunidade do Bem\":\"#007ABB\",\"Espaços Sociais Comunidade do Bem\":\"#007ABB\",\"Reservatórios Imbiribeira Etapa 3\":\"#E74685\",\"Canal Gregório de Caldas - Etapa 02\":\"#E74685\",\"Complexo de Lazer de Areinha\":\"#007ABB\",\"Ecoestação e Centro de Reciclagem Comunidade do Bem\":\"#007ABB\",\"Ecoestação e Centro de Reciclagem Vila Brasil\":\"#007ABB\",\"Encosta Novo Lote 25\":\"#E74685\",\"Microdrenagem, Dique/Mureta AML\":\"#E74685\",\"Reservatório Praça da Chesf\":\"#E74685\",\"Reforço Parque Urbano Túnel Augusto Lucena\":\"#007ABB\",\"Centro de Reciclagem Vila Brasil\":\"#E66C37\",\"Comporta IPSEP (Dancing Days)\":\"#E74685\",\"Equipamentos Areinha\":\"#007ABB\",\"Equipamentos Comunitários Vila Brasil\":\"#007ABB\",\"Equipamentos Comunitários Vila do Papel\":\"#007ABB\",\"Equipamentos Dancing Days\":\"#007ABB\",\"Equipamentos Jardim Uchoa\":\"#007ABB\",\"Escola Coelhos\":\"#007ABB\",\"USF Coelhos\":\"#007ABB\",\"Via Elevada IPSEP (Dancing Days)\":\"#E74685\",\"Urbanização Beira Rio Joca Bloco 01\":\"#007ABB\",\"Urbanização Beira Rio Joca Bloco 02\":\"#007ABB\",\"Reforço Estrutural do Túnel Augusto Lucena e Construção do Parque Urbano\":\"#007ABB\",\"Centro Comunitário Vila do Papel\":\"#E66C37\",\"Microdrenagem Abdias e Chesf\":\"#474A52\",\"Centro das Sururuzeiras Areinha\":\"#12239E\",\"Centros, Vestiário e Quiosque Vila Brasil\":\"#E66C37\",\"Complexo de Lazer Ampliação Vila do Papel\":\"#6B007B\",\"Encosta Ladeira da Cohab\":\"#D64550\",\"Espaços Sociais Vila do Papel (Hab H2)\":\"#C4A200\",\"Habitacional Ibiporã\":\"#00DBBC\",\"Habitacional Jardim Uchôa\":\"#5BD667\",\"Habitacional Parque Coque\":\"#4668C5\",\"Habitacional Pocotó\":\"#FF6300\",\"Parque de Agricultura Vila Brasil\":\"#EC008C\",\"Parque Linear Campo do Sena Etapa 2\":\"#99700A\",\"Parque Túnel Augusto Lucena\":\"#25891C\",\"Píer Vila Brasil\":\"#002050\",\"Reservatório Sapo Nú\":\"#450F54\",\"Terreno Bacia de Contenção Usina Asfalto\":\"#6A5A29\",\"Urbanização B1 Beira do Rio e Joca\":\"#0C3D37\",\"Urbanização B2 Beira do Rio e Joca\":\"#0B511F\",\"Urbanização Chesf e Vietnã\":\"#373D49\",\"Urbanização Jardim Uchôa\":\"#FEE266\",\"Urbanização Sapo Nú\":\"#A6687A\",\"Espaços Sociais Comunidade do Bem Etapa 1\":\"#28428A\",\"Complexo de Lazer Areinha\":\"#6A7CB0\",\"Canal Gregório de Caldas Etapa 2\":\"#BDA750\",\"Comporta Ipsep\":\"#7B4F5A\",\"Microdrenagem e Mureta AML\":\"#1B2C5C\",\"Via Elevada Ipsep\":\"#706860\",\"Urbanização B3 Beira do Rio e Joca (Fazendinha)\":\"#0F3C5C\",\"COMPONENTE 1\":\"#118DFF\",\"COMPONENTE 2\":\"#12239E\",\"Equipamentos Vila Brasil\":\"#BE5DC9\",\"Encosta Novo Lote 26\":\"#0F3C5C\",\"Parque Linear do Barro Etapa 2\":\"#7F838A\",\"Urbanização Moxotó\":\"#8DB525\",\"Reservatórios Imbiribeira Etapa 5\":\"#7B4F5A\",\"Parque Alagável Umuarama\":\"#B60064\",\"Parque da Ladeira Cohab\":\"#0C3D37\",\"Centro das Marisqueiras Areinha\":\"#FEE266\",\"Microdrenagem e Reservatório Avenida Recife\":\"#FDE489\"}'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "formatGroup": [
+        {
+          "properties": {
+            "formatGroupValue": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "cellCaption": [
+        {
+          "properties": {
+            "cellCaptionValue": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"COMPONENTE 1\":\"#007ABB\",\"COMPONENTE 2\":\"#E74685\"}'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "workDays": [
+        {
+          "properties": {
+            "daysOff": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "holidayJSON": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "calendarSettings": [
+        {
+          "properties": {
+            "startingWeekDay": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Monday'"
+                }
+              }
+            },
+            "currentDateCellColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 4,
+                      "Percent": 0.6
+                    }
+                  }
+                }
+              }
+            },
+            "navLink": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "weekNumber": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "rtl": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "timeInWeek": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "timeInList": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "persistCalendarView": [
+        {
+          "properties": {
+            "calendarView": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dayGridMonth'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "events": [
+        {
+          "properties": {
+            "intelligentColor": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "showAllEvents": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showWordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "darkColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorForList": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "lightColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "fonts": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "properties": {
+            "year": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "view": {
+              "expr": {
+                "Literal": {
+                  "Value": "'quarter'"
+                }
+              }
+            },
+            "multiMonth": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "workHours": [
+        {
+          "properties": {
+            "startTime": {
+              "expr": {
+                "Literal": {
+                  "Value": "'08:00'"
+                }
+              }
+            },
+            "endTime": {
+              "expr": {
+                "Literal": {
+                  "Value": "'18:00'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "persistCalendarToday": [
+        {
+          "properties": {
+            "persistedToday": {
+              "expr": {
+                "Literal": {
+                  "Value": "''"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "cellSelector": [
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "And": {
+                        "Left": {
+                          "Comparison": {
+                            "ComparisonKind": 0,
+                            "Left": {
+                              "Column": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Entity": "PWA_FLUXO_BID"
+                                  }
+                                },
+                                "Property": "ELEGIBILIDADE PREVISÃO ENVIO"
+                              }
+                            },
+                            "Right": {
+                              "Literal": {
+                                "Value": "null"
+                              }
+                            }
+                          }
+                        },
+                        "Right": {
+                          "Comparison": {
+                            "ComparisonKind": 0,
+                            "Left": {
+                              "Column": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Entity": "PWA_FLUXO_BID"
+                                  }
+                                },
+                                "Property": "AÇÃO"
+                              }
+                            },
+                            "Right": {
+                              "Literal": {
+                                "Value": "'Arrecifes Comunidade do Bem'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "PWA_FLUXO_BID"
+                              }
+                            },
+                            "Property": "COMPONENTE"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'COMPONENTE 1'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "And": {
+                        "Left": {
+                          "Comparison": {
+                            "ComparisonKind": 0,
+                            "Left": {
+                              "Column": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Entity": "PWA_FLUXO_BID"
+                                  }
+                                },
+                                "Property": "ELEGIBILIDADE PREVISÃO ENVIO"
+                              }
+                            },
+                            "Right": {
+                              "Literal": {
+                                "Value": "null"
+                              }
+                            }
+                          }
+                        },
+                        "Right": {
+                          "Comparison": {
+                            "ComparisonKind": 0,
+                            "Left": {
+                              "Column": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Entity": "PWA_FLUXO_BID"
+                                  }
+                                },
+                                "Property": "AÇÃO"
+                              }
+                            },
+                            "Right": {
+                              "Literal": {
+                                "Value": "'Dique Avenida Recife'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "PWA_FLUXO_BID"
+                              }
+                            },
+                            "Property": "COMPONENTE"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'COMPONENTE 2'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Elegibilidade - Previsão de Envio ao BID'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00284D'"
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.3
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

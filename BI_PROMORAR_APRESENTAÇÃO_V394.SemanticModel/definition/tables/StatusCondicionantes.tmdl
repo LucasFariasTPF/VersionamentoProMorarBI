@@ -1,0 +1,48 @@
+table StatusCondicionantes
+	lineageTag: 974087c7-55f5-4449-90d1-600c43a042c6
+
+	column Status
+		lineageTag: c2a08cf5-23b1-44f6-a2fd-c74784c63394
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Status]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cor
+		lineageTag: 10a6928e-55c7-4c97-85da-2d4526ca3fe0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Cor]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Icone
+		lineageTag: a8a01512-027c-419e-ac16-abafdf863286
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Icone]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition StatusCondicionantes = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE (
+				    "Status", STRING,
+				    "Cor", STRING,
+				    "Icone", STRING,
+				    {
+				        { "NAO INICIADO", "#DC3545", "🕐" },
+				        { "EM ELABORACAO", "#17A2B8", "🔄" },
+				        { "AGUARDANDO ENVIO", "#FFC107", "⏳" },
+				        { "AGUARDANDO BID", "#FF8C00", "↑" },
+				        { "ATENDIDO", "#28A745", "✓" }
+				    }
+				)
+				
+				```
+
+	annotation PBI_Id = 93d5c9b1fcd145ad8bd492cdc4b1a146
+

@@ -1,0 +1,133 @@
+table Filtro_Etapa_Autal_Gantt
+	lineageTag: d0a15ec4-a42e-41d2-b145-eb9cfb3410cd
+
+	column IddeProjeto
+		dataType: string
+		lineageTag: 1d14961a-db1a-47f3-8a66-e358db4a2c48
+		summarizeBy: none
+		sourceColumn: IddeProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedoProjeto_Tratado
+		dataType: string
+		lineageTag: 988c66c3-da6e-4bb2-8745-9b3fcb71227e
+		summarizeBy: none
+		sourceColumn: NomedoProjeto_Tratado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Ação Gantt'
+		dataType: string
+		lineageTag: de77f415-0fdc-4ce1-98fe-e78f39034118
+		summarizeBy: none
+		sourceColumn: Status Ação Gantt
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Filtro_Etapa_Autal_Gantt = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+		source = ```
+				let
+				    Fonte = PWA_ELEGIBILIDADE_TAREFAS_BASE,
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"IddeProjeto", "NomedoProjeto_Tratado", "NomedaTarefa", "DatadeInícioRealdaTarefa", "DatadeTérminoRealdaTarefa"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Outras Colunas Removidas", each ([NomedaTarefa] = "1. Projeto" or [NomedaTarefa] = "4. Licitação" or [NomedaTarefa] = "8. Execução da Obra" or [NomedaTarefa] = "Pacote de Projetos para Licitação")),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Linhas Filtradas", "Personalizar", each "Pacote de Projetos para Licitação"),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Personalização Adicionada", {"IddeProjeto", "Personalizar"}, #"Personalização Adicionada", {"IddeProjeto", "NomedaTarefa"}, "Personalização Adicionada", JoinKind.LeftOuter),
+				    #"Personalização Adicionada Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "Personalização Adicionada", {"DatadeTérminoRealdaTarefa"}, {"DatadeTérminoRealdaTarefa.1"}),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Personalização Adicionada Expandido", "DatadeTérminoRealdaTarefa_", each if [NomedaTarefa] = "1. Projeto" then [DatadeTérminoRealdaTarefa.1] else [DatadeTérminoRealdaTarefa]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Personalização Adicionada1",{{"DatadeTérminoRealdaTarefa_", type date}}),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Tipo Alterado", each ([NomedaTarefa] <> "Pacote de Projetos para Licitação")),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Linhas Filtradas1",{"Personalizar", "DatadeTérminoRealdaTarefa.1", "DatadeTérminoRealdaTarefa"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas",{{"DatadeTérminoRealdaTarefa_", "DatadeTérminoRealdaTarefa"}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"DatadeInícioRealdaTarefa", type date}, {"DatadeTérminoRealdaTarefa", type date}}),
+				    #"Personalização Adicionada2" = Table.AddColumn(#"Tipo Alterado1", "Status Etapa", each if [NomedaTarefa] = "8. Execução da Obra" and [DatadeTérminoRealdaTarefa] <> null
+				then 
+				"Obra finalizada"
+				
+				else if [NomedaTarefa] = "8. Execução da Obra" and [DatadeInícioRealdaTarefa] <> null and [DatadeTérminoRealdaTarefa] = null
+				then 
+				"Obra em andamento"
+				
+				else if [NomedaTarefa] = "8. Execução da Obra" and [DatadeInícioRealdaTarefa] =null
+				then 
+				"Obra não iniciada"
+				
+				else if [NomedaTarefa] = "4. Licitação" and [DatadeTérminoRealdaTarefa] <> null
+				then 
+				"Licitação finalizada"
+				
+				else if [NomedaTarefa] = "4. Licitação" and [DatadeInícioRealdaTarefa] <> null and [DatadeTérminoRealdaTarefa] = null
+				then 
+				"Licitação em andamento"
+				
+				else if [NomedaTarefa] = "4. Licitação" and [DatadeInícioRealdaTarefa] =null
+				then 
+				"Licitação não iniciada"
+				
+				else if [NomedaTarefa] = "1. Projeto" and [DatadeTérminoRealdaTarefa] <> null
+				then 
+				"Projeto finalizado"
+				
+				else if [NomedaTarefa] = "1. Projeto" and [DatadeInícioRealdaTarefa] <> null and [DatadeTérminoRealdaTarefa] = null
+				then 
+				"Projeto em andamento"
+				
+				else if [NomedaTarefa] = "1. Projeto" and [DatadeInícioRealdaTarefa] =null
+				then 
+				"Projeto não iniciado"
+				else 
+				"x"),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Personalização Adicionada2",{{"Status Etapa", type text}}),
+				    #"Consultas Mescladas1" = Table.NestedJoin(#"Tipo Alterado2", {"Status Etapa"}, Cad_Filtro_Etapa_Atual_Gantt, {"Status Etapa"}, "Cad_Filtro_Etapa_Atual_Gantt", JoinKind.LeftOuter),
+				    #"Cad_Filtro_Etapa_Atual_Gantt Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas1", "Cad_Filtro_Etapa_Atual_Gantt", {"Ordem"}, {"Ordem"}),
+				    #"Personalização Adicionada3" = Table.AddColumn(#"Cad_Filtro_Etapa_Atual_Gantt Expandido", "Caso", each if [DatadeInícioRealdaTarefa] <> null and [DatadeTérminoRealdaTarefa] = null then 1 else if [DatadeInícioRealdaTarefa] = null and [DatadeTérminoRealdaTarefa] = null then 2 else if [DatadeInícioRealdaTarefa] <> null and [DatadeTérminoRealdaTarefa] <> null then 3 else 100),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Personalização Adicionada3",{{"Caso", Int64.Type}}),
+				    #"Linhas Agrupadas" = Table.Group(#"Tipo Alterado3", {"NomedoProjeto_Tratado"}, {{"Status Gantt Ação", each List.Min([Caso]), type nullable number}, {"Mínima Ordem", each List.Min([Ordem]), type nullable number}, {"Máxima Ordem", each List.Max([Ordem]), type nullable number}, {"Linhas", each _, type table [IddeProjeto=text, NomedoProjeto_Tratado=nullable text, NomedaTarefa=nullable text, DatadeInícioRealdaTarefa=nullable date, DatadeTérminoRealdaTarefa=nullable date, Status Etapa=nullable text, Ordem=nullable number, Caso=nullable number]}}),
+				    #"Linhas Expandido" = Table.ExpandTableColumn(#"Linhas Agrupadas", "Linhas", {"IddeProjeto", "NomedaTarefa", "DatadeInícioRealdaTarefa", "DatadeTérminoRealdaTarefa", "Status Etapa", "Ordem", "Caso"}, {"IddeProjeto", "NomedaTarefa", "DatadeInícioRealdaTarefa", "DatadeTérminoRealdaTarefa", "Status Etapa", "Ordem", "Caso"}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Linhas Expandido",{"IddeProjeto", "NomedoProjeto_Tratado", "NomedaTarefa", "DatadeInícioRealdaTarefa", "DatadeTérminoRealdaTarefa", "Status Etapa", "Ordem", "Caso", "Status Gantt Ação", "Mínima Ordem", "Máxima Ordem"}),
+				
+				    // Passo 1: Cria tabela resumo só com os "em andamento"
+				    Resumo = Table.Group(
+				        Table.SelectRows(
+				            #"Colunas Reordenadas",
+				            each Text.Contains([Status Etapa], "em andamento", Comparer.OrdinalIgnoreCase)
+				        ),
+				        {"NomedoProjeto_Tratado"},
+				        {{"Mínima Ordem em andamento", each List.Min([Ordem]), Int64.Type}}
+				    ),
+				
+				    // Passo 2: Junta ao original via Left Join
+				    ComJoin = Table.NestedJoin(
+				        #"Colunas Reordenadas",
+				        {"NomedoProjeto_Tratado"},
+				        Resumo,
+				        {"NomedoProjeto_Tratado"},
+				        "_Resumo",
+				        JoinKind.LeftOuter
+				    ),
+				
+				    // Passo 3: Expande a coluna
+				    Resultado = Table.ExpandTableColumn(
+				        ComJoin,
+				        "_Resumo",
+				        {"Mínima Ordem em andamento"}
+				    ),
+				    Personalizar1 = Table.AddColumn(Resultado, "Status Gantt Ação Final Numero", each if [Status Gantt Ação] = 1 then [Mínima Ordem em andamento] else if [Status Gantt Ação] = 2 then [Máxima Ordem] else if [Status Gantt Ação] = 3 then [Máxima Ordem] else 1000),
+				    #"Tipo Alterado4" = Table.TransformColumnTypes(Personalizar1,{{"Status Gantt Ação Final Numero", Int64.Type}}),
+				    #"Consultas Mescladas2" = Table.NestedJoin(#"Tipo Alterado4", {"Status Gantt Ação Final Numero"}, Cad_Filtro_Etapa_Atual_Gantt, {"Ordem"}, "Cad_Filtro_Etapa_Atual_Gantt", JoinKind.LeftOuter),
+				    #"Cad_Filtro_Etapa_Atual_Gantt Expandido1" = Table.ExpandTableColumn(#"Consultas Mescladas2", "Cad_Filtro_Etapa_Atual_Gantt", {"Status Etapa"}, {"Status Etapa.1"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Cad_Filtro_Etapa_Atual_Gantt Expandido1",{{"Status Etapa.1", "Status Ação Gantt"}}),
+				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Colunas Renomeadas1",{"IddeProjeto", "NomedoProjeto_Tratado", "Status Ação Gantt"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Outras Colunas Removidas1")
+				
+				
+				in
+				    #"Duplicatas Removidas"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,422 @@
+table ChecklistFacil_PlanosDeAcao
+	lineageTag: 98f457ad-412f-40ea-bfec-0f96ea1c32d8
+
+	measure Qtd_NC = if(ISBLANK(DISTINCTCOUNT(ChecklistFacil_PlanosDeAcao[Cod_PlanAcao])),0,DISTINCTCOUNT(ChecklistFacil_PlanosDeAcao[Cod_PlanAcao]))
+		formatString: 0
+		lineageTag: c699e9e3-bb85-4fd3-ae91-5e8d18c4e7a9
+
+	measure 'Contagem Distinta Cod_PlanAcao Medida' =
+			
+			
+			DISTINCTCOUNT(ChecklistFacil_PlanosDeAcao[Cod_PlanAcao]) + 0
+		formatString: 0
+		lineageTag: e7c17935-5dec-48f2-8aa7-f7a237593ea0
+
+	column Cod_PlanAcao
+		dataType: int64
+		formatString: 0
+		lineageTag: 80dc8086-3eaa-4d18-af23-e03d27922c8c
+		summarizeBy: none
+		sourceColumn: Cod_PlanAcao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cod_Avaliacao
+		dataType: int64
+		formatString: 0
+		lineageTag: 8fe9b26b-8125-47d7-8e20-eadfffa16718
+		summarizeBy: none
+		sourceColumn: Cod_Avaliacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 7060d5e9-e804-47e4-803d-d4353e725743
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unidade
+		dataType: string
+		lineageTag: c66b0b0e-9b47-46d5-9201-6197d1edd3c7
+		summarizeBy: none
+		sourceColumn: Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_de_Unidade
+		dataType: string
+		lineageTag: b364b7fb-2653-48e8-a614-cc07bd1bc867
+		summarizeBy: none
+		sourceColumn: Tipo_de_Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Usuario
+		dataType: string
+		lineageTag: 76d0eb66-8d2f-42ef-b372-d92bc973b229
+		summarizeBy: none
+		sourceColumn: Usuario
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_de_Usuario
+		dataType: string
+		lineageTag: 563cbfd7-f2fd-4958-9903-fdae9d678edb
+		summarizeBy: none
+		sourceColumn: Tipo_de_Usuario
+
+		annotation SummarizationSetBy = Automatic
+
+	column Checklist
+		dataType: string
+		lineageTag: fc36874c-a769-46d8-850b-dc718c617128
+		summarizeBy: none
+		sourceColumn: Checklist
+
+		annotation SummarizationSetBy = Automatic
+
+	column AreaId
+		dataType: int64
+		formatString: 0
+		lineageTag: c4b6974a-59b8-47a7-a093-58dfbd7f55d5
+		summarizeBy: count
+		sourceColumn: AreaId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		lineageTag: 2b36486c-8791-471c-8cbe-898295ce400a
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemId
+		dataType: int64
+		formatString: 0
+		lineageTag: 14430188-a85e-4738-beba-0aa3eb2d0d6f
+		summarizeBy: none
+		sourceColumn: ItemId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: 8002db9f-76cd-40cd-beb1-fe89bcaf47e7
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Resposta
+		dataType: string
+		lineageTag: 34368e67-786f-428f-9aa1-3386973a62a6
+		summarizeBy: none
+		sourceColumn: Resposta
+
+		annotation SummarizationSetBy = Automatic
+
+	column Oque
+		dataType: string
+		lineageTag: 8670d9f5-e230-439e-b541-ca25c03c5162
+		summarizeBy: none
+		sourceColumn: Oque
+
+		annotation SummarizationSetBy = Automatic
+
+	column Porque
+		dataType: string
+		lineageTag: b4935ebc-1690-421d-b10c-d7b495262ec3
+		summarizeBy: none
+		sourceColumn: Porque
+
+		annotation SummarizationSetBy = Automatic
+
+	column Onde
+		dataType: string
+		lineageTag: cb95395f-8a75-4c5b-9643-1fd4c088dd6f
+		summarizeBy: none
+		sourceColumn: Onde
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quando
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8b4464fd-ea9a-4748-a253-7764bb44bddf
+		summarizeBy: none
+		sourceColumn: Quando
+
+		variation Variation
+			isDefault
+			relationship: 3a611213-276a-46cb-93c8-e8ade0699d57
+			defaultHierarchy: LocalDateTable_14eab374-5901-4960-879e-b934c1ffa944.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quem
+		dataType: string
+		lineageTag: 3d1dde40-1a72-46cd-bfac-8b68b695f584
+		summarizeBy: none
+		sourceColumn: Quem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Como
+		dataType: string
+		lineageTag: 92d01cc5-bcd7-4dda-a6cd-084016735540
+		summarizeBy: none
+		sourceColumn: Como
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quanto
+		dataType: string
+		lineageTag: fa056b5e-5b81-447a-89cd-d2b1d35ed103
+		summarizeBy: none
+		sourceColumn: Quanto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: 11d50f4e-86f2-4752-a155-997a5061f00b
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column Observacao
+		dataType: string
+		lineageTag: c3193229-7219-4826-9283-22f9f24971f9
+		summarizeBy: none
+		sourceColumn: Observacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Preenchimento
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 209b03c1-093e-418b-bce4-30d5692ab431
+		summarizeBy: none
+		sourceColumn: Data_Preenchimento
+
+		variation Variation
+			isDefault
+			relationship: 96a25ca9-3423-44a5-ba66-538dac19211c
+			defaultHierarchy: LocalDateTable_424a7ed0-7d28-4ec1-a90e-58feaba3fd97.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Preenchido_por
+		dataType: string
+		lineageTag: 33c0d2fd-2d49-4df2-9bb5-4ba0fff6704d
+		summarizeBy: none
+		sourceColumn: Preenchido_por
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Conclusao
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 84ed855d-7c38-484e-ac96-69629cf5d646
+		summarizeBy: none
+		sourceColumn: Data_Conclusao
+
+		variation Variation
+			isDefault
+			relationship: 66cc90e1-7cad-4caa-a057-f9a5babd0f1a
+			defaultHierarchy: LocalDateTable_7f163b8e-1e7b-4a69-a30a-02145e894fd9.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Concluido_por
+		dataType: string
+		lineageTag: 81a655b6-1869-4809-89bf-1cebb4ef92fb
+		summarizeBy: none
+		sourceColumn: Concluido_por
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Criacao
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 025ec440-ee35-4854-a5ac-7e31e55d6998
+		summarizeBy: none
+		sourceColumn: Data_Criacao
+
+		variation Variation
+			isDefault
+			relationship: 0382569d-9027-46fd-ad31-7d7260064702
+			defaultHierarchy: LocalDateTable_35d9b21f-24d0-4f69-8861-c556d3a00b75.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Atualizacao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 62c81bc3-1766-4c89-80db-b4d79f95993d
+		summarizeBy: none
+		sourceColumn: Data_Atualizacao
+
+		variation Variation
+			isDefault
+			relationship: 2788b5fa-18ee-43d8-b8bd-d2a43aaf82b1
+			defaultHierarchy: LocalDateTable_748400fd-8c4e-4717-8b9f-3087f1d4a106.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Cancelamento
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 62261a4a-e05a-40a0-a55e-94dc64f998ed
+		summarizeBy: none
+		sourceColumn: Data_Cancelamento
+
+		variation Variation
+			isDefault
+			relationship: b0d48452-3aae-47a8-8084-cb06944a8426
+			defaultHierarchy: LocalDateTable_4d8599b5-38eb-4303-8ad3-d30a91f0371d.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cancelado_por
+		dataType: string
+		lineageTag: f84ebf3b-3803-4fd9-8c71-724683e146c6
+		summarizeBy: none
+		sourceColumn: Cancelado_por
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comentario_Cancelamento
+		dataType: string
+		lineageTag: 0c7fc6f7-b495-4fad-a467-02f5156f5749
+		summarizeBy: none
+		sourceColumn: Comentario_Cancelamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Solucao
+		dataType: string
+		lineageTag: 17c409eb-350c-473c-bb1b-a4e577836218
+		summarizeBy: none
+		sourceColumn: Solucao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Solucao
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a6ccc0a0-2ea7-45bd-993d-44fa76aef2d6
+		summarizeBy: none
+		sourceColumn: Data_Solucao
+
+		variation Variation
+			isDefault
+			relationship: 18e19a14-a08c-4593-9b2e-6934b1c288b6
+			defaultHierarchy: LocalDateTable_4af0ddb2-5eeb-4797-80c4-d0a4b57c6385.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Solucao_Status
+		dataType: string
+		lineageTag: 33b09818-4b5a-4a0e-86cf-9df0305b25c9
+		summarizeBy: none
+		sourceColumn: Solucao_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Solucao_Analista
+		dataType: string
+		lineageTag: f02faf26-0840-4a60-841b-e69b0fa557b4
+		summarizeBy: none
+		sourceColumn: Solucao_Analista
+
+		annotation SummarizationSetBy = Automatic
+
+	column Solucao_DataAnalise
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f291cffe-4cfc-41ce-a762-30067e1c4190
+		summarizeBy: none
+		sourceColumn: Solucao_DataAnalise
+
+		variation Variation
+			isDefault
+			relationship: 9917355f-7da5-4c8f-85dc-5973e6d40327
+			defaultHierarchy: LocalDateTable_a5e37a74-12dd-43a8-9937-c101eac86451.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Solucao_MotivoAnalise
+		dataType: string
+		lineageTag: d588d2a4-44d6-4780-b7d7-a407ad71ba93
+		summarizeBy: none
+		sourceColumn: Solucao_MotivoAnalise
+
+		annotation SummarizationSetBy = Automatic
+
+	column Solucao_Anexo
+		dataType: string
+		lineageTag: 3a6de742-6ad7-4342-bc18-b05964d46b6a
+		summarizeBy: none
+		sourceColumn: Solucao_Anexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column URL_PDF_Novo = "https://app.checklistfacil.com.br/action-plans/"& ChecklistFacil_PlanosDeAcao[Cod_PlanAcao]
+		lineageTag: 1825e2ad-4821-4621-bf12-740b973bf53f
+		dataCategory: WebUrl
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Classificação Plano de Ação'
+		dataType: string
+		lineageTag: 91789825-242d-48fa-ac6a-dce0908e75e8
+		summarizeBy: none
+		sourceColumn: Classificação Plano de Ação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Segurança' = ```
+			
+			VAR FichasLaudo = ChecklistFacil_PlanosDeAcao[Area]
+			VAR DemaisFichas = 
+			    LOOKUPVALUE(
+			        'Tipo Checklist'[Tipo],  
+			        'Tipo Checklist'[Checklist], 
+			        ChecklistFacil_PlanosDeAcao[Checklist] 
+			    )
+			RETURN
+			IF(
+			    CONTAINSSTRING(ChecklistFacil_PlanosDeAcao[Checklist], "Laudo/Vistoria"),  
+			    FichasLaudo,  
+			    DemaisFichas 
+			)
+			```
+		lineageTag: 6658ac38-1f05-4d09-bb38-84114abd20d4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ChecklistFacil_PlanosDeAcao = m
+		mode: import
+		queryGroup: CHECKLIST
+		source =
+				let
+				    Fonte = DB_PLUG,
+				    dbo_ChecklistFacil_PlanosDeAcao = Fonte{[Schema="dbo",Item="ChecklistFacil_PlanosDeAcao"]}[Data],
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(dbo_ChecklistFacil_PlanosDeAcao, "Personalizar", each if Text.Contains([Resposta], "Alto Risco") then "Não Conformidade" else "Solicitação de Correção"),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Coluna Condicional Adicionada",{{"Personalizar", "Classificação Plano de Ação"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

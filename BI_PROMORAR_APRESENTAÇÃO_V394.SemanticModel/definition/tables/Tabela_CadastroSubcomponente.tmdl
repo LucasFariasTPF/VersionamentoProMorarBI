@@ -1,0 +1,56 @@
+table Tabela_CadastroSubcomponente
+	lineageTag: 2a7df097-78d0-4a55-af02-d535c9ad98f1
+
+	column IdSubcomponente
+		dataType: int64
+		formatString: 0
+		lineageTag: 84c5d6d6-d045-4654-bca4-11a36a72fa94
+		summarizeBy: none
+		sourceColumn: IdSubcomponente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcomponente
+		dataType: string
+		lineageTag: 8f95d9a3-4060-47fb-86db-e1febf329529
+		summarizeBy: none
+		sourceColumn: Subcomponente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Subcomponente'
+		dataType: string
+		lineageTag: 5433f5dc-38b6-41b8-b25d-c97eeb6782ff
+		summarizeBy: none
+		sourceColumn: Nome do Subcomponente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subcomponente Lista'
+		dataType: string
+		lineageTag: 30846ea5-bae1-49d0-8894-a0605b7752cb
+		summarizeBy: none
+		sourceColumn: Subcomponente Lista
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subcomponente PWA'
+		dataType: string
+		lineageTag: 2055a9e3-94ca-4cc4-9a97-d1bacb8232d6
+		summarizeBy: none
+		sourceColumn: Subcomponente PWA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tabela_CadastroSubcomponente = m
+		mode: import
+		source =
+				let
+				    Fonte = FONTE_Tabela_CadastroSubcomponente
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

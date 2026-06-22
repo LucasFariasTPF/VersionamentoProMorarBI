@@ -1,0 +1,48 @@
+table 'Etapas Atualizadas'
+	lineageTag: 08f5060f-ef9e-4d18-8213-053ffe4af1f4
+
+	column Ordem
+		formatString: 0
+		lineageTag: 7abf1ecf-840c-4995-888c-9ddb32082fb1
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Etapa
+		lineageTag: 0e0fbc51-f282-4e76-a6f1-378771a80e19
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Etapa]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Possíveis'
+		lineageTag: 2d49d44d-4494-4909-8da9-6ad7846eb7f2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Status Possíveis]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Etapas Atualizadas' = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Ordem", INTEGER,
+				    "Etapa", STRING,
+				    "Status Possíveis", STRING,
+				    {
+				        { 1, "PROJETOS", "NÃO SE APLICA|NÃO INICIADO|EM ELABORAÇÃO|AGUARDANDO ENVIO AO BID|AGUARDANDO BID|REVISÃO PENDENTE|APROVADO|CONDICIONANTE" },
+				        { 2, "ELEGIBILIDADE", "NÃO SE APLICA|NÃO INICIADO|EM ELABORAÇÃO|AGUARDANDO ENVIO AO BID|AGUARDANDO BID|REVISÃO PENDENTE|APROVADO|CONDICIONANTE" },
+				        { 3, "LICITAÇÃO", "NÃO SE APLICA|NÃO INICIADO|EM ELABORAÇÃO|AGUARDANDO ENVIO AO BID|AGUARDANDO BID|REVISÃO PENDENTE|APROVADO|CONDICIONANTE" },
+				        { 4, "NO PARA OS", "NÃO SE APLICA|NÃO INICIADO|EM ELABORAÇÃO|AGUARDANDO ENVIO AO BID|AGUARDANDO BID|REVISÃO PENDENTE|APROVADO|CONDICIONANTE" },
+				        { 5, "OBRA", "NÃO SE APLICA|NÃO INICIADO|EM ELABORAÇÃO|AGUARDANDO ENVIO AO BID|AGUARDANDO BID|REVISÃO PENDENTE|APROVADO|CONDICIONANTE" },
+				        { 6, "OBRA CONCLUÍDA", "Depende do status de OBRA" }
+				    }
+				)
+
+	annotation PBI_Id = d601cb7b831d4d0285785f747893a80c
+

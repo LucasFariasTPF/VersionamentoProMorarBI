@@ -1,0 +1,37 @@
+table Cad_Status_Grafico_Visao_Geral_Acoes
+	lineageTag: cb95d624-9235-4886-9936-37592ff013d8
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f748963-cabb-4062-b88d-d9c2c395dde7
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: c06e6b4f-7dd2-442a-8e6d-0634399349b1
+		summarizeBy: none
+		sourceColumn: Status
+		sortByColumn: ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Cad_Status_Grafico_Visao_Geral_Acoes = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUQooys9KLclXSM1VcMxLScxNzSvJV4rViVYyQpJ0zs9Lzik9vDYFImUMlHLNSU0/vLYsNUehIDUnX8HJ0wUsZQKSSsksScxRCChNyslMToTqMQVKAI0pKUoEmudYXJyZB5MxA8r4Byu45maWZKYkgoXMQUJJRYkIi4HisQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [ID = _t, Status = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

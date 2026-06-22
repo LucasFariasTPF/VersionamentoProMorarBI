@@ -1,0 +1,84 @@
+table ChecklistFacil_Unidades
+	lineageTag: c65e87a9-a79d-49f8-b2fb-b8ba090f8859
+
+	column UnidadeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e427a6a-ca33-4911-a00f-5f31a541fdfc
+		summarizeBy: count
+		sourceColumn: UnidadeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedaUnidade
+		dataType: string
+		lineageTag: feb77b13-5087-4314-b549-af751c082c40
+		summarizeBy: none
+		sourceColumn: NomedaUnidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e561915e-4b22-4332-93fc-fca384cec90c
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipodeUnidadeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 32b59275-adff-4dd8-b360-ff44dacf259a
+		summarizeBy: count
+		sourceColumn: TipodeUnidadeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipodeUnidade
+		dataType: string
+		lineageTag: 84f5a168-8650-4cce-ada0-2a6dd109b125
+		summarizeBy: none
+		sourceColumn: TipodeUnidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cidade
+		dataType: string
+		lineageTag: 65d30897-9a05-4122-b92a-3c35acbc514b
+		summarizeBy: none
+		sourceColumn: Cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: a1c2310a-39f7-45bb-848d-42ee80f93107
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegiaoGrupo
+		dataType: string
+		lineageTag: 28fdda2b-a66f-4739-b805-dbbc08ea5f37
+		summarizeBy: none
+		sourceColumn: RegiaoGrupo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ChecklistFacil_Unidades = m
+		mode: import
+		queryGroup: CHECKLIST
+		source =
+				let
+				    Fonte = DB_PLUG,
+				    dbo_ChecklistFacil_Unidades = Fonte{[Schema="dbo",Item="ChecklistFacil_Unidades"]}[Data]
+				in
+				    dbo_ChecklistFacil_Unidades
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

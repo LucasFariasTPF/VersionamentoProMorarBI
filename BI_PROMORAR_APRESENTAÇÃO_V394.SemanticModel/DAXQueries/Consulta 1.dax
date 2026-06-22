@@ -1,0 +1,26 @@
+// DAX Query
+DEFINE
+	VAR __DS0Core = 
+		SUMMARIZECOLUMNS(
+			'Projetos SESAN'[Demanda Pai],
+			'Projetos SESAN'[RowNumber],
+			"MinStatus", CALCULATE(MIN('Projetos SESAN'[Status])),
+			"MinPrazo_pactuado", CALCULATE(MIN('Projetos SESAN'[Prazo pactuado])),
+			"MinPrazo_repactuado", CALCULATE(MIN('Projetos SESAN'[Prazo repactuado])),
+			"MinData_entrega", CALCULATE(MIN('Projetos SESAN'[Data entrega])),
+			"MinPrazo_devolutiva", CALCULATE(MIN('Projetos SESAN'[Prazo devolutiva])),
+			"MinPrazo_devolutiva_repactuado", CALCULATE(MIN('Projetos SESAN'[Prazo devolutiva repactuado])),
+			"MinData_devolutiva", CALCULATE(MIN('Projetos SESAN'[Data devolutiva])),
+			"MinResponsável", CALCULATE(MIN('Projetos SESAN'[Responsável])),
+			"MinRevisão_corrente", CALCULATE(MIN('Projetos SESAN'[Revisão corrente])),
+			"MinDemanda", CALCULATE(MIN('Projetos SESAN'[Demanda]))
+		)
+
+	VAR __DS0PrimaryWindowed = 
+		TOPN(501, __DS0Core, 'Projetos SESAN'[Demanda Pai], 1, 'Projetos SESAN'[RowNumber], 1)
+
+EVALUATE
+	__DS0PrimaryWindowed
+
+ORDER BY
+	'Projetos SESAN'[Demanda Pai], 'Projetos SESAN'[RowNumber]

@@ -1,0 +1,37 @@
+table PWA_ELEGIBILIDADE_Tipo_Proj_3
+	lineageTag: f84238a1-a1ef-47d3-9d24-e7c6fa99e891
+
+	column Tipo_Proj_3
+		lineageTag: 4f799edb-6e21-42d9-ab2b-d37ab3681dd6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Tipo_Proj_3]
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		formatString: 0
+		lineageTag: a7716f2c-9ef8-4c1a-9fe5-242b109a9a1b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PWA_ELEGIBILIDADE_Tipo_Proj_3 = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Tipo_Proj_3", STRING,
+				    "Ordem", INTEGER,
+				    {
+				        {"Ativas", 1},
+				        {"Concluído", 2},
+				        {"Backlog", 3}
+				    }
+				)
+
+	annotation PBI_Id = a2b1a3f74afd46b18a098df7606d7b27
+

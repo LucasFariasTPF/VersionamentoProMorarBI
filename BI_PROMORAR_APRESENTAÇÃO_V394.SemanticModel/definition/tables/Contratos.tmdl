@@ -1,0 +1,262 @@
+table Contratos
+	lineageTag: f0898576-35d9-4443-8ff4-5dfc0c9abe13
+
+	column 'Nº PEP'
+		dataType: string
+		lineageTag: b74015f6-b9f4-4875-bd66-23119963be9f
+		summarizeBy: none
+		sourceColumn: Nº PEP
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ação/Objeto Vinculada'
+		dataType: string
+		lineageTag: 52d19ade-6e16-4282-a531-c504e1077b08
+		summarizeBy: none
+		sourceColumn: Ação/Objeto Vinculada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Reduzido da Ação'
+		dataType: string
+		lineageTag: abb514e6-1ea1-4cac-930c-c9c308f86d0d
+		summarizeBy: none
+		sourceColumn: Nome Reduzido da Ação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nº Contrato'
+		dataType: string
+		lineageTag: 1128b3c3-c2a0-4e08-9834-8b21406a25f1
+		summarizeBy: none
+		sourceColumn: Nº Contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fornecedor
+		dataType: string
+		lineageTag: 1d2d7eb0-ade0-417f-ab9f-51e168be44ec
+		summarizeBy: none
+		sourceColumn: Fornecedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Contratual'
+		dataType: string
+		lineageTag: 9cde6f56-ba3b-4f5b-8136-15c54d2060ce
+		summarizeBy: none
+		sourceColumn: Valor Contratual
+
+		annotation SummarizationSetBy = Automatic
+
+	column Aditivos
+		dataType: string
+		lineageTag: 62a32ac1-e841-4219-a43a-a6bca6238f36
+		summarizeBy: none
+		sourceColumn: Aditivos
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reajuste
+		dataType: string
+		lineageTag: eb5d7278-3ef8-4a36-8673-957a69104341
+		summarizeBy: none
+		sourceColumn: Reajuste
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Contratual Final'
+		dataType: string
+		lineageTag: 6ec14c34-6036-4e73-8146-81ef297afee1
+		summarizeBy: none
+		sourceColumn: Valor Contratual Final
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vigência Inicial'
+		dataType: string
+		lineageTag: 840f12e2-1ca8-4c54-9191-77d10f9a1f7d
+		summarizeBy: none
+		sourceColumn: Vigência Inicial
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Pago'
+		dataType: string
+		lineageTag: c6e10ee7-619e-48fa-93c3-6d23881f5264
+		summarizeBy: none
+		sourceColumn: Valor Pago
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Saldo Contratual'
+		dataType: string
+		lineageTag: a08d0b08-0004-45eb-85ae-c7557286befe
+		summarizeBy: none
+		sourceColumn: Saldo Contratual
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% execução'
+		dataType: string
+		lineageTag: 10426bd9-17c6-41b1-9774-5c1818b4c026
+		summarizeBy: none
+		sourceColumn: % execução
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: fe33eaa7-7f50-4399-b704-d74f63e53e3b
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Natureza
+		dataType: string
+		lineageTag: b1a1d1ec-4cd4-4674-95da-fe35f2073d49
+		summarizeBy: none
+		sourceColumn: Natureza
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vigência Contratual'
+		dataType: string
+		lineageTag: 25c6bdbd-e1fa-432c-8ff4-4ce19f4f16a8
+		summarizeBy: none
+		sourceColumn: Vigência Contratual
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vigência aditivo'
+		dataType: string
+		lineageTag: 5900e093-f643-4151-882d-492e009dfbb4
+		summarizeBy: none
+		sourceColumn: Vigência aditivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Desvio Adicional'
+		dataType: string
+		lineageTag: e292cd02-e070-437e-90ba-3df7f93fe35c
+		summarizeBy: none
+		sourceColumn: Desvio Adicional
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vigência Calculada'
+		dataType: string
+		lineageTag: adb61025-dfca-4834-9e54-f7bf290d8f97
+		summarizeBy: none
+		sourceColumn: Vigência Calculada
+
+		annotation SummarizationSetBy = Automatic
+
+	column Componente
+		dataType: string
+		lineageTag: 1de00726-9d75-46e5-97d1-f2579cbc87b9
+		summarizeBy: none
+		sourceColumn: Componente
+
+		annotation SummarizationSetBy = Automatic
+
+	column CNPJ
+		dataType: string
+		lineageTag: 82998957-8220-4c60-ac84-3fb7a52e433a
+		summarizeBy: none
+		sourceColumn: CNPJ
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data da Homologação'
+		dataType: string
+		lineageTag: 867cea03-9b5d-4455-8c28-12cb6340cf5b
+		summarizeBy: none
+		sourceColumn: Data da Homologação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Odem de Serviço'
+		dataType: string
+		lineageTag: e9fa5dd1-2635-4107-b334-3b2813de4368
+		summarizeBy: none
+		sourceColumn: Odem de Serviço
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prazo de Execução Inicial'
+		dataType: string
+		lineageTag: cfcebb9c-1b55-4ca9-b4eb-827310927fe1
+		summarizeBy: none
+		sourceColumn: Prazo de Execução Inicial
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prazo de Execução Atualizado'
+		dataType: string
+		lineageTag: 675f8bdc-4292-46ab-94cf-2446aa382b68
+		summarizeBy: none
+		sourceColumn: Prazo de Execução Atualizado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Endereço '
+		dataType: string
+		lineageTag: 1712e464-337c-4225-ba81-c724c748e9ab
+		summarizeBy: none
+		sourceColumn: "Endereço "
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Localização Geo Referenciada'
+		dataType: string
+		lineageTag: 32f04eb3-1d4f-4d38-9c42-0ffe38ff1d09
+		summarizeBy: none
+		sourceColumn: Localização Geo Referenciada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prazo Vigência'
+		dataType: string
+		lineageTag: 0f8eaea1-2d6b-4595-88b4-0be953c30e9f
+		summarizeBy: none
+		sourceColumn: Prazo Vigência
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% Acréscimo'
+		dataType: string
+		lineageTag: 8753afcf-cb09-486c-aead-76363bb7c299
+		summarizeBy: none
+		sourceColumn: % Acréscimo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcomponente
+		dataType: string
+		lineageTag: 4d18c5b0-bcc6-4fd5-b7ef-b025667b869c
+		summarizeBy: none
+		sourceColumn: Subcomponente
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Contratos = m
+		mode: import
+		queryGroup: PEP\TABELAS_PEP
+		source =
+				let
+				    Fonte = Fonte_PEP,
+				    #"Shared Documents" = Fonte{[Name="Shared Documents"]}[Content],
+				    General = #"Shared Documents"{[Name="General"]}[Content],
+				    #"Em Elaboração Colaborativa" = General{[Name="Em Elaboração Colaborativa"]}[Content],
+				    Plug = #"Em Elaboração Colaborativa"{[Name="Plug"]}[Content],
+				    PEP = Plug{[Name="PEP"]}[Content],
+				    Atual = Fonte{[Item="Contratos",Kind="Table"]}[Data]
+				in
+				    Atual
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

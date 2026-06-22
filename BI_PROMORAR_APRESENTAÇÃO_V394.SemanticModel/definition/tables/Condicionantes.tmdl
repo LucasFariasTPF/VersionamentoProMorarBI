@@ -1,0 +1,288 @@
+table Condicionantes
+	lineageTag: 4d39df6f-360a-4bfb-95b8-a3212a0f909f
+
+	measure 'Card Condicionantes' = ```
+			
+			// Pegar ação do contexto de filtro (não só de seleção)
+			VAR AcoesNoContexto = VALUES(PWA_FLUXO_BID[AÇÃO])
+			VAR AcaoSelecionada = 
+			    IF(
+			        COUNTROWS(AcoesNoContexto) = 1,
+			        MAXX(AcoesNoContexto, PWA_FLUXO_BID[AÇÃO]),
+			        "Múltiplas Ações"
+			    )
+			
+			// Contar condicionantes considerando o contexto de filtro
+			VAR TotalCondicionantes = 
+			    IF(
+			        AcaoSelecionada <> "Múltiplas Ações" && NOT ISBLANK(AcaoSelecionada),
+			        CALCULATE(
+			            COUNTROWS(Condicionantes),
+			            Condicionantes[Ação] = AcaoSelecionada,
+			            ALL(PWA_FLUXO_BID)
+			        ),
+			        0
+			    )
+			
+			VAR Atendido = 
+			    IF(
+			        AcaoSelecionada <> "Múltiplas Ações" && NOT ISBLANK(AcaoSelecionada),
+			        CALCULATE(
+			            COUNTROWS(Condicionantes),
+			            Condicionantes[Ação] = AcaoSelecionada,
+			            Condicionantes[Status] = "Atendido",
+			            ALL(PWA_FLUXO_BID)
+			        ),
+			        0
+			    )
+			
+			VAR NaoAtendido = 
+			    IF(
+			        AcaoSelecionada <> "Múltiplas Ações" && NOT ISBLANK(AcaoSelecionada),
+			        CALCULATE(
+			            COUNTROWS(Condicionantes),
+			            Condicionantes[Ação] = AcaoSelecionada,
+			            Condicionantes[Status] = "Não atendido",
+			            ALL(PWA_FLUXO_BID)
+			        ),
+			        0
+			    )
+			
+			VAR AguardandoBID = 
+			    IF(
+			        AcaoSelecionada <> "Múltiplas Ações" && NOT ISBLANK(AcaoSelecionada),
+			        CALCULATE(
+			            COUNTROWS(Condicionantes),
+			            Condicionantes[Ação] = AcaoSelecionada,
+			            Condicionantes[Status] = "Aguardando BID",
+			            ALL(PWA_FLUXO_BID)
+			        ),
+			        0
+			    )
+			
+			VAR PendenteGGP = 
+			    IF(
+			        AcaoSelecionada <> "Múltiplas Ações" && NOT ISBLANK(AcaoSelecionada),
+			        CALCULATE(
+			            COUNTROWS(Condicionantes),
+			            Condicionantes[Ação] = AcaoSelecionada,
+			            Condicionantes[Status] = "Pendente GGP/GRC",
+			            ALL(PWA_FLUXO_BID)
+			        ),
+			        0
+			    )
+			
+			VAR Recomendacao = 
+			    IF(
+			        AcaoSelecionada <> "Múltiplas Ações" && NOT ISBLANK(AcaoSelecionada),
+			        CALCULATE(
+			            COUNTROWS(Condicionantes),
+			            Condicionantes[Ação] = AcaoSelecionada,
+			            Condicionantes[Status] = "Recomendação",
+			            ALL(PWA_FLUXO_BID)
+			        ),
+			        0
+			    )
+			
+			// Pendentes = tudo que não é Atendido
+			VAR TotalPendentes = NaoAtendido + AguardandoBID + PendenteGGP + Recomendacao
+			
+			// Verificar se tem condicionante sinalizada no PWA_FLUXO_BID
+			VAR TemCondicionanteResumo = 
+			    IF(
+			        AcaoSelecionada <> "Múltiplas Ações" && NOT ISBLANK(AcaoSelecionada),
+			        CALCULATE(
+			            MAXX(
+			                FILTER(PWA_FLUXO_BID, PWA_FLUXO_BID[AÇÃO] = AcaoSelecionada),
+			                IF(
+			                    OR(
+			                        OR(PWA_FLUXO_BID[ETAPA PROJETOS] = "CONDICIONANTE", PWA_FLUXO_BID[ETAPA ELEGIBILIDADE] = "CONDICIONANTE"),
+			                        OR(
+			                            OR(PWA_FLUXO_BID[ETAPA LICITAÇÃO] = "CONDICIONANTE", PWA_FLUXO_BID[ETAPA NO PARA OS] = "CONDICIONANTE"),
+			                            PWA_FLUXO_BID[ETAPA OBRA] = "CONDICIONANTE"
+			                        )
+			                    ),
+			                    1,
+			                    0
+			                )
+			            ),
+			            ALL(PWA_FLUXO_BID)
+			        ),
+			        0
+			    )
+			
+			// Definir Status Geral
+			VAR StatusGeral = 
+			    SWITCH(
+			        TRUE(),
+			        AcaoSelecionada = "Múltiplas Ações", "MÚLTIPLAS AÇÕES",
+			        ISBLANK(AcaoSelecionada), "NENHUMA AÇÃO",
+			        TemCondicionanteResumo = 0 && TotalCondicionantes = 0, "SEM CONDICIONANTES",
+			        TemCondicionanteResumo = 1 && TotalCondicionantes = 0, "CONDICIONANTE NÃO DETALHADA",
+			        TotalCondicionantes > 0 && TotalPendentes = 0, "TODAS ATENDIDAS",
+			        TotalPendentes > 0, "PENDÊNCIAS NÃO ATENDIDAS",
+			        "INDEFINIDO"
+			    )
+			
+			VAR CorCard = 
+			    SWITCH(
+			        StatusGeral,
+			        "MÚLTIPLAS AÇÕES", "#6c757d",
+			        "NENHUMA AÇÃO", "#6c757d",
+			        "SEM CONDICIONANTES", "#6c757d",
+			        "CONDICIONANTE NÃO DETALHADA", "#FFA500",
+			        "TODAS ATENDIDAS", "#28A745",
+			        "PENDÊNCIAS NÃO ATENDIDAS", "#DC3545",
+			        "#6c757d"
+			    )
+			
+			VAR IconeCard = 
+			    SWITCH(
+			        StatusGeral,
+			        "MÚLTIPLAS AÇÕES", "📊",
+			        "NENHUMA AÇÃO", "❓",
+			        "SEM CONDICIONANTES", "✅",
+			        "CONDICIONANTE NÃO DETALHADA", "⚠️",
+			        "TODAS ATENDIDAS", "✅",
+			        "PENDÊNCIAS NÃO ATENDIDAS", "🕐",
+			        "❓"
+			    )
+			
+			RETURN
+			"<div style='font-family: Arial, sans-serif; width: 300px; height: 120px; background-color: #f8f9fa; padding: 2px; border-radius: 6px; box-sizing: border-box;'>
+			  <div style='background-color: white; border-radius: 4px; padding: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); height: 95px; box-sizing: border-box; display: flex; flex-direction: column;'>
+			    
+			    <!-- Titulo -->
+			    <h4 style='margin: 0 0 2px 0; color: #333; font-size: 12px; font-weight: bold; text-align: center; line-height: 1;'>Condicionantes BID</h4>
+			    
+			    <!-- Status Principal -->
+			    <div style='text-align: center; margin-bottom: 2px;'>
+			      <span style='background-color: " & CorCard & "; color: white; padding: 1px 4px; border-radius: 3px; font-weight: bold; font-size: 11px; display: inline-block; line-height: 1.2;'>
+			        " & IconeCard & " " & StatusGeral & "
+			      </span>
+			    </div>
+			    
+			    <!-- Resumo Quantitativo -->
+			    " & IF(TotalCondicionantes > 0,
+			         "<div style='display: flex; justify-content: space-between; margin-bottom: 2px; font-size: 10px; line-height: 1;'>
+			            <span style='color: #333;'><strong>Tot:</strong> " & TotalCondicionantes & "</span>
+			            <span style='color: #DC3545;'><strong>Pend:</strong> " & TotalPendentes & "</span>
+			            <span style='color: #28A745;'><strong>Atend:</strong> " & Atendido & "</span>
+			          </div>", 
+			         "") & "
+			    
+			    <!-- Detalhamento -->
+			    " & IF(TotalPendentes > 0,
+			         "<div style='border-top: 1px solid #eee; padding-top: 3px; font-size: 11px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;'>
+			            <div style='display: flex; flex-wrap: wrap; gap: 1px; justify-content: center; align-items: center;'>
+			              " & IF(NaoAtendido > 0, "<span style='background-color: #DC3545; color: white; padding: 1px 2px; border-radius: 2px; margin: 0.5px; font-size: 9px; line-height: 1;'>Não atendido: " & NaoAtendido & "</span>", "") & 
+			              IF(AguardandoBID > 0, "<span style='background-color: #41A4FF; color: white; padding: 1px 2px; border-radius: 2px; margin: 0.5px; font-size: 9px; line-height: 1;'>Ag. BID: " & AguardandoBID & "</span>", "") &
+			              IF(PendenteGGP > 0, "<span style='background-color: #E4C206; color: white; padding: 1px 2px; border-radius: 2px; margin: 0.5px; font-size: 9px; line-height: 1;'>Pend. GGP/GRC: " & PendenteGGP & "</span>", "") &
+			              IF(Recomendacao > 0, "<span style='background-color: #9071CE; color: white; padding: 1px 2px; border-radius: 2px; margin: 0.5px; font-size: 9px; line-height: 1;'>Recomendação: " & Recomendacao & "</span>", "") & "
+			            </div>
+			          </div>", 
+			         "<div style='flex-grow: 1;'></div>") & "
+			    
+			  </div>
+			</div>"
+			```
+		lineageTag: c1b67b2e-dd0c-4853-a470-12fbed6fdfcb
+
+	column Ação
+		dataType: string
+		lineageTag: 8fe305fe-46f5-4fb7-adff-043815a3178c
+		summarizeBy: none
+		sourceColumn: Ação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Documento
+		dataType: string
+		lineageTag: 1c7aee9c-b46c-44ff-99c6-1b348c1848ff
+		summarizeBy: none
+		sourceColumn: Documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Coordenação Responsável'
+		dataType: string
+		lineageTag: 59629725-eed2-4305-ade3-2a1b22ed9a71
+		summarizeBy: none
+		sourceColumn: Coordenação Responsável
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Avaliado BID'
+		dataType: string
+		lineageTag: 0bf1252b-dcd6-457e-ad9a-b1421a89c2bb
+		summarizeBy: none
+		sourceColumn: Item Avaliado BID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Etapa Pendente'
+		dataType: string
+		lineageTag: e223bf68-1e2a-4821-ae0b-433b932e31c9
+		summarizeBy: none
+		sourceColumn: Etapa Pendente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prazo da Resposta'
+		dataType: string
+		lineageTag: c918fd78-7fbf-479b-92ae-6e8901a963f7
+		summarizeBy: none
+		sourceColumn: Prazo da Resposta
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 485238a2-7a1e-4ac6-bfe2-ed8f60d1cc5e
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Anotações
+		dataType: string
+		lineageTag: f80e263b-1c07-4f6c-afb8-e7b758d0945f
+		summarizeBy: none
+		sourceColumn: Anotações
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Acesso às Pastas Reposta BID'
+		dataType: string
+		lineageTag: 1ef1cf53-909f-4f82-9b94-885a573a1f48
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Acesso às Pastas Reposta BID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Acesso às Pastas Envio BID'
+		dataType: string
+		lineageTag: d17c3ae8-997b-4591-a5df-15ef9018712a
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Acesso às Pastas Envio BID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Condicionantes = m
+		mode: import
+		queryGroup: 'Fluxo BID'
+		source =
+				let
+				    Fonte = FONTE_FLUXO_BID,
+				    CONDICIONANTES_Sheet = Fonte{[Item="Condicionantes",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(CONDICIONANTES_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Ação", type text}, {"Documento", type text}, {"Coordenação Responsável", type text}, {"Item Avaliado BID", type text}, {"Etapa Pendente", type text}, {"Prazo da Resposta", type text}, {"Status", type text}, {"Anotações", type text}, {"Acesso às Pastas Reposta BID", type text}, {"Acesso às Pastas Envio BID", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

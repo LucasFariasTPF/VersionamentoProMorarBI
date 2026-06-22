@@ -1,0 +1,89 @@
+table MdR_Impactos
+	lineageTag: 038752fa-1971-4c3d-a1e3-598a971ddd82
+
+	column Indicador
+		dataType: string
+		lineageTag: c79a909c-2617-4484-9eef-404e0bdd313f
+		summarizeBy: none
+		sourceColumn: Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unidade
+		dataType: string
+		lineageTag: de224fc0-5f4d-4bd0-be76-8b6af9dff310
+		summarizeBy: none
+		sourceColumn: Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Linha de Base'
+		dataType: double
+		lineageTag: 8570fb3c-973e-4316-b3dd-61fd2bd0a20a
+		summarizeBy: sum
+		sourceColumn: Linha de Base
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Ano Linha de Base'
+		dataType: string
+		lineageTag: 557da1cd-ad9d-4661-acc4-7acd99d76387
+		summarizeBy: none
+		sourceColumn: Ano Linha de Base
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano de Realização Esperada'
+		dataType: string
+		lineageTag: 4ad683b7-7cf8-4717-aebd-413086231943
+		summarizeBy: none
+		sourceColumn: Ano de Realização Esperada
+
+		annotation SummarizationSetBy = Automatic
+
+	column Planejado
+		dataType: double
+		lineageTag: 46053d9d-bda1-4c28-875c-bcc3a753d319
+		summarizeBy: sum
+		sourceColumn: Planejado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Realizado
+		dataType: double
+		lineageTag: 12f48877-48dd-4e91-9b7a-8c43a6f1db57
+		summarizeBy: sum
+		sourceColumn: Realizado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition MdR_Impactos = m
+		mode: import
+		queryGroup: 'Matriz de Resultados'
+		source =
+				let
+				    Fonte = Fonte_MdR,
+				    Data = Fonte{0}[Data],
+				    #"Linhas Superiores Removidas" = Table.Skip(Data,4),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Linhas Superiores Removidas", [PromoteAllScalars=true]),
+				    #"Linhas Inferiores Removidas" = Table.RemoveLastN(#"Cabeçalhos Promovidos",1),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Linhas Inferiores Removidas",{{"Column6", "Type"}}),
+				    #"Preenchido Abaixo" = Table.FillDown(#"Colunas Renomeadas",{"Indicator", "Unit Of Measure"}),
+				    #"Coluna em pivô" = Table.Pivot(#"Preenchido Abaixo", List.Distinct(#"Preenchido Abaixo"[Type]), "Type", "Target", List.Sum),
+				    #"Preenchido Acima" = Table.FillUp(#"Coluna em pivô",{"Baseline Year", "Expected Year Achievement"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Preenchido Acima", each ([Baseline] <> null)),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Linhas Filtradas",{{"Indicator", type text}, {"Unit Of Measure", type text}, {"Baseline Year", type text}, {"Expected Year Achievement", type text}, {"Baseline", type number}, {"P", type number}, {"A", type number}}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Tipo Alterado",{{"P", "Planejado"}, {"A", "Realizado"}, {"Indicator", "Indicador"}, {"Unit Of Measure", "Unidade"}, {"Baseline", "Linha de Base"}, {"Baseline Year", "Ano Linha de Base"}, {"Expected Year Achievement", "Ano de Realização Esperada"}})
+				in
+				    #"Colunas Renomeadas1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

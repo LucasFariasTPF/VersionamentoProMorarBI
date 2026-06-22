@@ -1,0 +1,90 @@
+table Avanço_Produtividade_Urbanização
+	lineageTag: 795f5e6d-60a6-4578-ac7b-8f3ce4d5a1b1
+
+	column Ação
+		dataType: string
+		lineageTag: 46212cd4-2d4b-4718-9096-7223f3ed7c9f
+		summarizeBy: none
+		sourceColumn: Ação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: 8022a860-e426-4537-af9e-4a2feecdabb2
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sistema
+		dataType: string
+		lineageTag: 8ee62557-042a-4311-8e63-1b448783ad4d
+		summarizeBy: none
+		sourceColumn: Sistema
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: string
+		lineageTag: 2fb935d0-4825-4d21-b3a0-8a7bf1388e82
+		summarizeBy: none
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: string
+		lineageTag: 67311710-1ead-4e5b-8677-15c64f617e1b
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Executado
+		dataType: double
+		lineageTag: 1590d781-df77-4c1b-8525-82db561bda77
+		summarizeBy: sum
+		sourceColumn: Executado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Produtividade (dias úteis)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e9dc563-7882-497e-a36b-ba570755572f
+		summarizeBy: sum
+		sourceColumn: Produtividade (dias úteis)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Produtividade (unidade/dia)'
+		dataType: double
+		lineageTag: 2c613a88-35cd-4fbe-ad6f-d2083cbed43c
+		summarizeBy: sum
+		sourceColumn: Produtividade (unidade/dia)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Avanço_Produtividade_Urbanização = m
+		mode: import
+		queryGroup: 'Avanço Físico das Obras'
+		source =
+				let
+				    Fonte = Fonte_Avanços,
+				    Content = Fonte{0}[Content],
+				    #"Pasta de Trabalho Importada do Excel" = Excel.Workbook(Content),
+				    Produtividade_Sheet = #"Pasta de Trabalho Importada do Excel"{[Item="Produtividade",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Produtividade_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Executado", type number}, {"Produtividade (dias úteis)", Int64.Type}, {"Produtividade (unidade/dia)", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

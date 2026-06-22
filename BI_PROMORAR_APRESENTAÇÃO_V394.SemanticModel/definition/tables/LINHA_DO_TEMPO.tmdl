@@ -1,0 +1,367 @@
+table LINHA_DO_TEMPO
+	lineageTag: b1e2f135-7682-49af-a579-71253ddba0f4
+
+	measure Min_ID = MIN(LINHA_DO_TEMPO[valor_teste_]) - 1
+		lineageTag: 0281dd8f-4861-4c96-bcba-d0a433bb660e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Max_ID = MAX(LINHA_DO_TEMPO[valor_teste_]) + 1
+		lineageTag: b930ebff-8648-424a-a7d8-b375b38d0005
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Contagem Ações (Medida)' = ```
+			
+			
+			VAR Ano = SELECTEDVALUE(Calendario_LINHA_DO_TEMPO[Ano])
+			VAR Mes = SELECTEDVALUE(CadastroMes_Calendario_LINHA_DO_TEMPO[NomeMes])
+			VAR SemanaMes = SELECTEDVALUE(CadastroSemana_Calendario_LINHA_DO_TEMPO[Semana texto])
+			
+			RETURN
+			CALCULATE(
+			    COUNT(LINHA_DO_TEMPO[Ação]),
+			    Calendario_LINHA_DO_TEMPO[Ano] = Ano, 
+			    CadastroMes_Calendario_LINHA_DO_TEMPO[NomeMes] = Mes, 
+			    CadastroSemana_Calendario_LINHA_DO_TEMPO[Semana texto] = SemanaMes
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 676c88ad-01f1-418b-9ee1-90a46dc78dbd
+
+	column Ação
+		dataType: string
+		lineageTag: 6f6bf035-94f2-434b-b94a-f20ec27e179a
+		summarizeBy: none
+		sourceColumn: Ação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tarefa
+		dataType: string
+		lineageTag: df363a0e-c397-448d-b3cc-51225609651f
+		summarizeBy: none
+		sourceColumn: Tarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataMinFiltro
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 877533cb-4a62-4d92-908d-6f74adafb666
+		summarizeBy: none
+		sourceColumn: DataMinFiltro
+
+		variation Variation
+			isDefault
+			relationship: a0f2d0d8-54f0-4f88-bc61-0d5acf8236cb
+			defaultHierarchy: LocalDateTable_5e538c7f-9d97-4d91-a05f-6b7658d09159.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DataInicio
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f7c3b766-0019-4313-b0ce-0097b16c37bc
+		summarizeBy: none
+		sourceColumn: DataInicio
+
+		variation Variation
+			isDefault
+			relationship: d58dcc41-eea2-492c-a469-75f4b1e49553
+			defaultHierarchy: LocalDateTable_1294cf98-61d0-4b45-b3ee-4e980b8b43cc.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DataTermino
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ebf384cf-7537-434c-8380-3841e5b90498
+		summarizeBy: none
+		sourceColumn: DataTermino
+
+		variation Variation
+			isDefault
+			relationship: 4d61fb07-5850-4fbb-a747-c3ba0f7ef49a
+			defaultHierarchy: LocalDateTable_821ab51e-7f80-4772-a900-e11f5c8b47c5.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column valor_teste_
+		dataType: double
+		lineageTag: 4b7ab8e9-728a-4147-addb-45304f0d45a1
+		summarizeBy: sum
+		sourceColumn: valor_teste_
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valor_teste
+		dataType: double
+		lineageTag: e8e4ac28-e7a8-4698-8b9f-40a518aca1e2
+		summarizeBy: sum
+		sourceColumn: valor_teste
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 968583d4-8b2f-4bac-80ca-91be3a75bac4
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Semana do Mês'
+		dataType: double
+		lineageTag: 0ca2a12c-17c2-40f8-a69b-6eef0aef9faa
+		summarizeBy: sum
+		sourceColumn: Semana do Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Personalizar
+		dataType: string
+		lineageTag: 18ff0780-f77e-43c0-b24f-acefc1cd2a5b
+		summarizeBy: none
+		sourceColumn: Personalizar
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Y' = LINHA_DO_TEMPO[valor_teste_]*5
+		lineageTag: f1fdf1bd-414b-43d0-9654-76cb264192fb
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Ano-Mês-Semana = ```
+			
+			LINHA_DO_TEMPO[Ano] & "-" & 
+			FORMAT(LINHA_DO_TEMPO[Mês], "00") & "-" & 
+			"S" & LINHA_DO_TEMPO[Semana do Mês]
+			```
+		lineageTag: 7ed1aa4e-2ecd-4ae1-8828-98d4d98296f9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês = MONTH(LINHA_DO_TEMPO[Data])
+		formatString: 0
+		lineageTag: 06b98979-9b74-40eb-bfa2-7d3bbaaaa9b6
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano = YEAR(LINHA_DO_TEMPO[Data])
+		formatString: 0
+		lineageTag: f8a0ac56-699a-4950-9b5b-363d193dd574
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tarefa em Maiúsculo' = UPPER(LINHA_DO_TEMPO[Tarefa])
+		lineageTag: 5c0a958c-5d4c-47d4-871f-ce1228d87ced
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tarefa Padrão' =
+			
+			
+			SWITCH(
+			    TRUE(),
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "ELABORAÇÃO DAS SONDAGENS"), "Elaboração das Sondagens",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "EXECUÇÃO DA OBRA"), "Execução da Obra",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "POSSE DO TERRENO"), "Posse do Terreno",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "ESTUDOS PRELIMINARES"), "Estudos Preliminares",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "PRAZO DE RECURSO"), "Prazo de Recurso",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "NARRATIVA DE RISCOS"), "Narrativa de Riscos",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "PGRCC"), "PGRCC",
+			    AND(CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "APROVAÇÃO BID"), CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "NO PARA OS")),  "Aprovação BID - NO para OS",
+			    AND(CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "DECLARAÇÃO DE UTILIDADE"), CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "DUP")), "Declaração de Utilidade Pública - DUP",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "CADASTRO SOCIOECONÔMICO"), "Cadastro Socioeconômico",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "RECEBIMENTO DE PROPOSTAS"), "Recebimento de Propostas",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "ORÇAMENTO"), "Orçamento",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "PLANO DE EXECUÇÃO DE OBRA"), "PLANO DE EXECUÇÃO DE OBRA",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "PLANO URBANÍSTICO BÁSICO"), "Plano Urbanístico Básico",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "RELATÓRIO DE CONSULTA PÚBLICA"), "Relatório de Consulta Pública",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "CONSULTA PÚBLICA"), "Consulta Pública",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "APROVAÇÃO BID - DOCUMENTOS ELEGIBILIDADE"), "Aprovação BID - Documentos Elegibilidade",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "ESPECIFICAÇÕES TÉCNICAS"), "Especificações Técnicas",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "NT PER"), "NT PER",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "NEGOCIAÇÕES PARA REASSENTAMENTO"), "Negociações para Reassentamento",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "APROVAÇÃO DE CPF"), "Aprovação de CPF",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "PGAS E AIAS"), "PGAS e AIAS",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "APROVAÇÃO BID - PER"), "Aprovação BID - PER",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "TERMO DE REFERÊNCIA"), "Termo de Referência",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "AUTORIZAÇÃO DE SUPRESSÃO VEGETAL"), "Autorização de Supressão Vegetal ",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "ANÁLISE DAS PROPOSTAS"), "Análise das Propostas",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "PERFIL DE PROJETO"), "Perfil de Projeto",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "PER"), "PER",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "CONTRATO"), "Contrato",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "APROVAÇÃO BID CQP"), "Aprovação BID CQP",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "APROVAÇÃO NA PGM"), "Aprovação na PGM",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "ESTIMATIVA DE CUSTOS"), "Estimativa de Custos",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "PLANO DE PROSPECÇÃO"), "Plano de Prospecção",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "APROVAÇÃO BID - PGAS E AIAS"), "Aprovação BID - PGAS e AIAS",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "RELATÓRIO DE JULGAMENTO"), "Relatório de Julgamento",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "LICENÇA PRÉVIA AMBIENTAL"), "Licença Prévia Ambiental",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "ELABORAÇÃO DO EDITAL DE LICITAÇÃO"), "Elaboração do Edital de Licitação",
+			    AND(CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "RISCO COMPROVADO NO MODELO HIDROLÓGICO"),CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "APROVAÇÃO BID")), "Aprovação BID - Risco Comprovado no Modelo Hidrológico",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "RISCO COMPROVADO NO MODELO HIDROLÓGICO"), "Risco Comprovado no Modelo Hidrológico",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "VISTORIAS E LAUDOS DE REASSENTAMENTO"), "Vistorias e Laudos de Reassentamento",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "CATEGORIZAÇÃO AMBIENTAL"), "Categorização Ambiental",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "RELATÓRIO TÉCNICO AMBIENTAL - RTA"), "Relatório Técnico Ambiental - RTA",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "ADJUDICAÇÃO E HOMOLOGAÇÃO"), "Adjudicação e Homologação",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "AUTORIZAÇÃO AMBIENTAL"), "Autorização Ambiental",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "ENVIO DO PACOTE DE LICITAÇÃO PROMORAR/GAB"), "Envio do Pacote de Licitação ProMorar/GAB",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "ANÁLISE E VALIDAÇÃO DO PROJETO PELO CQP"), "Análise e Validação do Projeto pelo CQP",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "PACOTE DE PROJETOS PARA OBRA"), "Pacote de Projetos para Obra",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "PUBLICAÇÃO DO EDITAL DE LICITAÇÃO"), "Publicação do Edital de Licitação",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "PACOTE DE PROJETOS PARA LICITAÇÃO"), "Pacote de Projetos para Licitação",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "PLANO URBANÍSTICO CONCEITUAL"), "Plano Urbanístico Conceitual ",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "FICHA SÍNTESE"), "Ficha Síntese",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "TERMO DE DESIGNAÇÃO DE GESTOR E FISCAL"), "Termo de Designação de Gestor e Fiscal",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "EMISSÃO DA OS"), "Emissão da OS",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "PACOTE DE DOCUMENTOS DE ELEGIBILIDADE"), "Pacote de Documentos de Elegibilidade",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "PACOTE DE PROJETOS DE ELEGIBILIDADE"), "Pacote de Projetos de Elegibilidade",
+			    CONTAINSSTRING(LINHA_DO_TEMPO[Tarefa em Maiúsculo], "PLANO URBANÍSTICO EXECUTIVO"), "Plano Urbanístico Executivo",
+			    ""
+			)
+		lineageTag: 61daef92-db60-4557-ab4f-36007dc9e10b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Coordenação =
+			
+			
+			LOOKUPVALUE(PWA_ELEGIBILIDADE_TAREFAS[Responsavel (Coordenação)],PWA_ELEGIBILIDADE_TAREFAS[NomedoProjeto_Tratado], LINHA_DO_TEMPO[Ação], PWA_ELEGIBILIDADE_TAREFAS[NomedeTarefaPai_novo], LINHA_DO_TEMPO[Etapa], PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa], LINHA_DO_TEMPO[Tarefa])
+		lineageTag: c4a6e574-5905-461e-875a-8b3c7c921704
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Etapa
+		dataType: string
+		lineageTag: 40a2835b-8b09-426b-a21a-ba62eaf645e0
+		summarizeBy: none
+		sourceColumn: Etapa
+
+		annotation SummarizationSetBy = Automatic
+
+	column IddeTarefa
+		dataType: string
+		lineageTag: bae2ede1-9175-4724-9394-f94e920e7785
+		summarizeBy: none
+		sourceColumn: IddeTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano Calendario'
+		dataType: double
+		lineageTag: 02005a85-b27e-46fa-a1cd-90397d6f8c7a
+		summarizeBy: sum
+		sourceColumn: Ano Calendario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Mês Calendario'
+		dataType: double
+		lineageTag: d0743cb7-0690-42e9-93cf-434e7a7cf39e
+		summarizeBy: sum
+		sourceColumn: Mês Calendario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Semana do Ano'
+		dataType: double
+		lineageTag: 88080049-6530-4504-a441-4632ee28dbdd
+		summarizeBy: sum
+		sourceColumn: Semana do Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Intervalo semana ano'
+		dataType: string
+		lineageTag: 6bc85521-ffca-419c-8429-37515776db10
+		summarizeBy: none
+		sourceColumn: Intervalo semana ano
+
+		annotation SummarizationSetBy = Automatic
+
+	partition LINHA_DO_TEMPO = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+		source = ```
+				let
+				    Fonte = PWA_ELEGIBILIDADE_TAREFAS,
+				    //#"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"IddeProjeto", "IddeTarefaPai", "IddeTarefa", "NomedoProjeto_Tratado", "NomedeTarefaPai_novo", "NomedaTarefa", "DatadeIníciodaTarefa", "DatadeTérminodaTarefa", "DatadeTérminoRealdaTarefa"}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"IddeTarefa", "NomedoProjeto_Tratado", "NomedeTarefaPai_novo", "NomedaTarefa", "DatadeIníciodaTarefa", "DatadeTérminodaTarefa", "DatadeTérminoRealdaTarefa"}),
+				    //#"Linhas Filtradas" = Table.SelectRows(#"Outras Colunas Removidas", each ([DatadeTérminoRealdaTarefa] = null)),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Outras Colunas Removidas", each (true)),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Linhas Filtradas",{"DatadeTérminoRealdaTarefa"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas1",{{"NomedoProjeto_Tratado", "Ação"}, {"NomedaTarefa", "Tarefa"}, {"DatadeIníciodaTarefa", "DataInicio"}, {"DatadeTérminodaTarefa", "DataTermino"}, {"NomedeTarefaPai_novo", "Etapa"}}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Colunas Renomeadas", {"Ação"}, PWA_PROJETOS_ELEGIBILIDADE, {"Ação"}, "PWA_PROJETOS_ELEGIBILIDADE", JoinKind.LeftOuter),
+				    #"PWA_PROJETOS_ELEGIBILIDADE Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "PWA_PROJETOS_ELEGIBILIDADE", {"Índice"}, {"Índice"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"PWA_PROJETOS_ELEGIBILIDADE Expandido",{{"Índice", "valor_teste"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas1",{{"valor_teste", type number}}),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Tipo Alterado", "Valor eixo y", each Number.Mod([valor_teste],2) + 1),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada1",{{"Valor eixo y", type number}}),
+				    #"Colunas Renomeadas10" = Table.RenameColumns(#"Tipo Alterado1",{{"valor_teste", "valor_teste_"}}),
+				    #"Colunas Renomeadas01" = Table.RenameColumns(#"Colunas Renomeadas10",{{"Valor eixo y", "valor_teste"}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Colunas Renomeadas01", "Data", each List.Dates([DataInicio], Duration.Days([DataTermino] - [DataInicio]) + 1, #duration(1, 0, 0, 0))),
+				    #"Data Expandido" = Table.ExpandListColumn(#"Personalização Adicionada", "Data"),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Data Expandido",{{"Data", type date}}),
+				    min_data = List.Min(#"Tipo Alterado2"[Data]),
+				
+				    #"Linhas Filtradas - Hoje até 6 meses" =
+				        #"Tipo Alterado2",
+				        //Table.SelectRows(#"Tipo Alterado2", each [Data] >= DataHoje and [Data] <= Date.AddMonths(DataHoje,6)),
+				        //Table.SelectRows(#"Tipo Alterado2", each [Data] >= min_data and [Data] <= Date.AddMonths(DataHoje,6)),
+				        
+				    #"Personalização Adicionada3" = Table.AddColumn(#"Linhas Filtradas - Hoje até 6 meses", "Semana do Mês", each Date.WeekOfMonth([Data])),
+				    #"Personalização Adicionada4" = Table.AddColumn(#"Personalização Adicionada3", "CONCAT", each Number.ToText(Date.Year([Data])) & "-" & Number.ToText(Date.Month([Data])) & "-" & Number.ToText([Semana do Mês])),
+				    #"Personalização Adicionada5" = Table.AddColumn(#"Personalização Adicionada4", "Ano Calendario", each Date.Year([Data])),
+				    #"Personalização Adicionada6" = Table.AddColumn(#"Personalização Adicionada5", "Mês Calendario", each Date.Month([Data])),
+				    #"Personalização Adicionada7" = Table.AddColumn(#"Personalização Adicionada6", "Semana do Ano", each Date.WeekOfYear([Data])),
+				    #"Tipo Alterado5" = Table.TransformColumnTypes(#"Personalização Adicionada7",{{"Ano Calendario", Int64.Type}, {"Mês Calendario", Int64.Type}, {"Semana do Ano", Int64.Type}}),
+				    #"Personalização Adicionada8" = Table.AddColumn(#"Tipo Alterado5", "Intervalo semana ano", each Date.ToText(Date.StartOfWeek([Data], Day.Monday), "dd/MM/yyyy") & " - " & Date.ToText(Date.EndOfWeek([Data], Day.Monday), "dd/MM/yyyy")),
+				    #"Tipo Alterado4" = Table.TransformColumnTypes(#"Personalização Adicionada8",{{"Semana do Mês", Int64.Type}, {"CONCAT", type text}, {"Intervalo semana ano", type text}}),
+				    #"Duplicatas Removidas1" = Table.Distinct(#"Tipo Alterado4", {"Ação", "Etapa", "Tarefa", "CONCAT"}),
+				    #"Linhas Agrupadas" = Table.Group(#"Duplicatas Removidas1", {"Ação", "Etapa", "Tarefa", "IddeTarefa"}, {{"DataMinFiltro", each List.Min([Data]), type nullable date}, {"Linhas", each _, type table [Ação=nullable text, Tarefa=nullable text, Etapa=nullable text, DataInicio=nullable date, DataTermino=nullable date, valor_teste_=nullable number, valor_teste=nullable number, Data=nullable date, Semana do Mês=nullable number, CONCAT=text, Ano Calendario=nullable number, Mês Calendario=nullable number, Semana do Ano=nullable number, Intervalo semana ano=nullable text]}}),
+				    #"Linhas Expandido" = Table.ExpandTableColumn(#"Linhas Agrupadas", "Linhas", {"DataInicio", "DataTermino", "valor_teste_", "valor_teste", "Data", "Semana do Mês", "CONCAT", "Ano Calendario", "Mês Calendario", "Semana do Ano", "Intervalo semana ano"}, {"DataInicio", "DataTermino", "valor_teste_", "valor_teste", "Data", "Semana do Mês", "CONCAT", "Ano Calendario", "Mês Calendario", "Semana do Ano", "Intervalo semana ano"}),
+				    #"Personalização Adicionada2" = Table.AddColumn(#"Linhas Expandido", "Personalizar", each if [DataMinFiltro] = [Data] then [Ação] else null),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Personalização Adicionada2",{{"Personalizar", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado3",{"CONCAT"})
+				in
+				    #"Colunas Removidas"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

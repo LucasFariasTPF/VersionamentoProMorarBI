@@ -1,0 +1,52 @@
+table Vinculo_ChecklistFacil
+	lineageTag: d31a7350-fdaa-47e7-82b4-187cc46f0f84
+
+	column Id
+		dataType: int64
+		formatString: 0
+		lineageTag: 394151b0-0686-48db-aa7a-c021d48edd8c
+		summarizeBy: count
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Id_Contrato
+		dataType: int64
+		formatString: 0
+		lineageTag: 043b6f6c-306a-49fb-b511-f9107232f58a
+		summarizeBy: none
+		sourceColumn: Id_Contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_Unidade
+		dataType: string
+		lineageTag: 062aa9b7-9a25-4695-8b9f-a9f3ffbac74a
+		summarizeBy: none
+		sourceColumn: Nome_Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Id_Unidade
+		dataType: string
+		lineageTag: ed1decb5-c1e0-48d6-8450-201d91bacca7
+		summarizeBy: none
+		sourceColumn: Id_Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Vinculo_ChecklistFacil = m
+		mode: import
+		queryGroup: CHECKLIST
+		source =
+				let
+				    Fonte = DB_PLUG,
+				    dbo_Vinculo_ChecklistFacil = Fonte{[Schema="dbo",Item="Vinculo_ChecklistFacil"]}[Data],
+				    #"Consulta Acrescentada" = Table.Combine({dbo_Vinculo_ChecklistFacil, ADD_VINCULO})
+				in
+				    #"Consulta Acrescentada"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

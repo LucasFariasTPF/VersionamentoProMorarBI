@@ -1,0 +1,97 @@
+table RDO_Obras
+	lineageTag: 3cb19e11-07bb-4b36-b85f-c99508942050
+
+	column ID_da_Obra
+		dataType: string
+		lineageTag: e96b7345-1046-411a-9d36-2907d5b50eb9
+		summarizeBy: none
+		sourceColumn: ID_da_Obra
+
+		annotation SummarizationSetBy = Automatic
+
+	column Num_Contrato
+		dataType: string
+		lineageTag: 52c97ad4-771c-4f88-84a5-c4c591f856db
+		summarizeBy: none
+		sourceColumn: Num_Contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_da_Obra
+		dataType: string
+		lineageTag: 09454dfa-0591-4c59-8f27-7b4ac4969770
+		summarizeBy: none
+		sourceColumn: Nome_da_Obra
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_Obra
+		dataType: string
+		lineageTag: 4be5b705-a49c-471d-a6d2-42c92f75ae57
+		summarizeBy: none
+		sourceColumn: Status_Obra
+
+		annotation SummarizationSetBy = Automatic
+
+	column Token_Instancia
+		dataType: string
+		lineageTag: 5acf9316-caa9-43cc-b268-9b3f700b4ea2
+		summarizeBy: none
+		sourceColumn: Token_Instancia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Criacao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3edc0bc9-eaaa-4f33-8dec-2b93cb1427cd
+		summarizeBy: none
+		sourceColumn: Data_Criacao
+
+		variation Variation
+			isDefault
+			relationship: 6ca7718f-5c99-42e7-9272-87a3d125e410
+			defaultHierarchy: LocalDateTable_6bfe216a-9fc4-4289-9ec4-7bfcffc93681.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Ultima_Atualizacao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 93ef27b5-df60-407f-8c8f-1c8875cca08f
+		summarizeBy: none
+		sourceColumn: Data_Ultima_Atualizacao
+
+		variation Variation
+			isDefault
+			relationship: 0ba4515f-20ec-4f03-88d5-4364db762077
+			defaultHierarchy: LocalDateTable_1b3f7552-5be4-43cc-ad3b-fed067bd005c.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gestao_de_licencas.Situacao'
+		dataType: string
+		lineageTag: 067c30f1-db73-484a-b0c5-57e1e7a17b4a
+		summarizeBy: none
+		sourceColumn: Gestao_de_licencas.Situacao
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RDO_Obras = m
+		mode: import
+		queryGroup: 'RDO''s'
+		source =
+				let
+				    Fonte = DB_PLUG,
+				    dbo_RDO_Obras = Fonte{[Schema="dbo",Item="RDO_Obras"]}[Data],
+				    #"Consultas Mescladas" = Table.NestedJoin(dbo_RDO_Obras, {"Nome_da_Obra"}, Gestao_de_licencas, {"Nome Ajustado"}, "Gestao_de_licencas", JoinKind.LeftOuter),
+				    #"Gestao_de_licencas Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "Gestao_de_licencas", {"Situacao"}, {"Gestao_de_licencas.Situacao"}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Gestao_de_licencas Expandido","0301.4012","0301.4012/2025",Replacer.ReplaceText,{"Num_Contrato"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído","nº ","",Replacer.ReplaceText,{"Num_Contrato"})
+				in
+				    #"Valor Substituído1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,375 @@
+table SESAN
+	lineageTag: f4e3c6ba-9993-4934-8b67-c0a359735821
+
+	column RowNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 66db500f-141e-4a5a-b973-74204d6308f9
+		summarizeBy: sum
+		sourceColumn: RowNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Demanda
+		dataType: string
+		lineageTag: 3699f2ce-f7c1-4822-85fb-b694473b0875
+		summarizeBy: none
+		sourceColumn: Demanda
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comunidade
+		dataType: string
+		lineageTag: 7bd0ce44-17b3-4db8-ace7-261218a8ea36
+		summarizeBy: none
+		sourceColumn: Comunidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Demanda ProMorar'
+		dataType: string
+		lineageTag: a33fa730-1815-4f29-a39e-f3dbe7e35357
+		summarizeBy: none
+		sourceColumn: Demanda ProMorar
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Revisão corrente'
+		dataType: string
+		lineageTag: 90478034-19a0-4645-aecb-8fdbacd12197
+		summarizeBy: none
+		sourceColumn: Revisão corrente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Última atualização'
+		dataType: string
+		lineageTag: 48fdcd33-03c3-47d5-a4fb-f31e2002cad7
+		summarizeBy: none
+		sourceColumn: Última atualização
+
+		annotation SummarizationSetBy = Automatic
+
+	column Responsável
+		dataType: string
+		lineageTag: 92a36e43-cb26-40e0-989f-3b4862ebd1cc
+		summarizeBy: none
+		sourceColumn: Responsável
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: d70f6f54-5140-40bc-a77f-33e686acd1a2
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prazo Pactuado (Entrega)'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: cf0d02e9-d0fc-4abb-bfcc-850860884b95
+		summarizeBy: none
+		sourceColumn: Prazo Pactuado (Entrega)
+
+		variation Variation
+			isDefault
+			relationship: f9baea37-9d10-4a7e-801c-cb5401f9291d
+			defaultHierarchy: LocalDateTable_7a9c310d-d2dd-444c-a843-4fc318d7ee92.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Prazo Repactuado (última repactuação)'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 70deb4a3-c599-4adb-8942-7c00f75abb19
+		summarizeBy: none
+		sourceColumn: Prazo Repactuado (última repactuação)
+
+		variation Variation
+			isDefault
+			relationship: 9bd74002-aac5-4bd6-898c-c51cd04be566
+			defaultHierarchy: LocalDateTable_5cce21a5-faa5-411d-92ff-844eb08e831e.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Data de entrega'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 892609c1-4b8f-4837-98cd-7f6572ced799
+		summarizeBy: none
+		sourceColumn: Data de entrega
+
+		variation Variation
+			isDefault
+			relationship: 5ef913a0-7d1d-4e9a-a881-c37236fbee69
+			defaultHierarchy: LocalDateTable_92972d72-09a7-40b2-a979-493c54d4eca2.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Prazo p/ devolutiva'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 6036dce8-1b86-41b4-a4cc-43a9734790e6
+		summarizeBy: none
+		sourceColumn: Prazo p/ devolutiva
+
+		variation Variation
+			isDefault
+			relationship: fd3e9b5e-8f73-4622-a5dc-684cc98a8de2
+			defaultHierarchy: LocalDateTable_98de1486-fab3-4d53-86ac-796f0325b486.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Prazo repactuado p/ devolutiva (última repactuaçã)'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 4cee520f-168a-40c4-857a-7f04253adb00
+		summarizeBy: none
+		sourceColumn: Prazo repactuado p/ devolutiva (última repactuaçã)
+
+		variation Variation
+			isDefault
+			relationship: 819b41a4-b156-43b7-93e9-495ff1b23672
+			defaultHierarchy: LocalDateTable_219e7c10-8e45-497c-ab0e-381d335943f1.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Data de devolutiva'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c9964601-0f3b-4b07-b61f-711cb6d05089
+		summarizeBy: none
+		sourceColumn: Data de devolutiva
+
+		variation Variation
+			isDefault
+			relationship: 5cbc9ad9-33e5-4cc2-9265-a0a1f6938600
+			defaultHierarchy: LocalDateTable_e1b9cab9-80aa-4823-9886-ad19489a9b22.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Nível
+		dataType: string
+		lineageTag: 4b4056cf-eeac-446d-8fc4-a63114bb5a43
+		summarizeBy: none
+		sourceColumn: Nível
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pai
+		dataType: string
+		lineageTag: 22498a43-9518-4dcf-9dd5-df16c4e5dc01
+		summarizeBy: none
+		sourceColumn: Pai
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modificado
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b5cd8a20-e9c4-41bf-859c-a2778166f70c
+		summarizeBy: none
+		sourceColumn: Modificado
+
+		variation Variation
+			isDefault
+			relationship: 4f22cc07-fc7e-4c14-b3e6-2fd54b97f985
+			defaultHierarchy: LocalDateTable_f4ec5b93-8fa6-4b09-b1b6-6c51d2d1d6e0.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Fase
+		dataType: string
+		lineageTag: 3cfcd7c7-ebd0-4301-b20f-f7b5b4f86b92
+		summarizeBy: none
+		sourceColumn: Fase
+
+		annotation SummarizationSetBy = Automatic
+
+	column Obra
+		dataType: string
+		lineageTag: 19ed42cd-ab21-4fb5-a84d-46f7b36ba99d
+		summarizeBy: none
+		sourceColumn: Obra
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Entrega' = ```
+			
+			VAR PrazoFinal =
+			    COALESCE(
+			        SESAN[Prazo Repactuado (última repactuação)],
+			        SESAN[Prazo Pactuado (Entrega)]
+			    )
+			VAR StatusAtual = SESAN[Status]
+			VAR Hoje = TODAY()
+			VAR FimSemana = Hoje + (7 - WEEKDAY(Hoje, 2))
+			RETURN
+			IF(
+			    StatusAtual = "Aguardando devolutiva",
+			    BLANK(),
+			    SWITCH(
+			        TRUE(),
+			        
+			        StatusAtual = "Finalizado", "Entregas finalizadas",
+			
+			        PrazoFinal = Hoje, "Entregas para hoje",
+			        PrazoFinal > Hoje && PrazoFinal <= FimSemana, "Entregas da semana",
+			        PrazoFinal < Hoje, "Entregas em atraso",
+			
+			        "Demais entregas"
+			    )
+			)
+			
+			
+			```
+		lineageTag: 8f790d39-0994-4489-bf3f-24a95e94a5b7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Devolutiva' = ```
+			
+			VAR StatusAtual = SESAN[Status]
+			
+			VAR PrazoFinal =
+			    COALESCE(
+			        SESAN[Prazo repactuado p/ devolutiva (última repactuaçã)],
+			        SESAN[Prazo p/ devolutiva]
+			    )
+			
+			VAR DataDevolutiva = SESAN[Data de devolutiva]
+			
+			VAR Hoje = TODAY()
+			
+			VAR FimSemana = Hoje + (7 - WEEKDAY(Hoje, 2))   -- Domingo da semana atual
+			
+			RETURN
+			IF(
+			    StatusAtual <> "Aguardando devolutiva",
+			    BLANK(),
+			    SWITCH(
+			        TRUE(),
+			
+			        -- 1) Se a devolutiva foi entregue dentro do prazo
+			        NOT ISBLANK(DataDevolutiva) && DataDevolutiva <= PrazoFinal,
+			            "Entregue",
+			
+			        -- 2) Se ainda não foi entregue, classificar pelos prazos
+			        PrazoFinal = Hoje,
+			            "Devolutiva para hoje",
+			
+			        PrazoFinal > Hoje && PrazoFinal <= FimSemana,
+			            "Devolutivas da semana",
+			
+			        PrazoFinal < Hoje,
+			            "Devolutivas em atraso",
+			
+			        -- Caso não exista data pactuada nem repactuada
+			        "Demais devolutivas"
+			    )
+			)
+			
+			
+			```
+		lineageTag: 225dbf9b-53df-40ea-8089-26351c84f639
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prazo Final' = ```
+			
+			VAR Repact = SESAN[Prazo Repactuado (última repactuação)]
+			VAR Pact = SESAN[Prazo Pactuado (Entrega)]
+			RETURN
+			MAX( Repact, Pact )
+			
+			
+			```
+		formatString: Short Date
+		lineageTag: a620506f-efdb-41f4-b660-41c39209d7da
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 73eaf768-bafc-4129-bb8c-5781c7b2f9cb
+			defaultHierarchy: LocalDateTable_41958d48-e81f-408d-a12c-5dd256277eae.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nº Linha'
+		dataType: string
+		lineageTag: dde4e3a2-a863-4384-8f1a-742652da5330
+		summarizeBy: none
+		sourceColumn: Nº Linha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID da linha'
+		dataType: string
+		lineageTag: 3d13048f-11aa-4b7a-9767-872d647f7d31
+		summarizeBy: none
+		sourceColumn: ID da linha
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SESAN = m
+		mode: import
+		source =
+				let
+				    Fonte = Smartsheet.Tables(),
+				    #"1730739516532612" = Fonte{[Key = "1730739516532612"]}[Data],
+				    #"1082777975187332" = #"1730739516532612"{[Key = "1082777975187332"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"1082777975187332", {{"Name", type text}}),
+				    #"Linhas Classificadas" = Table.Sort(#"Tipo Alterado", {{"Name", Order.Ascending}}),
+				    #"Última Linhas Mantidas" = Table.LastN(#"Linhas Classificadas", 1),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Última Linhas Mantidas", {"Key"}),
+				
+				    // Corrigido: vírgula adicionada e referência à variável correta
+				    Data = #"Colunas Removidas"{0}[Data],
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(Data, {
+				        {"Prazo Pactuado (Entrega)", type date},
+				        {"Prazo Repactuado (última repactuação)", type date},
+				        {"Data de entrega", type date},
+				        {"Prazo p/ devolutiva", type date},
+				        {"Prazo repactuado p/ devolutiva (última repactuaçã)", type date},
+				        {"Data de devolutiva", type date}
+				    }),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado1", each [Demanda] <> null and [Demanda] <> ""),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Linhas Filtradas", "Fase", each if Text.Contains([Demanda], "Conceitual") then "Conceitual" else if Text.Contains([Demanda], "Executivo") then "Executivo" else if Text.Contains([Demanda], "Básico") then "Básico" else null),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Coluna Condicional Adicionada", {{"Modificado", type datetime}}),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Tipo Alterado2", {
+				        {"Modificado", type date},
+				        {"Fase", type text},
+				        {"RowNumber", Int64.Type}
+				    }),
+				
+				    #"Coluna Condicional Adicionada1" = Table.AddColumn(#"Tipo Alterado3", "Obra", each if [Nível] = 0 then [Demanda] else null),
+				    #"Preenchido Abaixo" = Table.FillDown(#"Coluna Condicional Adicionada1", {"Obra"}),
+				    #"Erros Substituídos" = Table.ReplaceErrorValues(#"Preenchido Abaixo", {{"Prazo Pactuado (Entrega)", null}}),
+				    #"Erros Substituídos1" = Table.ReplaceErrorValues(#"Erros Substituídos", {{"Prazo Repactuado (última repactuação)", null}}),
+				    #"Erros Substituídos2" = Table.ReplaceErrorValues(#"Erros Substituídos1", {{"Prazo p/ devolutiva", null}}),
+				    #"Erros Substituídos3" = Table.ReplaceErrorValues(#"Erros Substituídos2", {{"Prazo repactuado p/ devolutiva (última repactuaçã)", null}})
+				in
+				    #"Erros Substituídos3"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

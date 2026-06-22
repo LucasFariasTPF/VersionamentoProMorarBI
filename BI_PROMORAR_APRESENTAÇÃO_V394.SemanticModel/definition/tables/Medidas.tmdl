@@ -1,0 +1,135 @@
+table Medidas
+	lineageTag: 58d36dab-0673-4dad-905e-7d8da28f0b54
+
+	measure Medido_acumulado = if (max(BD_WBSBM[ValorMedido_WBS]) = 0, BLANK(), CALCULATE(SUM(BD_WBSBM[ValorMedido_WBS]), filter (all('dimdate'),  'dimdate'[Date] <= max(BD_WBSBM[DataTermino]))))
+		lineageTag: fc27502a-4e84-4436-9af4-30e9b5fad211
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Grau_NãoConformidade = ```
+			
+			IF(
+			    ISBLANK([Total_Itens_NãoConformes]) || ISBLANK([TotaldeItensAvaliados]) || [TotaldeItensAvaliados] = 0, 
+			    0, 
+			    [Total_Itens_NãoConformes] / [TotaldeItensAvaliados]
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4106e07e-85d9-4500-8815-50d379fc65bf
+
+	measure Total_Itens_NãoConformes = ```
+			
+			CALCULATE(
+			    COUNT('ChecklistFacil_ChecklistsAplicados'[Resposta]), 
+			    'ChecklistFacil_ChecklistsAplicados'[Resposta] IN {"Não Conforme", "Não Atingiu", "Baixo Risco;", "Moderado Risco;", "Alto Risco;"}
+			)
+			```
+		formatString: 0
+		lineageTag: 45bee14e-ed4f-4ff5-9795-4f9b45cad5f1
+
+	measure TotaldeItensAvaliados = ```
+			
+			CALCULATE(
+			    COUNT(ChecklistFacil_ChecklistsAplicados[Resposta]), 
+			    ChecklistFacil_ChecklistsAplicados[Resposta] IN {
+			        "Conforme", "Não Conforme", "Não se aplica", "Atingiu", "Não Atingiu", 
+			        "Em Conformidade;", "Não Verificado;", "Não Ativo;", "Baixo Risco;", "Moderado Risco;", "Alto Risco;"
+			    }
+			)
+			```
+		formatString: 0
+		lineageTag: 8e94adec-3c00-4154-a0d8-26b2710dd38d
+
+	measure Inicio_Nível = ```
+			
+			SWITCH(
+			    TRUE(),
+			    ISINSCOPE(PWA_ELEGIBILIDADE_TAREFAS[Id da Tarefa e Pacote]),[Inicio_NIVEL_2],
+			    ISINSCOPE(PWA_ELEGIBILIDADE_TAREFAS_N1[NomedaTarefa]),[Inicio_NIVEL_1],
+			    ISINSCOPE(PWA_ELEGIBILIDADE[TítulodoProjeto_Tratado]),[Inicio_NIVEL_0]
+			    )
+			
+			```
+		formatString: Short Date
+		lineageTag: f739c041-5408-4139-8a61-262c3bc3a8e9
+
+	measure Termino_Nível =
+			SWITCH(
+			    TRUE(),
+			    ISINSCOPE(PWA_ELEGIBILIDADE_TAREFAS[Id da Tarefa e Pacote]),[termino_NIVEL_2],
+			    ISINSCOPE(PWA_ELEGIBILIDADE_TAREFAS_N1[NomedaTarefa]),[termino_NIVEL_1],
+			    ISINSCOPE(PWA_ELEGIBILIDADE[TítulodoProjeto_Tratado]),[termino_NIVEL_0]
+			    )
+		formatString: Short Date
+		lineageTag: ca0ad4ce-c509-42f1-89f4-3c37da5c351a
+
+	measure 'Plan Nivel' =
+			SWITCH(
+			    TRUE(),
+			    ISINSCOPE(PWA_ELEGIBILIDADE_TAREFAS[Id da Tarefa e Pacote]),[porcplan_NIVEL_2],
+			    ISINSCOPE(PWA_ELEGIBILIDADE_TAREFAS_N1[NomedaTarefa]),[porcplan_NIVEL_1],
+			    ISINSCOPE(PWA_ELEGIBILIDADE[TítulodoProjeto_Tratado]),[porcplan_NIVEL_0]
+			    )
+		lineageTag: 1626cff7-47f9-408d-aea5-bbddcb724aeb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Real Nivel' =
+			SWITCH(
+			    TRUE(),
+			    ISINSCOPE(PWA_ELEGIBILIDADE_TAREFAS[Id da Tarefa e Pacote]),[porcreal_NIVEL_2],
+			    ISINSCOPE(PWA_ELEGIBILIDADE_TAREFAS_N1[NomedaTarefa]),[porcreal_NIVEL_1],
+			    ISINSCOPE(PWA_ELEGIBILIDADE[TítulodoProjeto_Tratado]),[porcreal_NIVEL_0]
+			    )
+		lineageTag: 6f66f340-9c94-4c5f-981d-b74c548d4885
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total de Ações do Programa' =
+			
+			
+			CALCULATE(COUNT(PWA_ELEGIBILIDADE[IddeProjeto]),ALL(PWA_ELEGIBILIDADE))
+		formatString: 0
+		lineageTag: d0aff1b5-4b27-4a15-86d5-41464c73b291
+
+	measure 'Total de Ações em Backlog do Programa' =
+			
+			
+			CALCULATE(COUNT(PWA_ELEGIBILIDADE[IddeProjeto]),ALL(PWA_ELEGIBILIDADE), PWA_ELEGIBILIDADE[Tipo_Proj_2] = "Backlog")
+		formatString: 0
+		lineageTag: 99479af9-8c44-4e50-bfc5-7e5d504d9f09
+
+	measure 'Total de Ações Ativas do Programa' =
+			
+			
+			CALCULATE(COUNT(PWA_ELEGIBILIDADE[IddeProjeto]),ALL(PWA_ELEGIBILIDADE), PWA_ELEGIBILIDADE[Tipo_Proj_3] = "Ativas")
+		formatString: 0
+		lineageTag: e503e69f-e03e-40a6-859e-b95548408406
+
+	measure 'Total de Ações Concluídas do Programa' =
+			
+			
+			CALCULATE(COUNT(PWA_ELEGIBILIDADE[IddeProjeto]),ALL(PWA_ELEGIBILIDADE), PWA_ELEGIBILIDADE[Tipo_Proj_3] = "Concluído")
+		formatString: 0
+		lineageTag: 81a26e20-717c-4d2c-b11e-6cb70094c801
+
+	column 'Coluna 1'
+		dataType: string
+		lineageTag: 518fe307-f329-4024-95ef-f1b36b2c0faa
+		summarizeBy: none
+		sourceColumn: Coluna 1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t])
+				in
+				    Fonte
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

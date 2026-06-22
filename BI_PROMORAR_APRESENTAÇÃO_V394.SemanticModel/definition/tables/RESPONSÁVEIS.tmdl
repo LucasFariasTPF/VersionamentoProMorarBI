@@ -1,0 +1,35 @@
+table RESPONSÁVEIS
+	lineageTag: 17e546bc-4007-4bed-b13b-a307e95e7ed2
+
+	column ANEXO
+		dataType: string
+		lineageTag: 34f03055-95e2-449c-b332-569bcf653745
+		summarizeBy: none
+		sourceColumn: ANEXO
+
+		annotation SummarizationSetBy = Automatic
+
+	column RESPONSÁVEL
+		dataType: string
+		lineageTag: d62f3650-3b14-42c2-b78f-f24b0473c031
+		summarizeBy: none
+		sourceColumn: RESPONSÁVEL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RESPONSÁVEIS = m
+		mode: import
+		queryGroup: 'Fluxo BID'
+		source =
+				let
+				    Fonte = FONTE_FLUXO_BID,
+				    RESPONSÁVEIS_Sheet = Fonte{[Item="RESPONSÁVEIS",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(RESPONSÁVEIS_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ANEXO", type text}, {"RESPONSÁVEL", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

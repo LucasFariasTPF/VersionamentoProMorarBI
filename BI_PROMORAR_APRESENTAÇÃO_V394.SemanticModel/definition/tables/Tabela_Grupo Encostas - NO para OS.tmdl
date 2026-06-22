@@ -1,0 +1,46 @@
+table 'Tabela_Grupo Encostas - NO para OS'
+	lineageTag: 9c91fe5f-1b72-4174-becc-36e81c84626b
+
+	column Id
+		dataType: int64
+		formatString: 0
+		lineageTag: cbe4e649-6401-49cf-9612-8e0f2450f75a
+		summarizeBy: count
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grupo Encostas - NO para OS'
+		dataType: string
+		lineageTag: 77094c7e-6abe-45d5-b0ed-116c0eb1c215
+		summarizeBy: none
+		sourceColumn: Grupo Encostas - NO para OS
+		sortByColumn: Id
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grupo Encostas - NO para OS_N0'
+		dataType: string
+		lineageTag: 268ba6a2-6854-4da3-a208-d60aa3199e41
+		summarizeBy: none
+		sourceColumn: Grupo Encostas - NO para OS_N0
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Tabela_Grupo Encostas - NO para OS' = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("jZK7TsMwFIZf5ShzK5GW61guAwsNROoSdXCT08qVsSPbycDbIAakrmyM+MU4dpOCovSyRM7x95/L75NlURwNokQwqaBASLQyJebu032ovfH5IItGdPsg2EJpFoJQMAOpkgVboTSHL71+TMgMNV/yfMcQIqrtz91zQoD/eviczi9YcxM45btZo1UwhFzJpdKv2BFc0HkimeAGAaGmQ9FW+VOXKLqFrryu1Kpu6NvH+4ZIUBZuI3NOk1A00NdeqaSphGWQuO+FoGF6Y56+CUMIZt2X5sHUPu0xwmeKz3yblVWav7VjIaRVqdEEi2a4QsvEiVRIGfdMPoTRzwaeplAyzWCa7rHhMpjt3vvdJvu2eo0oaxqLheT/TI8P7xK10b798bWKx51VOaG8367JujIWm03329EC818=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Id = _t, #"Grupo Encostas - NO para OS" = _t, #"Grupo Encostas - NO para OS_N0" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Id", Int64.Type}}),
+				    #"Linhas Classificadas" = Table.Sort(#"Tipo Alterado",{{"Id", Order.Ascending}})
+				in
+				    #"Linhas Classificadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

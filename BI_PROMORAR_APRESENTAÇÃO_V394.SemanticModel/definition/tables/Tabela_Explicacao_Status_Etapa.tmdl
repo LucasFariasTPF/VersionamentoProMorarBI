@@ -1,0 +1,73 @@
+table Tabela_Explicacao_Status_Etapa
+	lineageTag: 12c18f22-b791-4201-8812-87cf0e76c7c5
+
+	column Etapa
+		dataType: string
+		lineageTag: 17f563fe-c207-4414-a1e0-6af4de0cad15
+		summarizeBy: none
+		sourceColumn: Etapa
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: b9d21121-48ba-4b1a-8098-e92208add7ff
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONCAT
+		dataType: string
+		lineageTag: 86578571-8ac6-4a3b-aa5a-ce5ad3c229a1
+		summarizeBy: none
+		sourceColumn: CONCAT
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dica
+		dataType: string
+		lineageTag: 7bc08d7b-aedf-413f-bba3-2bb553cb83bf
+		summarizeBy: none
+		sourceColumn: Dica
+
+		annotation SummarizationSetBy = Automatic
+
+	column Id_Status_Etapa
+		dataType: int64
+		formatString: 0
+		lineageTag: 2252b428-b8cf-495a-9c78-8fb4ce234fe4
+		summarizeBy: none
+		sourceColumn: Id_Status_Etapa
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHAVE =
+			
+			
+			VAR CONCAT = Tabela_Explicacao_Status_Etapa[CONCAT]
+			
+			RETURN
+			
+			IF(
+			    CONTAINSSTRING(CONCAT,"/"),
+			    LEFT(CONCAT,30),
+			    CONCAT
+			)
+		lineageTag: ed2a5053-0c6e-4a3b-a6bc-083c33488423
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tabela_Explicacao_Status_Etapa = m
+		mode: import
+		source =
+				let
+				    Fonte = FONTE_Tabela_Explicacao_Status_Etapa
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

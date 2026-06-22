@@ -1,0 +1,83 @@
+table Avanço_Produtividade_Reassentamento
+	lineageTag: 91054fbb-bf4b-4a96-90f6-6c6857ad5674
+
+	column Ação
+		dataType: string
+		lineageTag: 3152af0c-7c07-40e4-9825-e8b8f8bdbe6b
+		summarizeBy: none
+		sourceColumn: Ação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: string
+		lineageTag: 3f69dc02-a888-4bd9-a7aa-914ee066eb1f
+		summarizeBy: none
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: string
+		lineageTag: eca26af7-10ff-4ee2-aadf-f971eda1c800
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: 103a8174-69b6-40e8-b01a-aec40164b91f
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Executado
+		dataType: double
+		lineageTag: 36606288-80aa-45bb-86a5-fb47073c3513
+		summarizeBy: sum
+		sourceColumn: Executado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Produtividade (dias úteis)'
+		dataType: double
+		lineageTag: 5f94fa48-e71a-4226-80c9-09a28b65c035
+		summarizeBy: sum
+		sourceColumn: Produtividade (dias úteis)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Produtividade (unidade/dia)'
+		dataType: double
+		lineageTag: 4cd817a0-20b6-4057-a49e-f61ca3100307
+		summarizeBy: sum
+		sourceColumn: Produtividade (unidade/dia)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Avanço_Produtividade_Reassentamento = m
+		mode: import
+		queryGroup: 'Avanço Físico das Obras'
+		source =
+				let
+				    Fonte = Fonte_Avanços,
+				    Content = Fonte{3}[Content],
+				    #"Pasta de Trabalho Importada do Excel" = Excel.Workbook(Content),
+				    Produtividade_Sheet = #"Pasta de Trabalho Importada do Excel"{[Item="Produtividade",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Produtividade_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Executado", type number}, {"Produtividade (dias úteis)", type number}, {"Produtividade (unidade/dia)", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

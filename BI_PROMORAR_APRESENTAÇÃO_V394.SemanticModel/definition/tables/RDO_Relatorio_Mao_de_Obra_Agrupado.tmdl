@@ -1,0 +1,111 @@
+table RDO_Relatorio_Mao_de_Obra_Agrupado
+	lineageTag: 5dd727cb-2e84-45cd-a4cd-b5302c07f50b
+
+	measure 'Média Mão de Obra Geral' =
+			
+			AVERAGEX(
+			    VALUES(RDO_Relatorio_Mao_de_Obra_Agrupado[Mes_Ano]),
+			    CALCULATE(SUM(RDO_Relatorio_Mao_de_Obra_Agrupado[Qtde_Mao_de_Obra_Media_por_Mes]))
+			)
+		lineageTag: 492f8337-7d63-466c-8c3d-f1386bb6a4fd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ID_da_Obra
+		dataType: string
+		lineageTag: 87d70573-c651-4e06-bd4f-31415c269bbc
+		summarizeBy: none
+		sourceColumn: ID_da_Obra
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes_Ano
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a4ebe140-e39d-4240-a027-ce0811628c30
+		summarizeBy: none
+		sourceColumn: Mes_Ano
+
+		variation Variation
+			isDefault
+			relationship: 0c70f6f3-439b-43e4-9d7a-5baf9d1b2ea0
+			defaultHierarchy: LocalDateTable_66d23391-0b6f-4368-948f-3717aa97c6e0.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Mao_de_Obra_Tratado
+		dataType: string
+		lineageTag: 91784102-0337-417e-8c08-a9568d621fa8
+		summarizeBy: none
+		sourceColumn: Mao_de_Obra_Tratado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gereno_Tratado
+		dataType: string
+		lineageTag: 8ba95828-973e-4dbe-92d3-29cc3d6bbc05
+		summarizeBy: none
+		sourceColumn: Gereno_Tratado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qtde_Mao_de_Obra_Media_por_Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 98acb5fc-7bb0-400f-946f-0463ba9e3c0b
+		summarizeBy: sum
+		sourceColumn: Qtde_Mao_de_Obra_Media_por_Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria_Mao_de_Obra
+		dataType: string
+		lineageTag: 51fe3806-0bce-41dd-8686-d36f70776e7d
+		summarizeBy: none
+		sourceColumn: Categoria_Mao_de_Obra
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RDO_Relatorio_Mao_de_Obra_Agrupado = m
+		mode: import
+		queryGroup: 'RDO''s'
+		source =
+				let
+				    Fonte = DB_PLUG,
+				    dbo_RDO_Relatorio_Mao_de_Obra = Fonte{[Schema="dbo",Item="RDO_Relatorio_Mao_de_Obra"]}[Data],
+				    #"Personalização Adicionada" = Table.AddColumn(dbo_RDO_Relatorio_Mao_de_Obra, "Mao_de_Obra_Tratado", each if [Mao_de_Obra] = null then null else Text.BeforeDelimiter([Mao_de_Obra], " (")),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"Mao_de_Obra_Tratado", type text}}),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Tipo Alterado", "Genero_Informado", each if [Mao_de_Obra] = null then null else if Text.Contains([Mao_de_Obra], "(") then Text.BetweenDelimiters([Mao_de_Obra], "(", ")") else "Não Informado"),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada1",{{"Genero_Informado", type text}}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Tipo Alterado1",{"ID_da_Obra", "ID_Relatorio", "Num_Relatorio", "Data_Relatorio", "Mao_de_Obra", "Qtde_Mao_de_Obra", "Categoria_Mao_de_Obra", "Genero_Informado", "Mao_de_Obra_Tratado"}),
+				    #"Personalização Adicionada2" = Table.AddColumn(#"Colunas Reordenadas", "Gereno_Tratado", each let
+				    genero = [Genero_Informado],
+				    generoUpper = if genero <> null then Text.Upper(Text.Trim(genero)) else null
+				in
+				    if generoUpper = null or generoUpper = "NÃO INFORMADO" then "Não Informado"
+				    else if generoUpper = "MASCULINO CIS" then "Masculino Cis"
+				    else if generoUpper = "FEMININO CIS" then "Feminino Cis"
+				    else if generoUpper = "MASCULINO TRANS" then "Masculino Trans"
+				    else if generoUpper = "FEMININO TRANS" then "Feminino Trans"
+				    else if Text.StartsWith(generoUpper, "GEN. FEMININO") or Text.StartsWith(generoUpper, "GEN FEMININO") or Text.StartsWith(generoUpper, "GEN. FEMINO") or Text.StartsWith(generoUpper, "GEN FEMINO") or Text.StartsWith(generoUpper, "GEM. FEMININO") then "Feminino Cis"
+				    else if Text.StartsWith(generoUpper, "GEN. MASCULINO") or Text.StartsWith(generoUpper, "GEN MASCULINO") then "Masculino Cis"
+				    else "Outros"),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Personalização Adicionada2",{{"Gereno_Tratado", type text}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado2", each ([Categoria_Mao_de_Obra] <> "Gênero" and [Categoria_Mao_de_Obra] <> "Origem")),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Linhas Filtradas",{{"Data_Relatorio", type date}}),
+				    #"Personalização Adicionada3" = Table.AddColumn(#"Tipo Alterado3", "Mes_Ano", each #date(Date.Year([Data_Relatorio]),Date.Month([Data_Relatorio]),1)),
+				    #"Tipo Alterado4" = Table.TransformColumnTypes(#"Personalização Adicionada3",{{"Mes_Ano", type date}}),
+				    #"Colunas Reordenadas1" = Table.ReorderColumns(#"Tipo Alterado4",{"ID_da_Obra", "ID_Relatorio", "Num_Relatorio", "Data_Relatorio", "Mes_Ano", "Mao_de_Obra", "Qtde_Mao_de_Obra", "Categoria_Mao_de_Obra", "Genero_Informado", "Mao_de_Obra_Tratado", "Gereno_Tratado"}),
+				    #"Linhas Agrupadas" = Table.Group(#"Colunas Reordenadas1", {"ID_da_Obra", "Mes_Ano", "Mao_de_Obra_Tratado", "Gereno_Tratado", "Categoria_Mao_de_Obra"}, {{"Qtde_Mao_de_Obra_Media_por_Mes_", each List.Average([Qtde_Mao_de_Obra]), type nullable number}}),
+				    #"Personalização Adicionada4" = Table.AddColumn(#"Linhas Agrupadas", "Qtde_Mao_de_Obra_Media_por_Mes", each Number.Round([Qtde_Mao_de_Obra_Media_por_Mes_], 0, RoundingMode.AwayFromZero)),
+				    #"Tipo Alterado5" = Table.TransformColumnTypes(#"Personalização Adicionada4",{{"Qtde_Mao_de_Obra_Media_por_Mes", Int64.Type}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado5",{"Qtde_Mao_de_Obra_Media_por_Mes_"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

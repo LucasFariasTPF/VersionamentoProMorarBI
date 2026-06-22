@@ -1,0 +1,53 @@
+table StatusAnexoElaboracao
+	lineageTag: f5b056d1-f1e4-4dc5-b70e-a343e908650c
+
+	column Status
+		lineageTag: 86a78486-75fe-4528-a844-ca0e40fcac18
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Status]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cor
+		lineageTag: b7ba0b32-9155-4fb9-ae8d-23f5f7c56846
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Cor]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Icone
+		lineageTag: ce326f84-e306-4c0d-9774-9ff7522173dc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Icone]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition StatusAnexoElaboracao = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE (
+				    "Status", STRING,
+				    "Cor", STRING,
+				    "Icone", STRING,
+				    {
+				        { "NÃO SE APLICA", "#a5a5a5", " " },
+				        { "ATENDIDO EM REV ANTERIOR", "#28A745", "✓" },
+				        { "PENDENTE", "#f7afa6", "🕐" },
+				        { "EM ANDAMENTO", "#17A2B8", "🔄" },
+				        { "CONCLUÍDO", "#7cc536", "🗂️" },
+				        { "ATENDIDO COM RECOMENDAÇÃO", "#6F42C1", "⚠️" },
+				        { "ATENDIDO", "#28A745", "✓" },
+				        { "REVISÃO PENDENTE", "#b10202", "↻" },
+				        { "REVISÃO EM ANDAMENTO", "#17A2B8", "🔄" },
+				        { "REVISÃO CONCLUÍDA", "#7cc536", "🗂️" }
+				    }
+				)
+				
+				```
+
+	annotation PBI_Id = ecffb188d0784dea9723e470e28682ee
+

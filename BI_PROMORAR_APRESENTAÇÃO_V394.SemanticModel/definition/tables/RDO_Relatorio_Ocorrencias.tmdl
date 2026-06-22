@@ -1,0 +1,61 @@
+table RDO_Relatorio_Ocorrencias
+	lineageTag: b142306f-cb7d-475c-b120-bfd1698ca519
+
+	column ID_da_Obra
+		dataType: string
+		lineageTag: 772a1301-7689-4a82-b118-2ff25be01466
+		summarizeBy: none
+		sourceColumn: ID_da_Obra
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_do_Relatorio
+		dataType: string
+		lineageTag: 7f4fb1e3-5bc9-4b23-a9e2-4115c1a9e7c5
+		summarizeBy: none
+		sourceColumn: ID_do_Relatorio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Num_Relatorio
+		dataType: string
+		lineageTag: 60226ce2-ec5b-493e-9071-ec97e0d10328
+		summarizeBy: none
+		sourceColumn: Num_Relatorio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ocorrencias
+		dataType: string
+		lineageTag: 0e3a95e2-2d60-4e92-a9b8-cf619fbfd2e6
+		summarizeBy: none
+		sourceColumn: Ocorrencias
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tags
+		dataType: string
+		lineageTag: 72c4f3d0-1e00-4154-a21f-d919125d8028
+		summarizeBy: none
+		sourceColumn: Tags
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RDO_Relatorio_Ocorrencias = m
+		mode: import
+		queryGroup: 'RDO''s'
+		source =
+				let
+				    Fonte = DB_PLUG,
+				    dbo_RDO_Relatorio_Ocorrencias = Fonte{[Schema="dbo",Item="RDO_Relatorio_Ocorrencias"]}[Data],
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(dbo_RDO_Relatorio_Ocorrencias, "Personalizar", each if Text.StartsWith([Ocorrencias], "Feriado") then "Feriado" else if Text.StartsWith([Ocorrencias], "Sem atividades") then "Sem atividades" else if Text.Contains([Ocorrencias], "assentamento") then "Assentamento" else if Text.Contains([Ocorrencias], "queixas") then "Queixas" else "Não especificado"),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Coluna Condicional Adicionada",{"ID_da_Obra", "ID_do_Relatorio", "Num_Relatorio", "Personalizar", "Tags", "Ocorrencias"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Colunas Reordenadas",{"Tags"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas",{{"Personalizar", "Tags"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

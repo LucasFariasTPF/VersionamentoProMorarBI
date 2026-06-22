@@ -1,0 +1,75 @@
+table RDO_Relatorio_Comentarios
+	lineageTag: 82d7da15-7ab6-4026-8d70-5316c9305f0e
+
+	column ID_da_Obra
+		dataType: string
+		lineageTag: 85d99cdb-1dcf-47f7-b985-2870720090b4
+		summarizeBy: none
+		sourceColumn: ID_da_Obra
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_do_Relatorio
+		dataType: string
+		lineageTag: d2b37203-2aa9-4937-8947-3dd2e8d531ce
+		summarizeBy: none
+		sourceColumn: ID_do_Relatorio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Num_Relatorio
+		dataType: string
+		lineageTag: f49baeb6-badd-445e-8c99-7ab5c39d15c8
+		summarizeBy: none
+		sourceColumn: Num_Relatorio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comentario
+		dataType: string
+		lineageTag: 23710090-8c1a-473d-bfff-c97880b8f240
+		summarizeBy: none
+		sourceColumn: Comentario
+
+		annotation SummarizationSetBy = Automatic
+
+	column Autor
+		dataType: string
+		lineageTag: 44281fa3-9c64-445d-9534-4d7bdc62740c
+		summarizeBy: none
+		sourceColumn: Autor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Comentario
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 8e967543-fdcf-40b2-a5cf-83b27fe2e291
+		summarizeBy: none
+		sourceColumn: Data_Comentario
+
+		variation Variation
+			isDefault
+			relationship: 2e49e204-636c-4b8d-b315-2759ae389331
+			defaultHierarchy: LocalDateTable_1300b077-f21b-4067-b66e-8978ecb9114a.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition RDO_Relatorio_Comentarios = m
+		mode: import
+		queryGroup: 'RDO''s'
+		source =
+				let
+				    Fonte = DB_PLUG,
+				    dbo_RDO_Relatorio_Comentarios = Fonte{[Schema="dbo",Item="RDO_Relatorio_Comentarios"]}[Data]
+				in
+				    dbo_RDO_Relatorio_Comentarios
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

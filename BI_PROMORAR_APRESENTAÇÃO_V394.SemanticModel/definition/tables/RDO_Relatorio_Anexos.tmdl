@@ -1,0 +1,27 @@
+table RDO_Relatorio_Anexos
+	lineageTag: 595da522-6b03-4eba-b009-91a95070f805
+
+	column RDO_Relatorio_Anexos
+		dataType: string
+		lineageTag: 0c874e20-11d6-4e51-ace6-7d9490cfe7aa
+		summarizeBy: none
+		sourceColumn: RDO_Relatorio_Anexos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RDO_Relatorio_Anexos = m
+		mode: import
+		queryGroup: 'RDO''s'
+		source =
+				let
+				    Fonte = ""
+				    //Fonte = DB_PLUG,
+				    //dbo_RDO_Relatorio_Anexos = Fonte{[Schema="dbo",Item="RDO_Relatorio_Anexos"]}[Data]
+				in
+				    //dbo_RDO_Relatorio_Anexos
+				    Fonte
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navegação
+

@@ -1,0 +1,78 @@
+table RDO_Relatorio_Equipamentos
+	lineageTag: badc19fb-25d2-46d2-b67d-3b3f50791f6c
+
+	measure 'Média Equipamentos' = ROUNDUP(CALCULATE(SUM('RDO_Relatorio_Equipamentos'[Qtde_de_Equipamentos]))/if(and(month(today()) = month(max('RDO_Relatorio_Equipamentos'[Data_Relatorio])), year(today()) = year(max('RDO_Relatorio_Equipamentos'[Data_Relatorio]))) , day(today()), DAY(EOMONTH(MAX('RDO_Relatorio_Equipamentos'[Data_Relatorio]),0))),0)
+		formatString: 0
+		lineageTag: 9158f2c6-78ed-43a2-be1a-6943d2bb9720
+
+	column ID_da_Obra
+		dataType: string
+		lineageTag: e1be73f6-fdb7-4f41-b480-eac20b57ee1b
+		summarizeBy: none
+		sourceColumn: ID_da_Obra
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Relatorio
+		dataType: string
+		lineageTag: e754c6b3-a3c2-442d-969d-4d1701e95eb2
+		summarizeBy: none
+		sourceColumn: ID_Relatorio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Num_Relatorio
+		dataType: string
+		lineageTag: 0d788f89-5cf7-4c59-b6bf-fd7c4ef5314e
+		summarizeBy: none
+		sourceColumn: Num_Relatorio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Relatorio
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ce09495f-6222-4b35-86bb-61f06c10e1f4
+		summarizeBy: none
+		sourceColumn: Data_Relatorio
+
+		variation Variation
+			isDefault
+			relationship: 712f39a6-ab28-4d80-b11c-e0f50f70202a
+			defaultHierarchy: LocalDateTable_d82ad4cd-e568-4a7f-8725-54f72a5be4db.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Equipamentos_Descricao
+		dataType: string
+		lineageTag: e87606be-78b1-4a93-9857-212946122b0f
+		summarizeBy: none
+		sourceColumn: Equipamentos_Descricao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qtde_de_Equipamentos
+		dataType: int64
+		formatString: 0
+		lineageTag: 7325052f-4be0-4c98-87f4-208d0c262e70
+		summarizeBy: sum
+		sourceColumn: Qtde_de_Equipamentos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RDO_Relatorio_Equipamentos = m
+		mode: import
+		queryGroup: 'RDO''s'
+		source =
+				let
+				    Fonte = DB_PLUG,
+				    dbo_RDO_Relatorio_Equipamentos = Fonte{[Schema="dbo",Item="RDO_Relatorio_Equipamentos"]}[Data]
+				in
+				    dbo_RDO_Relatorio_Equipamentos
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

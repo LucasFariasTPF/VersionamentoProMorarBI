@@ -1,0 +1,131 @@
+table 'Classificação Ambiental'
+	lineageTag: db9ec8a3-f036-4900-95a2-42ceafe20015
+
+	column Cod_Avaliacao
+		dataType: int64
+		formatString: 0
+		lineageTag: a3604739-0029-41a1-a5f9-d00bf97ea678
+		summarizeBy: none
+		sourceColumn: Cod_Avaliacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_de_Unidade
+		dataType: string
+		lineageTag: ea58cfbd-88f5-4753-b9a8-fdbdf0ea85aa
+		summarizeBy: none
+		sourceColumn: Tipo_de_Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unidade
+		dataType: string
+		lineageTag: a92d8910-c80b-4f1d-aca9-608993e64de6
+		summarizeBy: none
+		sourceColumn: Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Checklist
+		dataType: string
+		lineageTag: 1da156e4-db7f-4d0f-990b-5ec314ee313f
+		summarizeBy: none
+		sourceColumn: Checklist
+
+		annotation SummarizationSetBy = Automatic
+
+	column Resultado
+		dataType: double
+		lineageTag: 78d9a9ae-a21c-47b8-b2ee-bc8e7ed4dbc4
+		summarizeBy: none
+		sourceColumn: Resultado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Usuario
+		dataType: string
+		lineageTag: 96f9238e-4f50-4e3e-ab49-4480b58d4fe1
+		summarizeBy: none
+		sourceColumn: Usuario
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_de_Usuario
+		dataType: string
+		lineageTag: 4cf2a0b2-73e0-461f-93af-f8be02d2ea96
+		summarizeBy: none
+		sourceColumn: Tipo_de_Usuario
+
+		annotation SummarizationSetBy = Automatic
+
+	column AreaId
+		dataType: int64
+		formatString: 0
+		lineageTag: 278a1317-be75-40c5-b192-32178336cacb
+		summarizeBy: none
+		sourceColumn: AreaId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		lineageTag: 10139a27-804d-40a3-8076-c28ed2390772
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemId
+		dataType: int64
+		formatString: 0
+		lineageTag: 70e8d74a-4b54-44ce-abed-59c5b4ebaf6c
+		summarizeBy: none
+		sourceColumn: ItemId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: f956718a-1f1d-4512-80eb-94d9835fb971
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Resposta
+		dataType: string
+		lineageTag: 69e1820a-b1ec-44bd-a7be-efaf83103088
+		summarizeBy: none
+		sourceColumn: Resposta
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Ambiental'
+		dataType: string
+		lineageTag: 96f35400-9522-49ee-8af6-e1cbf9274aea
+		summarizeBy: none
+		sourceColumn: Tipo Ambiental
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Classificação Ambiental' = m
+		mode: import
+		queryGroup: AMBIENTAL
+		source =
+				let
+				    Fonte = DB_PLUG,
+				    dbo_ChecklistFacil_ChecklistsAplicados = Fonte{[Schema="dbo",Item="ChecklistFacil_ChecklistsAplicados"]}[Data],
+				    #"Colunas Removidas" = Table.RemoveColumns(dbo_ChecklistFacil_ChecklistsAplicados,{"Status", "Cidade", "Estado", "Regiao_Grupo", "Comentario_do_Item", "Data_Resposta", "Data_Inicial", "Data_Final", "Data_Aprovacao", "Latitude_Inicial", "Longitude_Inicial", "Latitude_Final", "Longitude_Final", "Data_Criacao", "Data_Atualizacao", "Anexo", "Numero_Contrato", "Descricao_Obra", "Codigo_Checklist", "Descricao_Checklist", "NomeAssinatura", "FuncaoAssinatura", "UrlAssinatura", "Descricao", "Dica_do_Item", "Usuario_Responsavel_Aprovacao", "Tipo_de_Usuario_Aprovacao", "Cod_PlanAcao", "UnidadeId"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Colunas Removidas", each ([Checklist] = "Checklist Ambiental - SGAS (PROMORAR) rev.01 - Complexo de Lazer Vila do Papel" or [Checklist] = "Checklist Ambiental - SGAS (PROMORAR) rev.01 - Comunidade do Bem Urbanização ETE" or [Checklist] = "Checklist Ambiental - SGAS (PROMORAR) rev.01 - Reservatórios Imbiribeira" or [Checklist] = "Checklist Ambiental - SGAS (PROMORAR) rev.01 - Urbanização Vila do Papel")),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Linhas Filtradas", "Tipo Ambiental", each if Text.Contains([Area], "Programa De Gestão De Resíduos E Controle De Vetores") then "Gestão de Resíduos e Controle de Vetores" else if Text.Contains([Area], "Avaliação De Passivos Ambientais") then "Avaliação de Passivos Ambientais" else if Text.Contains([Area], "Código de Conduta") then "Código de Conduta" else if Text.Contains([Area], "Monitoramento de Conformidade") then "Monitoramento de Conformidade" else if Text.Contains([Area], "Cuidados Com A Vegetação No Entorno Da Obra") then "Cuidados Com a Vegetação" else if Text.Contains([Area], "Início da Obra") then "Início da Obra" else if Text.Contains([Area], "Durante a Quadra Chuvosa - Normalidade") then "Quadra Chuvosa - Normalidade" else if Text.Contains([Area], "Mobilização") then "Mobilização" else if Text.Contains([Area], "Distribuição de EPIs e EPCs") then "EPIs e EPCs" else if Text.Contains([Area], "Conformidade com Normas") then "Conformidade com Normas" else if Text.Contains([Area], "Canteiro de Obras e Serviços") then "Canteiro de Obras e Serviços" else if Text.Contains([Area], "Desmobilização") then "Desmobilização" else if Text.Contains([Area], "Monitoramento das Margens") then "Monitoramento das Margens" else if Text.Contains([Area], "Dados Cadastrais") then "Dados Cadastrais" else if Text.Contains([Area], "Monitoramento Dos Condicionantes Da Autorização Do Canteiro De Obras E Licença De Instalação") then "Cond. da Autorização do Canteiro de Obrase Lic. de Inst." else if Text.Contains([Area], "Programa De Educação Ambiental E Sanitária (PEAS)") then "PEAS" else if Text.Contains([Area], "Poeira e Emissões de Veículos") then "Poeira e Emissões de Veículos" else if Text.Contains([Area], "Ruídos e Vibrações") then "Ruídos e Vibrações" else if Text.Contains([Area], "Sinalização e Segurança") then "Sinalização e Segurança" else if Text.Contains([Area], "Atenção") then "Atenção" else if Text.Contains([Area], "Retorno à Normalidade") then "Retorno à Normalidade" else null),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Coluna Condicional Adicionada", {"Tipo Ambiental"}),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Duplicatas Removidas", each ([Tipo_de_Usuario] = "Apoio - PROMORAR"))
+				in
+				    #"Linhas Filtradas1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

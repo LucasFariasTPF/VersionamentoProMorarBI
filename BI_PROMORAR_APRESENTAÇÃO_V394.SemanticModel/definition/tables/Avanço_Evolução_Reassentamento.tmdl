@@ -1,0 +1,131 @@
+table Avanço_Evolução_Reassentamento
+	lineageTag: 2d2a0657-3678-467c-b08a-da6aab0b354f
+
+	column Ação
+		dataType: string
+		lineageTag: da475d1e-089d-4aa0-8770-e07c2e0c92ff
+		summarizeBy: none
+		sourceColumn: Ação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bloco
+		dataType: string
+		lineageTag: 7d8c31c1-4802-41dc-b4de-45b42b424352
+		summarizeBy: none
+		sourceColumn: Bloco
+
+		annotation SummarizationSetBy = Automatic
+
+	column Macroitem
+		dataType: string
+		lineageTag: f0b252d6-f8f9-4752-8a4e-e585381eab5d
+		summarizeBy: none
+		sourceColumn: Macroitem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descrição
+		dataType: string
+		lineageTag: db004d53-f085-4223-9806-759358ae639b
+		summarizeBy: none
+		sourceColumn: Descrição
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valot Total'
+		dataType: double
+		lineageTag: 07629912-a4cd-4486-a50b-6f69e3b17152
+		summarizeBy: sum
+		sourceColumn: Valot Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Quantidade
+		dataType: double
+		lineageTag: b246e88c-0ca2-410e-928c-ecdbc41a34d4
+		summarizeBy: sum
+		sourceColumn: Quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Unidade
+		dataType: string
+		lineageTag: c6fa640b-cb6d-402a-ab50-a38dfd383094
+		summarizeBy: none
+		sourceColumn: Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Unitário'
+		dataType: double
+		lineageTag: a422276e-d303-48f4-a149-a406527180d3
+		summarizeBy: sum
+		sourceColumn: Valor Unitário
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Peso (%)'
+		dataType: double
+		lineageTag: 8783712f-95de-4ce1-aeff-bc962f27a3ee
+		summarizeBy: sum
+		sourceColumn: Peso (%)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Acumulado (Quant.)'
+		dataType: double
+		lineageTag: 47afb7cd-2bca-4a80-a8bd-c36e97db7811
+		summarizeBy: sum
+		sourceColumn: Acumulado (Quant.)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Acumulado (Valor)'
+		dataType: double
+		lineageTag: 84f395b5-4687-4fdf-9a95-acf3b8b517db
+		summarizeBy: sum
+		sourceColumn: Acumulado (Valor)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Acumulado (%)'
+		dataType: double
+		lineageTag: 4880ef49-b813-4e04-b3cf-e49478725b39
+		summarizeBy: sum
+		sourceColumn: Acumulado (%)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Avanço_Evolução_Reassentamento = m
+		mode: import
+		queryGroup: 'Avanço Físico das Obras'
+		source =
+				let
+				    Fonte = Fonte_Avanços,
+				    Content = Fonte{3}[Content],
+				    #"Pasta de Trabalho Importada do Excel" = Excel.Workbook(Content),
+				    #"Evolução Física_Sheet" = #"Pasta de Trabalho Importada do Excel"{[Item="Evolução Física",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Evolução Física_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Valot Total", type number}, {"Quantidade", type number}, {"Valor Unitário", type number}, {"Acumulado (Quant.)", type number}, {"Acumulado (Valor)", type number}, {"Peso (%)", Percentage.Type}, {"Acumulado (%)", Percentage.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

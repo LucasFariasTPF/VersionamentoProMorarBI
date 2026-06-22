@@ -1,0 +1,37 @@
+table CadastroMes_Calendario_LINHA_DO_TEMPO
+	lineageTag: 2c512f0e-704c-4807-a024-cdcae126d839
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 22f062f8-9dca-4281-b9d4-99ee4bf31179
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeMes
+		dataType: string
+		lineageTag: 040bcc39-a870-4829-9f42-a2b2b992ca0f
+		summarizeBy: none
+		sourceColumn: NomeMes
+		sortByColumn: ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CadastroMes_Calendario_LINHA_DO_TEMPO = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUfJKzEvNLMpXitWJVjIC8t1Sy1KL4CLGQBHfxKLDyyFcEyDXMakoMwfMMwVLZkKkzEBmleZlQHjmYF4OlGcB0paeX1wC4VoCucGpJam5SVBbDA2AIv6lJaVwAZDL/PLLkJSA3OaSWgUViQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [ID = _t, NomeMes = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,37 @@
+table Cad_Filtro_Etapa_Atual_Gantt
+	lineageTag: 0e5c6dd4-4eb7-4da3-8a72-1b0f12510027
+
+	column Ordem
+		dataType: int64
+		formatString: 0
+		lineageTag: 81554074-1e0b-4713-986a-28b78614043c
+		summarizeBy: none
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Etapa'
+		dataType: string
+		lineageTag: a5f24204-3bf9-478d-aaad-6f8518a7ac85
+		summarizeBy: none
+		sourceColumn: Status Etapa
+		sortByColumn: Ordem
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Cad_Filtro_Etapa_Atual_Gantt = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUQooys9KLclXyDu8OF8hMy8zOTMxJV8pVidayQhJNjVXITEvJTE3Na8EImmMJJmWmZeYk1kF02cClPIBmlOSeHg5yFBkkxPBKkzRVGCYboamAG4DRL85UNo/qSgRi9EWMCkMMy1hMsiGxQIA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Ordem = _t, #"Status Etapa" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Ordem", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

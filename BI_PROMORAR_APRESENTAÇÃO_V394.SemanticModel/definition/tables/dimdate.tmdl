@@ -1,0 +1,32 @@
+table dimdate
+	lineageTag: f92d292c-1f17-4585-b967-c5a92c5e5073
+
+	column Date
+		formatString: General Date
+		lineageTag: b5a9fab6-dedb-4272-985d-18bcdd84c6bb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 43bf2110-7aa6-4d00-b728-249ce174d0f9
+			defaultHierarchy: LocalDateTable_763c1976-de8f-4ee3-b55b-8141e3ea1ca3.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes_Ano =
+			
+			
+			RIGHT("0"&month(dimdate[Date]),2) &"-"& Year(dimdate[Date])
+		lineageTag: 8a3509b1-358b-4172-927a-5404270344fb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dimdate = calculated
+		mode: import
+		source = CALENDAR(DATE(2024,01,01),DATE(2028,12,31))
+
+	annotation PBI_Id = ac2059aecdef4b75b425d1011a7442ae
+

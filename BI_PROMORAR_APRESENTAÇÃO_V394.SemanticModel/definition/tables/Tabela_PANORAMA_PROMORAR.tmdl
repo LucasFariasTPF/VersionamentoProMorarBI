@@ -1,0 +1,3158 @@
+table Tabela_PANORAMA_PROMORAR
+	lineageTag: dbdb54ad-8fa8-40f9-a4c1-534c933097fe
+
+	measure 'Componente Selecionado' = ```
+			
+			
+			VAR AcaoSelecionada = SELECTEDVALUE(Tabela_PANORAMA_PROMORAR[Ação])
+			
+			VAR Componente = 
+			    MAXX(
+			        FILTER(
+			            PWA_ELEGIBILIDADE,
+			            PWA_ELEGIBILIDADE[TítulodoProjeto_Tratado] = AcaoSelecionada
+			        ),
+			        PWA_ELEGIBILIDADE[Componente]
+			    )
+			
+			RETURN
+			    Componente
+			```
+		lineageTag: df7cc045-fb42-458f-a7cb-f0d5411b8782
+
+	column Ação
+		dataType: string
+		lineageTag: 372ce8af-d275-437f-9a6c-6af3cb7243a3
+		summarizeBy: none
+		sourceColumn: Ação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Etapa_2
+		dataType: string
+		lineageTag: 76e8808a-944f-46ac-a341-ee663d2e4a83
+		summarizeBy: none
+		sourceColumn: Etapa_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pacote de Trabalho_CAIXA_ALTA'
+		dataType: string
+		lineageTag: bec7cfb4-582e-4a07-9a10-9091e4895ef6
+		summarizeBy: none
+		sourceColumn: Pacote de Trabalho_CAIXA_ALTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatadeIníciodaTarefa
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 54041744-5b8a-48ef-8ba4-cd61a2c4c9b3
+		summarizeBy: none
+		sourceColumn: DatadeIníciodaTarefa
+
+		variation Variation
+			isDefault
+			relationship: 4ac2285a-ad49-462b-a11f-cac0beef03d9
+			defaultHierarchy: LocalDateTable_fe8a6141-dab7-49ce-9fec-3743b09b86d2.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DatadeTérminodaTarefa
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f0eeecb3-829f-4f4a-8e14-176b2a2fd831
+		summarizeBy: none
+		sourceColumn: DatadeTérminodaTarefa
+
+		variation Variation
+			isDefault
+			relationship: 96c71dca-6637-40d0-91cc-ebf987911fb7
+			defaultHierarchy: LocalDateTable_16471a18-ef15-4618-a95a-375406c6a3a2.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DatadeInícioRealdaTarefa
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 8fb955be-be16-4a6c-8d42-ec266c8929cc
+		summarizeBy: none
+		sourceColumn: DatadeInícioRealdaTarefa
+
+		variation Variation
+			isDefault
+			relationship: 0bd59268-3123-40e2-87dc-e04679d10684
+			defaultHierarchy: LocalDateTable_75b8247d-3200-4cc8-a293-50c4fdaea7f8.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatadeTérminoRealdaTarefa
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: e341d27f-73ef-4fbe-a934-e3e42f178f7d
+		summarizeBy: none
+		sourceColumn: DatadeTérminoRealdaTarefa
+
+		variation Variation
+			isDefault
+			relationship: 0c0b5971-3a30-4fd8-be1b-44dbfd5824e0
+			defaultHierarchy: LocalDateTable_f51f444d-06fa-4761-b1ca-afadb1c9f08b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatadeInícioRealdaEtapa
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: cd797bb4-0dd4-4fe0-be52-f1017b69a1fb
+		summarizeBy: none
+		sourceColumn: DatadeInícioRealdaEtapa
+
+		variation Variation
+			isDefault
+			relationship: 479eeee5-4c7d-4e89-a400-7e5619b3e6be
+			defaultHierarchy: LocalDateTable_fbf1f339-9c17-40bd-92e6-ee8a7647d622.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatadeTéminoRealdaEtapa
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 3051e83f-1152-4f44-9489-c9fc72f4e4be
+		summarizeBy: none
+		sourceColumn: DatadeTéminoRealdaEtapa
+
+		variation Variation
+			isDefault
+			relationship: 0a57229b-0199-4e90-8d63-e1ac4bfb67c1
+			defaultHierarchy: LocalDateTable_cb7a8e91-e3b0-43be-8d8d-75cae8eecc26.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Etapa de Projeto iniciada' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Contagem = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "1. Projeto" && 
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaEtapa])
+			        )
+			    )
+			
+			RETURN
+			    Contagem = 0
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7e274ee5-cd87-48e8-b249-c02433706730
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém ESTUDOS, CONCEITUAL ou BASICO na etapa de Projeto' =
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			RETURN
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "1. Projeto" &&
+			            (
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "ESTUDOS") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "CONCEITUAL") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "BÁSICO")
+			            )
+			        )
+			    )
+		formatString: 0
+		lineageTag: 0cd62930-a099-454e-8991-48e27b4d183c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém ESTUDOS, CONCEITUAL ou BASICO que não tem início real na etapa de Projeto' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- Filtra pela mesma Ação da linha
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- Filtra pela Etapa específica
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "1. Projeto" && 
+			            
+			            -- Verifica se a Data de Início da Tarefa está vazia
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa]) &&
+			            
+			            -- Verifica se o Pacote contém QUALQUER UMA das palavras (substitui a soma dos 3 CONT.SES)
+			            (
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "ESTUDOS") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "CONCEITUAL") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "BÁSICO")
+			            )
+			        )
+			    )
+			
+			-- Retorna 0 se não achar nada (para ficar igual ao Excel), ou o número da contagem
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 3dcd6085-acc5-4021-be88-97c0a42513d5
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém ESTUDOS, CONCEITUAL ou BASICO que tem inicio real e não tem término real na etapa de Projeto' = ```
+			
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "1. Projeto"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "1. Projeto" && 
+			            
+			            -- 3. Data de Início NÃO está vazia (Já começou)
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])) &&
+			            
+			            -- 4. Data de Término ESTÁ vazia (Ainda não acabou)
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa]) &&
+			            
+			            -- 5. Verifica os Pacotes (ESTUDOS ou CONCEITUAL ou BÁSICO)
+			            (
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "ESTUDOS") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "CONCEITUAL") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "BÁSICO")
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 19e97085-3be3-4d12-a245-3342a6e93b42
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém ESTUDOS, CONCEITUAL ou BASICO que tem término real na etapa de Projeto' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "1. Projeto"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "1. Projeto" && 
+			            
+			            -- 3. Data de Término NÃO está vazia (Tarefa Concluída)
+			            -- Isso equivale ao "<>" do Excel
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa])) &&
+			            
+			            -- 4. Verifica os Pacotes (ESTUDOS ou CONCEITUAL ou BÁSICO)
+			            (
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "ESTUDOS") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "CONCEITUAL") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "BÁSICO")
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 2b666d0d-858f-43db-978c-f5b5873a206e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status ESTUDOS, CONCEITUAL ou BASICO na etapa de Projeto' =
+			
+			
+			IF(
+			    'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém ESTUDOS, CONCEITUAL ou BASICO na etapa de Projeto] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém ESTUDOS, CONCEITUAL ou BASICO que não tem início real na etapa de Projeto],
+			    "Não Iniciado",
+			    IF(
+			        'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém ESTUDOS, CONCEITUAL ou BASICO na etapa de Projeto] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém ESTUDOS, CONCEITUAL ou BASICO que tem término real na etapa de Projeto],
+			        "Finalizado",
+			        "Em Andamento"
+			    )
+			)
+		lineageTag: 96e47772-44e4-4a49-9560-9737ea546165
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém EXECUTIVO na etapa de Projeto' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "1. Projeto"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "1. Projeto" &&
+			            
+			            -- 3. Pacote contém "EXECUTIVO" (Substitui o *EXECUTIVO*)
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "EXECUTIVO")
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: a0c0fa70-72ca-41ff-86d3-e5c3643a6740
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém EXECUTIVO que não tem início real na etapa de Projeto' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "1. Projeto"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "1. Projeto" && 
+			            
+			            -- 3. Pacote contém "EXECUTIVO"
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "EXECUTIVO") &&
+			
+			            -- 4. Data de Início está vazia (Não iniciado)
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: b99832f0-83db-4647-9e16-97fdc4ddfce1
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém EXECUTIVO que tem início real e não tem término real na etapa de Projeto' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			           
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "1. Projeto" && 
+			            
+			            
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "EXECUTIVO") &&
+			
+			    
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])) &&
+			
+			            
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa])
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: b9b4c437-ac40-4296-a8f5-6975f01bebd2
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém EXECUTIVO que tem término real na etapa de Projeto' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "1. Projeto"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "1. Projeto" && 
+			            
+			            -- 3. Pacote contém "EXECUTIVO"
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "EXECUTIVO") &&
+			
+			            -- 4. Data de Término NÃO é vazia (Concluído - "<>")
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa]))
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: aca9170e-9730-4d9e-9877-722264d397dc
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status EXECUTIVO na etapa de Projeto' =
+			
+			IF(
+			    'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém EXECUTIVO na etapa de Projeto] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém EXECUTIVO que não tem início real na etapa de Projeto],
+			    "Não Iniciado",
+			    IF(
+			        'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém EXECUTIVO na etapa de Projeto] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém EXECUTIVO que tem término real na etapa de Projeto],
+			        "Finalizado",
+			        "Em Andamento"
+			    )
+			)
+		lineageTag: b414d829-6061-4a05-8e55-832b60f172f0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém ORÇAMENTO na etapa de Projeto' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "1. Projeto"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "1. Projeto" &&
+			            
+			            -- 3. Pacote contém "ORÇAMENTO" (equivalente a *ORÇAMENTO*)
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "ORÇAMENTO")
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 8ea9c278-a2aa-46d2-b7d2-d2980a0eb938
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém ORÇAMENTO que não tem início real na etapa de Projeto' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "1. Projeto"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "1. Projeto" && 
+			            
+			            -- 3. Pacote contém "ORÇAMENTO"
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "ORÇAMENTO") &&
+			
+			            -- 4. Data de Início está vazia
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 79cfefea-b62d-45c0-80ba-7dca903bf150
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém ORÇAMENTO que tem início real e não tem término real na etapa de Projeto' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "1. Projeto"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "1. Projeto" && 
+			            
+			            -- 3. Pacote contém "ORÇAMENTO"
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "ORÇAMENTO") &&
+			
+			            -- 4. Data de Início NÃO é vazia (Já começou)
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])) &&
+			
+			            -- 5. Data de Término É vazia (Ainda não acabou)
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa])
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 2e2bd487-7284-45ce-a930-d5cd605a89cc
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém ORÇAMENTO que tem término real na etapa de Projeto' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "1. Projeto"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "1. Projeto" && 
+			            
+			            -- 3. Pacote contém "ORÇAMENTO"
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "ORÇAMENTO") &&
+			
+			            -- 4. Data de Término NÃO é vazia (Concluído - "<>")
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa]))
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 09307408-f758-45ca-ace3-5d722f6b3cea
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status ORÇAMENTO na etapa de Projeto' =
+			
+			IF(
+			    'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém ORÇAMENTO na etapa de Projeto] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém ORÇAMENTO que não tem início real na etapa de Projeto],
+			    "Não Iniciado",
+			    IF(
+			        'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém ORÇAMENTO na etapa de Projeto] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém ORÇAMENTO que tem término real na etapa de Projeto],
+			        "Finalizado",
+			        "Em Andamento"
+			    )
+			)
+		lineageTag: 67200e6c-2b06-45f0-9cc5-8facbe989fbd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém PLANO DE EXECUÇÃO DE OBRA na etapa de Projeto' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "1. Projeto"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "1. Projeto" &&
+			            
+			            -- 3. Pacote contém "PLANO DE EXECUÇÃO DE OBRA"
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PLANO DE EXECUÇÃO DE OBRA")
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 0e45fd58-45a4-4fd5-9444-4045f858d6d4
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém PLANO DE EXECUÇÃO DE OBRA que não tem início real na etapa de Projeto' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "1. Projeto"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "1. Projeto" && 
+			            
+			            -- 3. Pacote contém "PLANO DE EXECUÇÃO DE OBRA"
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PLANO DE EXECUÇÃO DE OBRA") &&
+			
+			            -- 4. Data de Início está vazia
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 6be8adb1-6ba9-4edd-8e42-2372e76f2f90
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém PLANO DE EXECUÇÃO DE OBRA que tem início real e não tem término real na etapa de Projeto' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "1. Projeto"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "1. Projeto" && 
+			            
+			            -- 3. Pacote contém "PLANO DE EXECUÇÃO DE OBRA"
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PLANO DE EXECUÇÃO DE OBRA") &&
+			
+			            -- 4. Data de Início NÃO é vazia (Já começou)
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])) &&
+			
+			            -- 5. Data de Término É vazia (Ainda não acabou)
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa])
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 1e3b27b8-119b-43bc-9063-f54c877dd79e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém PLANO DE EXECUÇÃO DE OBRA que tem término real na etapa de Projeto' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "1. Projeto"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "1. Projeto" && 
+			            
+			            -- 3. Pacote contém "PLANO DE EXECUÇÃO DE OBRA"
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PLANO DE EXECUÇÃO DE OBRA") &&
+			
+			            -- 4. Data de Término NÃO é vazia (Concluído - "<>")
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa]))
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: ab61e347-917c-4e6a-9a29-3102dc30b95c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status PLANO DE EXECUÇÃO DE OBRA  na etapa de Projeto' =
+			
+			IF(
+			    'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PLANO DE EXECUÇÃO DE OBRA na etapa de Projeto] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PLANO DE EXECUÇÃO DE OBRA que não tem início real na etapa de Projeto],
+			    "Não Iniciado",
+			    IF(
+			        'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PLANO DE EXECUÇÃO DE OBRA na etapa de Projeto] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PLANO DE EXECUÇÃO DE OBRA que tem término real na etapa de Projeto],
+			        "Finalizado",
+			        "Em Andamento"
+			    )
+			)
+		lineageTag: 61e5193f-0439-4eda-9a1f-de53715c1461
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém PACOTE DE PROJETOS PARA LICITAÇÃO na etapa de Projeto' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "1. Projeto"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "1. Projeto" &&
+			            
+			            -- 3. Pacote contém "PACOTE DE PROJETOS PARA LICITAÇÃO"
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PACOTE DE PROJETOS PARA LICITAÇÃO")
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 95c987f8-bd0a-4367-b51f-f8f4384b6929
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém PACOTE DE PROJETOS PARA LICITAÇÃO que não tem início real na etapa de Projeto' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "1. Projeto"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "1. Projeto" && 
+			            
+			            -- 3. Pacote contém o texto específico
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PACOTE DE PROJETOS PARA LICITAÇÃO") &&
+			
+			            -- 4. Data de Início está vazia
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: c1c48196-1505-4cf6-bd2f-d810c70bc449
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém PACOTE DE PROJETOS PARA LICITAÇÃO que tem início real e não tem término real na etapa de Projeto' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "1. Projeto"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "1. Projeto" && 
+			            
+			            -- 3. Pacote contém o texto específico
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PACOTE DE PROJETOS PARA LICITAÇÃO") &&
+			
+			            -- 4. Data de Início NÃO é vazia (Já começou)
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])) &&
+			
+			            -- 5. Data de Término É vazia (Ainda não acabou)
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa])
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 36f2cae5-4050-4467-82fb-0e6cb4814caf
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém PACOTE DE PROJETOS PARA LICITAÇÃO que tem término real na etapa de Projeto' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "1. Projeto"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "1. Projeto" && 
+			            
+			            -- 3. Pacote contém o texto específico
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PACOTE DE PROJETOS PARA LICITAÇÃO") &&
+			
+			            -- 4. Data de Término NÃO é vazia (Concluído - "<>")
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa]))
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 0483ee44-778f-4fbb-a990-9782d1a2ff39
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status PACOTE DE PROJETOS PARA LICITAÇÃO  na etapa de Projeto' =
+			
+			IF(
+			    'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PACOTE DE PROJETOS PARA LICITAÇÃO na etapa de Projeto] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PACOTE DE PROJETOS PARA LICITAÇÃO que não tem início real na etapa de Projeto],
+			    "Não Iniciado",
+			    IF(
+			        'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PACOTE DE PROJETOS PARA LICITAÇÃO na etapa de Projeto] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PACOTE DE PROJETOS PARA LICITAÇÃO que tem término real na etapa de Projeto],
+			        "Finalizado",
+			        "Em Andamento"
+			    )
+			)
+		lineageTag: 390fbb89-5b7e-4384-8dd2-e9768d2e4fe7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Etapa de Elegibilidade iniciada' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Contagem_Sem_Inicio = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "2. Elegibilidade BID"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "2. Elegibilidade BID" &&
+			            
+			            -- 3. Data de Início é Vazia ("")
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaEtapa])
+			        )
+			    )
+			
+			RETURN
+			    -- Verifica se a contagem é 0 (ou vazia/nula, que conta como 0)
+			    IF(ISBLANK(Contagem_Sem_Inicio) || Contagem_Sem_Inicio = 0, TRUE(), FALSE())
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8d5b449c-2733-4b5e-9d45-a2a8baf7c163
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém algum dos 7 anexos na etapa de Elegibilidade' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "2. Elegibilidade BID"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "2. Elegibilidade BID" &&
+			            
+			            -- 3. Verifica se contém QUALQUER UM dos textos abaixo (Lógica OU "||")
+			            (
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PERFIL DE PROJETO") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "NARRATIVA DE RISCOS") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "CATEGORIZAÇÃO AMBIENTAL") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "RELATÓRIO TÉCNICO AMBIENTAL") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "LICENÇA PRÉVIA AMBIENTAL") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "ESPECIFICAÇÕES TÉCNICAS") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "ESTIMATIVA DE CUSTOS") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "AUTORIZAÇÃO AMBIENTAL")
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: e9dccad7-ff55-4607-8f25-8d9f9eace445
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém algum dos 7 anexos na etapa de Elegibilidade que não tem início real na etapa de Elegibilidade' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "2. Elegibilidade BID"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "2. Elegibilidade BID" &&
+			            
+			            -- 3. Data de Início é Vazia (Não Iniciado)
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa]) &&
+			            
+			            -- 4. Verifica se contém QUALQUER UM dos textos abaixo
+			            (
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PERFIL DE PROJETO") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "NARRATIVA DE RISCOS") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "CATEGORIZAÇÃO AMBIENTAL") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "RELATÓRIO TÉCNICO AMBIENTAL") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "LICENÇA PRÉVIA AMBIENTAL") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "ESPECIFICAÇÕES TÉCNICAS") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "ESTIMATIVA DE CUSTOS") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "AUTORIZAÇÃO AMBIENTAL")
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: f84fbc29-a9b0-47ae-9c14-22b6bfd737b3
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém algum dos 7 anexos na etapa de Elegibilidade que tem inicio real e não tem término real na etapa de Elegibilidade' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "2. Elegibilidade BID"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "2. Elegibilidade BID" &&
+			            
+			            -- 3. Data de Início NÃO é vazia (Já começou)
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])) &&
+			            
+			            -- 4. Data de Término É vazia (Ainda não acabou)
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa]) &&
+			            
+			            -- 5. Verifica se contém QUALQUER UM dos textos abaixo
+			            (
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PERFIL DE PROJETO") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "NARRATIVA DE RISCOS") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "CATEGORIZAÇÃO AMBIENTAL") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "RELATÓRIO TÉCNICO AMBIENTAL") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "LICENÇA PRÉVIA AMBIENTAL") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "ESPECIFICAÇÕES TÉCNICAS") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "ESTIMATIVA DE CUSTOS") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "AUTORIZAÇÃO AMBIENTAL")
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: c02040b2-c278-4eeb-aed2-820ad8cf5464
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém algum dos 7 anexos na etapa de Elegibilidade que tem término real na etapa de Elegibilidade' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "2. Elegibilidade BID"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "2. Elegibilidade BID" &&
+			            
+			            -- 3. Data de Término NÃO é vazia (Concluído - "<>")
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa])) &&
+			            
+			            -- 4. Verifica se contém QUALQUER UM dos textos abaixo
+			            (
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PERFIL DE PROJETO") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "NARRATIVA DE RISCOS") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "CATEGORIZAÇÃO AMBIENTAL") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "RELATÓRIO TÉCNICO AMBIENTAL") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "LICENÇA PRÉVIA AMBIENTAL") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "ESPECIFICAÇÕES TÉCNICAS") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "ESTIMATIVA DE CUSTOS") ||
+			                CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "AUTORIZAÇÃO AMBIENTAL")
+			            )
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 1f05b3b5-9390-4199-ab79-00df68674447
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status anexos na etapa de elegibilidade' =
+			
+			IF(
+			    'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém algum dos 7 anexos na etapa de Elegibilidade] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém algum dos 7 anexos na etapa de Elegibilidade que não tem início real na etapa de Elegibilidade],
+			    "Não Iniciado",
+			    IF(
+			        'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém algum dos 7 anexos na etapa de Elegibilidade] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém algum dos 7 anexos na etapa de Elegibilidade que tem término real na etapa de Elegibilidade],
+			        "Finalizado",
+			        "Em Andamento"
+			    )
+			)
+		lineageTag: fcbec152-f288-4f73-a83b-c54a9827a137
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém APROVAÇÃO BID - DOCUMENTOS ELEGIBILIDADE na etapa de Elegibilidade' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "2. Elegibilidade BID"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "2. Elegibilidade BID" &&
+			            
+			            -- 3. Pacote contém o texto específico
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "APROVAÇÃO BID - DOCUMENTOS ELEGIBILIDADE")
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: ce0af6af-4759-45f1-abb3-d26f616c5839
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém APROVAÇÃO BID - DOCUMENTOS ELEGIBILIDADE que não tem início real na etapa de Elegibilidade' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "2. Elegibilidade BID"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "2. Elegibilidade BID" &&
+			            
+			            -- 3. Pacote contém o texto específico
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "APROVAÇÃO BID - DOCUMENTOS ELEGIBILIDADE") &&
+			
+			            -- 4. Data de Início está vazia
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 82423c79-4b9d-4e23-be8a-d27cfdbad53b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém APROVAÇÃO BID - DOCUMENTOS ELEGIBILIDADE que tem início real e não tem término real na etapa de Elegibilidade' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "2. Elegibilidade BID"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "2. Elegibilidade BID" && 
+			            
+			            -- 3. Pacote contém o texto específico
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "APROVAÇÃO BID - DOCUMENTOS ELEGIBILIDADE") &&
+			
+			            -- 4. Data de Início NÃO é vazia (Já começou)
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])) &&
+			
+			            -- 5. Data de Término É vazia (Ainda não acabou)
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa])
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: be77c62b-55a8-4224-8eb6-4d18420e6aa7
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém APROVAÇÃO BID - DOCUMENTOS ELEGIBILIDADE que tem término real na etapa de Elegibilidade' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "2. Elegibilidade BID"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "2. Elegibilidade BID" && 
+			            
+			            -- 3. Pacote contém o texto específico
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "APROVAÇÃO BID - DOCUMENTOS ELEGIBILIDADE") &&
+			
+			            -- 4. Data de Término NÃO é vazia (Concluído - "<>")
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa]))
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: c4a4ca8f-3e17-482f-b556-fc807fdd4bef
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status APROVAÇÃO BID - DOCUMENTOS ELEGIBILIDADE na etapa de Elegibilidade' =
+			
+			IF(
+			    'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém APROVAÇÃO BID - DOCUMENTOS ELEGIBILIDADE na etapa de Elegibilidade] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém APROVAÇÃO BID - DOCUMENTOS ELEGIBILIDADE que não tem início real na etapa de Elegibilidade],
+			    "Não Iniciado",
+			    IF(
+			        'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém APROVAÇÃO BID - DOCUMENTOS ELEGIBILIDADE na etapa de Elegibilidade] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém APROVAÇÃO BID - DOCUMENTOS ELEGIBILIDADE que tem término real na etapa de Elegibilidade],
+			        "Finalizado",
+			        "Em Andamento"
+			    )
+			)
+		lineageTag: 181490e1-cde0-48ba-9de1-55c9277a5eae
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém CONDICIONANTE na Etapa de NO para OS' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "6. NO para OS"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "6. NO para OS" && 
+			            
+			            -- 3. Pacote contém "CONDICIONANTE"
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "CONDICIONANTE")
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 2d2748af-4a08-4e58-b58a-ea50406326a9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém CONDICIONANTE e não tem início real na Etapa de NO para OS' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "6. NO para OS"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "6. NO para OS" && 
+			            
+			            -- 3. Pacote contém "CONDICIONANTE"
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "CONDICIONANTE") &&
+			
+			            -- 4. Data de Início está vazia
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: f9fe33fb-4de6-4152-8f0e-0f972f88cb99
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém CONDICIONANTE e tem início real e não tem término real na etapa de NO para OS' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "6. NO para OS"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "6. NO para OS" && 
+			            
+			            -- 3. Pacote contém "CONDICIONANTE"
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "CONDICIONANTE") &&
+			
+			            -- 4. Data de Início NÃO é vazia (Já começou)
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])) &&
+			
+			            -- 5. Data de Término É vazia (Ainda não acabou)
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa])
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: aa3e9ef3-da84-4aa7-a926-bb02e1b8c87b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém CONDICIONANTE e tem término real na etapa de NO para OS' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "6. NO para OS"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "6. NO para OS" && 
+			            
+			            -- 3. Pacote contém "CONDICIONANTE"
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "CONDICIONANTE") &&
+			
+			            -- 4. Data de Término NÃO é vazia (Concluído - "<>")
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa]))
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: de767ed4-4865-43a1-b787-776737bcce75
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tem Condicionantes na Etapa de Elegibilidade' = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém CONDICIONANTE na Etapa de NO para OS] >= 1
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6fc3a221-9c14-4b30-a336-09a8cd0432d9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Etapa de Aprovação iniciada' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Contagem_Sem_Inicio = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "3. Aprovação"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "3. Aprovação" &&
+			            
+			            -- 3. Data de Início é Vazia ("")
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaEtapa])
+			        )
+			    )
+			
+			RETURN
+			    -- Retorna VERDADEIRO se a contagem for 0 ou vazia
+			    IF(ISBLANK(Contagem_Sem_Inicio) || Contagem_Sem_Inicio = 0, TRUE(), FALSE())
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4d14b0c8-359c-425b-898d-13d4a601989f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Existe etapa de aprovação' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Contagem = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "3. Aprovação"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "3. Aprovação"
+			        )
+			    )
+			
+			RETURN
+			    -- Retorna TRUE se contagem for maior que 0, senão FALSE
+			    IF(NOT(ISBLANK(Contagem)) && Contagem > 0, TRUE(), FALSE())
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a7cc420c-4400-469a-a554-22290ddf9ffb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém APROVAÇÃO na etapa de Aprovação' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "3. Aprovação"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "3. Aprovação" && 
+			            
+			            -- 3. Pacote contém "APROVAÇÃO"
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "APROVAÇÃO")
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: fed18f2d-d386-40e7-b9e9-694916b30b57
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém APROVAÇÃO que não tem início real na etapa de Aprovação' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "3. Aprovação"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "3. Aprovação" && 
+			            
+			            -- 3. Pacote contém "APROVAÇÃO"
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "APROVAÇÃO") &&
+			
+			            -- 4. Data de Início está vazia
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: c19da4fd-9e3c-42bd-b6a0-64eceb708a89
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém APROVAÇÃO que tem início real e não tem término real na etapa de Aprovação' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "3. Aprovação"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "3. Aprovação" && 
+			            
+			            -- 3. Pacote contém "APROVAÇÃO"
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "APROVAÇÃO") &&
+			
+			            -- 4. Data de Início NÃO é vazia (Já começou)
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])) &&
+			
+			            -- 5. Data de Término É vazia (Ainda não acabou)
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa])
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 44628a7f-e137-432b-9991-00c81b938732
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém APROVAÇÃO que tem término real na etapa de Aprovação' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "3. Aprovação"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "3. Aprovação" && 
+			            
+			            -- 3. Pacote contém "APROVAÇÃO"
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "APROVAÇÃO") &&
+			
+			            -- 4. Data de Término NÃO é vazia (Concluído - "<>")
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa]))
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: cf016ea2-25ce-461c-b84d-e7584d25edbd
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status APROVAÇÃO na etapa de Aprovação' =
+			
+			IF(
+			    'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém APROVAÇÃO na etapa de Aprovação] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém APROVAÇÃO que não tem início real na etapa de Aprovação],
+			    "Não Iniciado",
+			    IF(
+			        'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém APROVAÇÃO na etapa de Aprovação] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém APROVAÇÃO que tem término real na etapa de Aprovação],
+			        "Finalizado",
+			        "Em Andamento"
+			    )
+			)
+		lineageTag: f8d6c5fe-1a3c-4c56-9506-d4c7c872e2a5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém PACOTE DE PROJETOS PARA OBRA na etapa de Aprovação' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa "3. Aprovação"
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "3. Aprovação" && 
+			            
+			            -- 3. Pacote contém o texto específico
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PACOTE DE PROJETOS PARA OBRA")
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: becab629-63f6-42f3-89af-06f95285dbdb
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém PACOTE DE PROJETOS PARA OBRA que não tem início real na etapa de Aprovação' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "3. Aprovação" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PACOTE DE PROJETOS PARA OBRA") &&
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 75a5b29f-ee4d-4f57-ab78-3372bb7ed405
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém PACOTE DE PROJETOS PARA OBRA que tem início real e não tem término real na etapa de Aprovação' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "3. Aprovação" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PACOTE DE PROJETOS PARA OBRA") &&
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])) &&
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa])
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 7c98a092-1cac-4054-9b1c-1bdc29da86a1
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém PACOTE DE PROJETOS PARA OBRA que tem término real na etapa de Aprovação' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "3. Aprovação" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PACOTE DE PROJETOS PARA OBRA") &&
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa]))
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			
+			```
+		formatString: 0
+		lineageTag: 981354b7-b76a-4049-8a65-6e1fadc22814
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status PACOTE DE PROJETOS PARA OBRA na etapa de Aprovação' =
+			
+			
+			IF(
+			    'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PACOTE DE PROJETOS PARA OBRA na etapa de Aprovação] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PACOTE DE PROJETOS PARA OBRA que não tem início real na etapa de Aprovação],
+			    "Não Iniciado",
+			    IF(
+			        'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PACOTE DE PROJETOS PARA OBRA na etapa de Aprovação] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PACOTE DE PROJETOS PARA OBRA que tem término real na etapa de Aprovação],
+			        "Finalizado",
+			        "Em Andamento"
+			    )
+			)
+		lineageTag: 7da6b417-2641-42c3-a04c-e15121bd20e0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Etapa de Documentos Socioambientais iniciada' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Contagem_Sem_Inicio = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Etapa Específica
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" &&
+			            
+			            -- 3. Data de Início é Vazia ("")
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaEtapa])
+			        )
+			    )
+			
+			RETURN
+			    -- Retorna VERDADEIRO se a contagem for 0 ou vazia (significa que nada está pendente de início)
+			    IF(ISBLANK(Contagem_Sem_Inicio) || Contagem_Sem_Inicio = 0, TRUE(), FALSE())
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8b0d0050-4a55-473f-a550-3d4c3743e65b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém PER ou PGAS e AIAS (que não tem APROVAÇÃO) na etapa de Documentos Socioambientais' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			-- 1. Contagem de "PER"
+			VAR Contagem_PER = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" &&
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PER")
+			        )
+			    )
+			
+			-- 2. Contagem de "PGAS E AIAS"
+			VAR Contagem_PGAS = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" &&
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PGAS E AIAS")
+			        )
+			    )
+			
+			-- 3. Contagem de "APROVAÇÃO BID" (para subtrair)
+			VAR Contagem_AprovacaoBID = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" &&
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "APROVAÇÃO BID")
+			        )
+			    )
+			
+			-- Cálculo Final: (PER + PGAS) - APROVAÇÃO BID
+			VAR Resultado = 
+			    (IF(ISBLANK(Contagem_PER), 0, Contagem_PER) + 
+			     IF(ISBLANK(Contagem_PGAS), 0, Contagem_PGAS)) - 
+			     IF(ISBLANK(Contagem_AprovacaoBID), 0, Contagem_AprovacaoBID)
+			
+			RETURN
+			    Resultado
+			```
+		formatString: 0
+		lineageTag: eb3b14c2-66e0-4d04-bcbc-4650678da953
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém PER ou PGAS e AIAS (que não tem APROVAÇÃO) que não tem início real na etapa de Documentos Socioambientais' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			-- 1. Contagem de "PER" (Não Iniciado)
+			VAR Contagem_PER = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" &&
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PER") &&
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])
+			        )
+			    )
+			
+			-- 2. Contagem de "PGAS E AIAS" (Não Iniciado)
+			VAR Contagem_PGAS = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" &&
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PGAS E AIAS") &&
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])
+			        )
+			    )
+			
+			-- 3. Contagem de "APROVAÇÃO BID" (Não Iniciado)
+			VAR Contagem_AprovacaoBID = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" &&
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "APROVAÇÃO BID") &&
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])
+			        )
+			    )
+			
+			-- Cálculo Final: (PER + PGAS) - APROVAÇÃO BID
+			VAR Resultado = 
+			    (IF(ISBLANK(Contagem_PER), 0, Contagem_PER) + 
+			     IF(ISBLANK(Contagem_PGAS), 0, Contagem_PGAS)) - 
+			     IF(ISBLANK(Contagem_AprovacaoBID), 0, Contagem_AprovacaoBID)
+			
+			RETURN
+			    Resultado
+			```
+		formatString: 0
+		lineageTag: 86fdcfa6-00db-4972-827d-2e2cb0495a01
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém PER ou PGAS e AIAS (que não tem APROVAÇÃO) que tem inicio real e não tem término real na etapa de Documentos Socioambientais' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			-- 1. Contagem de "PER" (Em Andamento)
+			VAR Contagem_PER = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" &&
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PER") &&
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])) &&
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa])
+			        )
+			    )
+			
+			-- 2. Contagem de "PGAS E AIAS" (Em Andamento)
+			VAR Contagem_PGAS = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" &&
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PGAS E AIAS") &&
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])) &&
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa])
+			        )
+			    )
+			
+			-- 3. Contagem de "APROVAÇÃO BID" (Em Andamento)
+			VAR Contagem_AprovacaoBID = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" &&
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "APROVAÇÃO BID") &&
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])) &&
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa])
+			        )
+			    )
+			
+			-- Cálculo Final: (PER + PGAS) - APROVAÇÃO BID
+			VAR Resultado = 
+			    (IF(ISBLANK(Contagem_PER), 0, Contagem_PER) + 
+			     IF(ISBLANK(Contagem_PGAS), 0, Contagem_PGAS)) - 
+			     IF(ISBLANK(Contagem_AprovacaoBID), 0, Contagem_AprovacaoBID)
+			
+			RETURN
+			    Resultado
+			```
+		formatString: 0
+		lineageTag: b38ee64c-b983-4b47-9992-a1a52d120777
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém PER ou PGAS e AIAS (que não tem APROVAÇÃO) que tem término real na etapa de Documentos Socioambientais' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			-- 1. Contagem de "PER" (Concluído)
+			VAR Contagem_PER = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" &&
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PER") &&
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa]))
+			        )
+			    )
+			
+			-- 2. Contagem de "PGAS E AIAS" (Concluído)
+			VAR Contagem_PGAS = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" &&
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PGAS E AIAS") &&
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa]))
+			        )
+			    )
+			
+			-- 3. Contagem de "APROVAÇÃO BID" (Concluído)
+			VAR Contagem_AprovacaoBID = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" &&
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "APROVAÇÃO BID") &&
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa]))
+			        )
+			    )
+			
+			-- Cálculo Final
+			VAR Resultado = 
+			    (IF(ISBLANK(Contagem_PER), 0, Contagem_PER) + 
+			     IF(ISBLANK(Contagem_PGAS), 0, Contagem_PGAS)) - 
+			     IF(ISBLANK(Contagem_AprovacaoBID), 0, Contagem_AprovacaoBID)
+			
+			RETURN
+			    Resultado
+			```
+		formatString: 0
+		lineageTag: 918def7d-0d97-4f43-be58-e3b046c50114
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status PER ou PGAS e AIAS (que não tem APROVAÇÃO) na etapa de Documentos Socioambientais' =
+			
+			IF(
+			    'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PER ou PGAS e AIAS (que não tem APROVAÇÃO) na etapa de Documentos Socioambientais] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PER ou PGAS e AIAS (que não tem APROVAÇÃO) que não tem início real na etapa de Documentos Socioambientais],
+			    "Não Iniciado",
+			    IF(
+			        'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PER ou PGAS e AIAS (que não tem APROVAÇÃO) na etapa de Documentos Socioambientais] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PER ou PGAS e AIAS (que não tem APROVAÇÃO) que tem término real na etapa de Documentos Socioambientais],
+			        "Finalizado",
+			        "Em Andamento"
+			    )
+			)
+		lineageTag: 2eb8b64b-c18c-47db-b913-301a6133a43d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém APROVAÇÃO na etapa de Documentos Socioambientais' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "APROVAÇÃO")
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 33f52a7b-40be-423b-857d-8d771eb069e2
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém APROVAÇÃO que não tem início real na etapa de Documentos Socioambientais' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "APROVAÇÃO") &&
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 9d6196c4-731d-4b47-a59b-60c0557e032c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém APROVAÇÃO que tem inicio real e não tem término real na etapa de Documentos Socioambientais' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "APROVAÇÃO") &&
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])) &&
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa])
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 6a221271-ecf2-4c28-9ffa-75cdd7e878eb
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém APROVAÇÃO que tem término real na etapa de Documentos Socioambientais' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "APROVAÇÃO") &&
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa]))
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: a4b7057a-7605-4727-8c7a-a1bdfe4c8a61
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status APROVAÇÃOna etapa de Documentos Socioambientais' =
+			
+			IF(
+			    'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém APROVAÇÃO na etapa de Documentos Socioambientais] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém APROVAÇÃO que não tem início real na etapa de Documentos Socioambientais],
+			    "Não Iniciado",
+			    IF(
+			        'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém APROVAÇÃO na etapa de Documentos Socioambientais] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém APROVAÇÃO que tem término real na etapa de Documentos Socioambientais],
+			        "Finalizado",
+			        "Em Andamento"
+			    )
+			)
+		lineageTag: 22982627-0ba2-45af-b165-450bf3ef8032
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém CONSULTA PÚBLICA (sem RELATÓRIO) na etapa de Documentos Socioambientais' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			-- 1. Contagem "CONSULTA PÚBLICA"
+			VAR Contagem_Consulta = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "CONSULTA PÚBLICA")
+			        )
+			    )
+			
+			-- 2. Contagem "RELATÓRIO" (para subtrair)
+			VAR Contagem_Relatorio = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "RELATÓRIO")
+			        )
+			    )
+			
+			-- Cálculo Final: Consulta - Relatório
+			VAR Resultado = 
+			    IF(ISBLANK(Contagem_Consulta), 0, Contagem_Consulta) - 
+			    IF(ISBLANK(Contagem_Relatorio), 0, Contagem_Relatorio)
+			
+			RETURN
+			    Resultado
+			```
+		formatString: 0
+		lineageTag: e106cac1-7201-4ce2-bf00-41e3453c6cb0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém CONSULTA PÚBLICA (sem RELATÓRIO) que não tem início real na etapa de Documentos Socioambientais' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			-- 1. Contagem "CONSULTA PÚBLICA" (Não Iniciado)
+			VAR Contagem_Consulta = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "CONSULTA PÚBLICA") &&
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])
+			        )
+			    )
+			
+			-- 2. Contagem "RELATÓRIO" (Não Iniciado)
+			VAR Contagem_Relatorio = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "RELATÓRIO") &&
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])
+			        )
+			    )
+			
+			-- Cálculo Final
+			VAR Resultado = 
+			    IF(ISBLANK(Contagem_Consulta), 0, Contagem_Consulta) - 
+			    IF(ISBLANK(Contagem_Relatorio), 0, Contagem_Relatorio)
+			
+			RETURN
+			    Resultado
+			```
+		formatString: 0
+		lineageTag: 658ca2dd-7c61-4597-acef-fb3f8cefff9f
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém CONSULTA PÚBLICA (sem RELATÓRIO) que tem inicio real e não tem término real na etapa de Documentos Socioambientais' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			-- 1. Contagem "CONSULTA PÚBLICA" (Em Andamento)
+			VAR Contagem_Consulta = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "CONSULTA PÚBLICA") &&
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])) &&
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa])
+			        )
+			    )
+			
+			-- 2. Contagem "RELATÓRIO" (Em Andamento)
+			VAR Contagem_Relatorio = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "RELATÓRIO") &&
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])) &&
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa])
+			        )
+			    )
+			
+			-- Cálculo Final
+			VAR Resultado = 
+			    IF(ISBLANK(Contagem_Consulta), 0, Contagem_Consulta) - 
+			    IF(ISBLANK(Contagem_Relatorio), 0, Contagem_Relatorio)
+			
+			RETURN
+			    Resultado
+			```
+		formatString: 0
+		lineageTag: 6af66f93-c700-4c3e-99c2-3e4bdfc73c9c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém CONSULTA PÚBLICA (sem RELATÓRIO) que tem término real na etapa de Documentos Socioambientais' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			-- 1. Contagem "CONSULTA PÚBLICA" (Concluído)
+			VAR Contagem_Consulta = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "CONSULTA PÚBLICA") &&
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa]))
+			        )
+			    )
+			
+			-- 2. Contagem "RELATÓRIO" (Concluído)
+			VAR Contagem_Relatorio = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "5. Documentos Socioambientais" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "RELATÓRIO") &&
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa]))
+			        )
+			    )
+			
+			-- Cálculo Final
+			VAR Resultado = 
+			    IF(ISBLANK(Contagem_Consulta), 0, Contagem_Consulta) - 
+			    IF(ISBLANK(Contagem_Relatorio), 0, Contagem_Relatorio)
+			
+			RETURN
+			    Resultado
+			```
+		formatString: 0
+		lineageTag: c8c83f6c-6c86-45cc-8297-58543a9f4cfe
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status CONSULTA PÚBLICA (sem RELATÓRIO)na etapa de Documentos Socioambientais' =
+			
+			IF(
+			    'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém CONSULTA PÚBLICA (sem RELATÓRIO) na etapa de Documentos Socioambientais] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém CONSULTA PÚBLICA (sem RELATÓRIO) que não tem início real na etapa de Documentos Socioambientais],
+			    "Não Iniciado",
+			    IF(
+			        'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém CONSULTA PÚBLICA (sem RELATÓRIO) na etapa de Documentos Socioambientais] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém CONSULTA PÚBLICA (sem RELATÓRIO) que tem término real na etapa de Documentos Socioambientais],
+			        "Finalizado",
+			        "Em Andamento"
+			    )
+			)
+		lineageTag: 2a238866-b22b-4879-87b2-55ef7ced12fb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Etapa de Licitação e OS iniciada' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Contagem_Sem_Inicio = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            -- 1. Mesma Ação
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            
+			            -- 2. Coluna Etapa_2 (com o texto exato)
+			            'Tabela_PANORAMA_PROMORAR'[Etapa_2] = "Licitação e  OS" &&
+			            
+			            -- 3. Data de Início é Vazia
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaEtapa])
+			        )
+			    )
+			
+			RETURN
+			    -- Retorna VERDADEIRO se a contagem for 0 ou vazia
+			    IF(ISBLANK(Contagem_Sem_Inicio) || Contagem_Sem_Inicio = 0, TRUE(), FALSE())
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b23c6575-406a-430f-9098-e2350d42fd3e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém PUBLICAÇÃO DO EDITAL DE LICITAÇÃO na etapa de Licitação e OS' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa_2] = "Licitação e  OS" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PUBLICAÇÃO DO EDITAL DE LICITAÇÃO")
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 886172f3-08ff-459f-8468-a3a52c62714f
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém PUBLICAÇÃO DO EDITAL DE LICITAÇÃO que não tem início real na etapa de Licitação e OS' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa_2] = "Licitação e  OS" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PUBLICAÇÃO DO EDITAL DE LICITAÇÃO") &&
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 6cedc445-3ba4-4459-91de-0efa49891940
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém PUBLICAÇÃO DO EDITAL DE LICITAÇÃO em andamento na etapa de Licitação e OS' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa_2] = "Licitação e  OS" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PUBLICAÇÃO DO EDITAL DE LICITAÇÃO") &&
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])) &&
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa])
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: bc39616a-7227-4936-aca6-e71f37187804
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém PUBLICAÇÃO DO EDITAL DE LICITAÇÃO que tem término real na etapa de Licitação e OS' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa_2] = "Licitação e  OS" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "PUBLICAÇÃO DO EDITAL DE LICITAÇÃO") &&
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa]))
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 8bdbd413-5d5c-41e5-81e6-358b2ac1a2fd
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_PublicacaoEdital_Licitacao =
+			
+			IF(
+			    'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PUBLICAÇÃO DO EDITAL DE LICITAÇÃO na etapa de Licitação e OS] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PUBLICAÇÃO DO EDITAL DE LICITAÇÃO que não tem início real na etapa de Licitação e OS],
+			    "Não Iniciado",
+			    IF(
+			        'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PUBLICAÇÃO DO EDITAL DE LICITAÇÃO na etapa de Licitação e OS] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PUBLICAÇÃO DO EDITAL DE LICITAÇÃO que tem término real na etapa de Licitação e OS],
+			        "Finalizado",
+			        "Em Andamento"
+			    )
+			)
+		lineageTag: 33c31e39-9ed4-432f-9c7c-558fe7edbaf5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém EMISSÃO DA OS na etapa de Licitação e OS' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa_2] = "Licitação e  OS" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "EMISSÃO DA OS")
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 188c3d42-e52c-42f6-a4f7-9d305c6e34f7
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém EMISSÃO DA OS que não tem início real na etapa de Licitação e OS' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa_2] = "Licitação e  OS" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "EMISSÃO DA OS") &&
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 4f19d28d-3285-4d46-95e2-cbc09ab79b34
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de linhas que contém EMISSÃO DA OS que tem término real na etapa de Licitação e OS' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa_2] = "Licitação e  OS" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "EMISSÃO DA OS") &&
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa]))
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: f105453b-5d2f-4cdd-9147-a32d8959377c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_EmissaoOS_Licitacao =
+			
+			IF(
+			    'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém EMISSÃO DA OS na etapa de Licitação e OS] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém EMISSÃO DA OS que não tem início real na etapa de Licitação e OS],
+			    "Não Iniciado",
+			    IF(
+			        'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém EMISSÃO DA OS na etapa de Licitação e OS] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém EMISSÃO DA OS que tem término real na etapa de Licitação e OS],
+			        "Finalizado",
+			        "Em Andamento"
+			    )
+			)
+		lineageTag: 9635391d-ab52-4546-b396-0c99107b2985
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total de Etapa de Obra' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "8. Execução da Obra" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "EXECUÇÃO DA OBRA")
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 59db20bc-06e7-4439-a5c7-eb4c9e092789
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de etapa de Obra que não tem início real' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "8. Execução da Obra" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "EXECUÇÃO DA OBRA") &&
+			            ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeInícioRealdaTarefa])
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: afa34a32-a735-4db4-9ca3-b3d5682aeb48
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de etapa de obra que tem término real' = ```
+			
+			VAR AcaoAtual = 'Tabela_PANORAMA_PROMORAR'[Ação]
+			
+			VAR Resultado = 
+			    CALCULATE(
+			        COUNTROWS('Tabela_PANORAMA_PROMORAR'),
+			        FILTER(
+			            ALL('Tabela_PANORAMA_PROMORAR'),
+			            'Tabela_PANORAMA_PROMORAR'[Ação] = AcaoAtual &&
+			            'Tabela_PANORAMA_PROMORAR'[Etapa] = "8. Execução da Obra" && 
+			            CONTAINSSTRING('Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho_CAIXA_ALTA], "EXECUÇÃO DA OBRA") &&
+			            NOT(ISBLANK('Tabela_PANORAMA_PROMORAR'[DatadeTérminoRealdaTarefa]))
+			        )
+			    )
+			
+			RETURN
+			    IF(ISBLANK(Resultado), 0, Resultado)
+			```
+		formatString: 0
+		lineageTag: 106b78a7-8dd6-499c-9c5d-05339d1ea22e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_Execucao_Obra =
+			
+			IF(
+			    'Tabela_PANORAMA_PROMORAR'[Total de Etapa de Obra] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de etapa de Obra que não tem início real],
+			    "Não Iniciado",
+			    IF(
+			        'Tabela_PANORAMA_PROMORAR'[Total de Etapa de Obra] = 'Tabela_PANORAMA_PROMORAR'[Quantidade de etapa de obra que tem término real],
+			        "Finalizado",
+			        "Em Andamento"
+			    )
+			)
+		lineageTag: 72a21a6e-c544-47e2-aa6c-51ed261e63c3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONCAT = 'Tabela_PANORAMA_PROMORAR'[Ação] & 'Tabela_PANORAMA_PROMORAR'[Etapa_2]
+		lineageTag: 2ac1b93a-1cd0-4017-9347-b9d9d0e98be8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status etapa projeto' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    
+			    -- 1. Pacote de Licitação
+			    'Tabela_PANORAMA_PROMORAR'[Status PACOTE DE PROJETOS PARA LICITAÇÃO  na etapa de Projeto] = "Finalizado", "Pacote de Projetos para Licitação Concluído",
+			    'Tabela_PANORAMA_PROMORAR'[Status PACOTE DE PROJETOS PARA LICITAÇÃO  na etapa de Projeto] = "Em Andamento", "Pacote de Projetos para Licitação em andamento",
+			    
+			    -- 2. Plano de Execução de Obra (PEO)
+			    'Tabela_PANORAMA_PROMORAR'[Status PLANO DE EXECUÇÃO DE OBRA  na etapa de Projeto] = "Finalizado", "PEO finalizado",
+			    'Tabela_PANORAMA_PROMORAR'[Status PLANO DE EXECUÇÃO DE OBRA  na etapa de Projeto] = "Em Andamento", "Em Consolidação do PEO",
+			    
+			    -- 3. Orçamento
+			    'Tabela_PANORAMA_PROMORAR'[Status ORÇAMENTO na etapa de Projeto] = "Finalizado", "Finalizada a consolidação do orçamento",
+			    'Tabela_PANORAMA_PROMORAR'[Status ORÇAMENTO na etapa de Projeto] = "Em Andamento", "Em Consolidação do orçamento",
+			    
+			    -- 4. Executivo
+			    'Tabela_PANORAMA_PROMORAR'[Status EXECUTIVO na etapa de Projeto] = "Finalizado", "Finalizada a consolidação dos projetos executivos",
+			    'Tabela_PANORAMA_PROMORAR'[Status EXECUTIVO na etapa de Projeto] = "Em Andamento", "Em consolidação dos projetos executivos",
+			    
+			    -- 5. Estudos / Conceitual
+			    'Tabela_PANORAMA_PROMORAR'[Status ESTUDOS, CONCEITUAL ou BASICO na etapa de Projeto] = "Finalizado", "Finalizada a consolidação do conceito",
+			    'Tabela_PANORAMA_PROMORAR'[Status ESTUDOS, CONCEITUAL ou BASICO na etapa de Projeto] = "Em Andamento", "Em consolidação do conceito",
+			    
+			    -- 6. Verificação de Início (Caso Falso)
+			    'Tabela_PANORAMA_PROMORAR'[Etapa de Projeto iniciada] = FALSE(), "Não Iniciado",
+			    
+			    -- Valor padrão caso nada acima seja atendido (opcional)
+			    "Aguardando Dados"
+			)
+			```
+		lineageTag: 4d22278a-1fc4-44c7-85d0-ef333a07745c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status etapa Elegibilidade' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    
+			    -- 1. Aprovado COM condicionantes (Usa && para representar o "E" do Excel)
+			    'Tabela_PANORAMA_PROMORAR'[Status APROVAÇÃO BID - DOCUMENTOS ELEGIBILIDADE na etapa de Elegibilidade] = "Finalizado" && 
+			    'Tabela_PANORAMA_PROMORAR'[Tem Condicionantes na Etapa de Elegibilidade] = TRUE(), 
+			    "Elegibilidade condicionada",
+			
+			    -- 2. Aprovado SEM condicionantes (Se passou do 1, é pq não tem condicionante)
+			    'Tabela_PANORAMA_PROMORAR'[Status APROVAÇÃO BID - DOCUMENTOS ELEGIBILIDADE na etapa de Elegibilidade] = "Finalizado", 
+			    "Elegibilidade Concluída",
+			
+			    -- 3. Em análise
+			    'Tabela_PANORAMA_PROMORAR'[Status APROVAÇÃO BID - DOCUMENTOS ELEGIBILIDADE na etapa de Elegibilidade] = "Em Andamento", 
+			    "Em análise da elegibilidade pelo BID",
+			
+			    -- 4. Anexos Finalizados
+			    'Tabela_PANORAMA_PROMORAR'[Status anexos na etapa de elegibilidade] = "Finalizado", 
+			    "Finalizada a consolidação dos anexos para o BID",
+			
+			    -- 5. Anexos Em Andamento
+			    'Tabela_PANORAMA_PROMORAR'[Status anexos na etapa de elegibilidade] = "Em Andamento", 
+			    "Em consolidação dos anexos para o BID",
+			
+			    -- 6. Anexos Não Iniciado
+			    'Tabela_PANORAMA_PROMORAR'[Status anexos na etapa de elegibilidade] = "Não Iniciado", 
+			    "Não Iniciado",
+			
+			    -- 7. Etapa não iniciada
+			    'Tabela_PANORAMA_PROMORAR'[Etapa de Elegibilidade iniciada] = FALSE(), 
+			    "Não Iniciado",
+			
+			    -- Caso nenhuma condição seja atendida
+			    "Aguardando Dados"
+			)
+			```
+		lineageTag: 334e011b-6f7d-408a-840b-685e733b1346
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status etapa Aprovação' = ```
+			
+			SWITCH(
+			    TRUE(),
+			
+			    -- 1. Pacote de Projetos Finalizado
+			    'Tabela_PANORAMA_PROMORAR'[Status PACOTE DE PROJETOS PARA OBRA na etapa de Aprovação] = "Finalizado", 
+			    "Pacote de projetos para Obras Concluído",
+			
+			    -- 2. Pacote de Projetos Em Andamento
+			    'Tabela_PANORAMA_PROMORAR'[Status PACOTE DE PROJETOS PARA OBRA na etapa de Aprovação] = "Em Andamento", 
+			    "Pacote de projetos para Obras em andamento",
+			
+			    -- 3. Aprovação Finalizada
+			    'Tabela_PANORAMA_PROMORAR'[Status APROVAÇÃO na etapa de Aprovação] = "Finalizado", 
+			    "Aprovações concluídas",
+			
+			    -- 4. Aprovação Em Andamento (Com texto dinâmico e contagens)
+			    'Tabela_PANORAMA_PROMORAR'[Status APROVAÇÃO na etapa de Aprovação] = "Em Andamento", 
+			    "Aprovações em trâmite (" & 
+			    'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém APROVAÇÃO que tem início real e não tem término real na etapa de Aprovação] & "/" & 
+			    'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém APROVAÇÃO na etapa de Aprovação] & ") e a iniciar (" & 
+			    'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém APROVAÇÃO que não tem início real na etapa de Aprovação] & "/" & 
+			    'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém APROVAÇÃO na etapa de Aprovação] & ")",
+			
+			    -- 6. Não se aplica
+			    'Tabela_PANORAMA_PROMORAR'[Pacote de Trabalho] = BLANK(), 
+			    "Não se aplica",
+			
+			    -- 5. Não Iniciado
+			    'Tabela_PANORAMA_PROMORAR'[Etapa de Aprovação iniciada] = FALSE(), 
+			    "Não Iniciado",
+			
+			    -- 6. Não se aplica
+			    'Tabela_PANORAMA_PROMORAR'[Existe etapa de aprovação] = FALSE(),
+			    "Não se aplica",
+			
+			    -- Valor padrão caso nada acima seja atendido
+			    "Aguardando Dados"
+			)
+			```
+		lineageTag: 49c96994-88df-4dcb-83ed-10947301e03d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status etapa Documentos Socioambientais' = ```
+			
+			SWITCH(
+			    TRUE(),
+			
+			    -- 1. Consulta Pública Finalizada
+			    'Tabela_PANORAMA_PROMORAR'[Status CONSULTA PÚBLICA (sem RELATÓRIO)na etapa de Documentos Socioambientais] = "Finalizado", 
+			    "Consulta Pública realizada",
+			
+			    -- 2. Consulta Pública Em Andamento
+			    'Tabela_PANORAMA_PROMORAR'[Status CONSULTA PÚBLICA (sem RELATÓRIO)na etapa de Documentos Socioambientais] = "Em Andamento", 
+			    "Em elaboração da Consulta Pública",
+			
+			    -- 3. Aprovação Finalizada
+			    'Tabela_PANORAMA_PROMORAR'[Status APROVAÇÃOna etapa de Documentos Socioambientais] = "Finalizado", 
+			    "Análise da Documentação BID finalizada",
+			
+			    -- 4. Aprovação Em Andamento
+			    'Tabela_PANORAMA_PROMORAR'[Status APROVAÇÃOna etapa de Documentos Socioambientais] = "Em Andamento", 
+			    "Em análise da documentação pelo BID",
+			
+			    -- 5. PER/PGAS Finalizado
+			    'Tabela_PANORAMA_PROMORAR'[Status PER ou PGAS e AIAS (que não tem APROVAÇÃO) na etapa de Documentos Socioambientais] = "Finalizado", 
+			    "Elaboração dos documentos finalizados",
+			
+			    -- 6. PER/PGAS Em Andamento (Com contagens dinâmicas)
+			    'Tabela_PANORAMA_PROMORAR'[Status PER ou PGAS e AIAS (que não tem APROVAÇÃO) na etapa de Documentos Socioambientais] = "Em Andamento", 
+			    "Em elaboração (" & 
+			    'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PER ou PGAS e AIAS (que não tem APROVAÇÃO) que tem inicio real e não tem término real na etapa de Documentos Socioambientais] & "/" & 
+			    'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PER ou PGAS e AIAS (que não tem APROVAÇÃO) na etapa de Documentos Socioambientais] & ") e a iniciar (" & 
+			    'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PER ou PGAS e AIAS (que não tem APROVAÇÃO) que não tem início real na etapa de Documentos Socioambientais] & "/" & 
+			    'Tabela_PANORAMA_PROMORAR'[Quantidade de linhas que contém PER ou PGAS e AIAS (que não tem APROVAÇÃO) na etapa de Documentos Socioambientais] & ")",
+			
+			    -- 7. Não Iniciado
+			    'Tabela_PANORAMA_PROMORAR'[Etapa de Documentos Socioambientais iniciada] = FALSE(), 
+			    "Não Iniciado",
+			
+			    -- Valor padrão
+			    "Aguardando Dados"
+			)
+			```
+		lineageTag: f2737dda-5ca1-404c-876c-760507300adb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status etapa Licitação e OS' = ```
+			
+			SWITCH(
+			    TRUE(),
+			
+			    -- 1. Emissão de OS Finalizada
+			    'Tabela_PANORAMA_PROMORAR'[Status_EmissaoOS_Licitacao] = "Finalizado", 
+			    "OS emitida",
+			
+			    -- 2. Emissão de OS Em Andamento
+			    'Tabela_PANORAMA_PROMORAR'[Status_EmissaoOS_Licitacao] = "Em Andamento", 
+			    "OS em emissão",
+			
+			    -- 3. Publicação do Edital Finalizada
+			    'Tabela_PANORAMA_PROMORAR'[Status_PublicacaoEdital_Licitacao] = "Finalizado", 
+			    "Publicada, em processo Licitatório",
+			
+			    -- 4. Publicação do Edital Em Andamento
+			    'Tabela_PANORAMA_PROMORAR'[Status_PublicacaoEdital_Licitacao] = "Em Andamento", 
+			    "Em preparação para publicação",
+			
+			    -- 5. Não Iniciado (Agora referenciando a coluna que acabamos de criar)
+			    'Tabela_PANORAMA_PROMORAR'[Etapa de Licitação e OS iniciada] = FALSE(), 
+			    "Não Iniciado",
+			
+			    -- Valor Padrão
+			    "Aguardando Dados"
+			)
+			```
+		lineageTag: 506523c4-e70a-41de-88cf-9ddb8e3be070
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status etapa Obra' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    
+			    -- 1. Obra Finalizada
+			    'Tabela_PANORAMA_PROMORAR'[Status_Execucao_Obra] = "Finalizado", "Obra concluída",
+			    
+			    -- 2. Obra Em Andamento
+			    'Tabela_PANORAMA_PROMORAR'[Status_Execucao_Obra] = "Em Andamento", "Obra em andamento",
+			    
+			    -- 3. Obra Não Iniciada
+			    'Tabela_PANORAMA_PROMORAR'[Status_Execucao_Obra] = "Não Iniciado", "Não Iniciado",
+			    
+			    -- Valor padrão (caso vazio)
+			    "Não Iniciado"
+			)
+			```
+		lineageTag: b6c9c502-489b-411d-b343-1d01b5d277e2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONCAT2 =
+			
+			
+			VAR Etapa_Atual = Tabela_PANORAMA_PROMORAR[Etapa_2]
+			
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        Etapa_Atual = "Projeto", Etapa_Atual&Tabela_PANORAMA_PROMORAR[Status etapa projeto],
+			        Etapa_Atual = "Elegibilidade BID", Etapa_Atual&Tabela_PANORAMA_PROMORAR[Status etapa Elegibilidade],
+			        Etapa_Atual = "Aprovação", Etapa_Atual&Tabela_PANORAMA_PROMORAR[Status etapa Aprovação],
+			        Etapa_Atual = "Licitação e  OS", Etapa_Atual&Tabela_PANORAMA_PROMORAR[Status etapa Licitação e OS],
+			        Etapa_Atual = "Documentos Socioambientais", Etapa_Atual&Tabela_PANORAMA_PROMORAR[Status etapa Documentos Socioambientais],
+			        Etapa_Atual = "Execução da Obra", Etapa_Atual&Tabela_PANORAMA_PROMORAR[Status etapa Obra],
+			        "X"
+			    )
+		lineageTag: a3948af3-6ef2-47c1-b3d1-59090feaef43
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHAVE =
+			
+			
+			VAR CONCAT = Tabela_PANORAMA_PROMORAR[CONCAT2]
+			RETURN
+			
+			IF(
+			    CONTAINSSTRING(CONCAT,"/"),
+			    LEFT(CONCAT,30),
+			    CONCAT
+			)
+		lineageTag: 5af39034-0519-46ed-b466-c5c6f87efee8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Etapa
+		dataType: string
+		lineageTag: 2a55fa43-974f-400e-832d-8dbe1ea1c4f4
+		summarizeBy: none
+		sourceColumn: Etapa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pacote de Trabalho'
+		dataType: string
+		lineageTag: 7bb5c89e-02c0-45de-844c-0b4da9e4dd56
+		summarizeBy: none
+		sourceColumn: Pacote de Trabalho
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dim_Etapa_2.ID'
+		dataType: double
+		lineageTag: 2b4aee41-510f-4019-8434-531563108441
+		summarizeBy: count
+		sourceColumn: Dim_Etapa_2.ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Grau de Prioridade'
+		dataType: double
+		formatString: 0
+		lineageTag: b611093d-6cbb-46fa-a63e-8725b6f4904b
+		summarizeBy: sum
+		sourceColumn: Grau de Prioridade
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Índice
+		dataType: int64
+		formatString: 0
+		lineageTag: 1cf5df36-5a60-43af-8fa0-391d97806777
+		summarizeBy: sum
+		sourceColumn: Índice
+
+		annotation SummarizationSetBy = Automatic
+
+	column Par
+		dataType: int64
+		formatString: 0
+		lineageTag: 359a0728-c12c-4a5b-9dff-892b7de75930
+		summarizeBy: sum
+		sourceColumn: Par
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlanodeAção_div
+		dataType: string
+		lineageTag: d507e94c-7eb9-4efe-97dd-18ab9f28e6eb
+		summarizeBy: none
+		sourceColumn: PlanodeAção_div
+
+		annotation SummarizationSetBy = Automatic
+
+	column PontodeAtenção_div
+		dataType: string
+		lineageTag: 4906a8da-cc61-4d40-9680-990ad6a93e2d
+		summarizeBy: none
+		sourceColumn: PontodeAtenção_div
+
+		annotation SummarizationSetBy = Automatic
+
+	column CoordenaçãoGeral_div
+		dataType: string
+		lineageTag: d1b695ac-b202-4e91-b20a-93b2e42f5321
+		summarizeBy: none
+		sourceColumn: CoordenaçãoGeral_div
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_Etapa_2 =
+			
+			
+			VAR Etapa_Atual = Tabela_PANORAMA_PROMORAR[Etapa_2]
+			
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        Etapa_Atual = "Projeto", Tabela_PANORAMA_PROMORAR[Status etapa projeto],
+			        Etapa_Atual = "Elegibilidade BID", Tabela_PANORAMA_PROMORAR[Status etapa Elegibilidade],
+			        Etapa_Atual = "Aprovação", Tabela_PANORAMA_PROMORAR[Status etapa Aprovação],
+			        Etapa_Atual = "Licitação e  OS", Tabela_PANORAMA_PROMORAR[Status etapa Licitação e OS],
+			        Etapa_Atual = "Documentos Socioambientais", Tabela_PANORAMA_PROMORAR[Status etapa Documentos Socioambientais],
+			        Etapa_Atual = "Execução da Obra", Tabela_PANORAMA_PROMORAR[Status etapa Obra],
+			        "X"
+			    )
+		lineageTag: 749afe6e-f252-4950-87b8-5ca2ed6934b1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OS (PL)' =
+			
+			
+			LOOKUPVALUE(PWA_ELEGIBILIDADE[OS do Prefeito],PWA_ELEGIBILIDADE[TítulodoProjeto_Tratado],Tabela_PANORAMA_PROMORAR[Ação])
+		formatString: Short Date
+		lineageTag: 14e91c9b-0db4-4edb-af91-c6f46872c4b8
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 9fb69047-dbc0-4b37-9e42-a47d0f8c616d
+			defaultHierarchy: LocalDateTable_b109bf39-33d1-41f9-b2c7-0c49fbe5fd5e.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OS (REAL)' =
+			
+			
+			VAR AcaoAtual = Tabela_PANORAMA_PROMORAR[Ação]
+			
+			RETURN
+			CALCULATE(
+			    MAXX(
+			        FILTER(
+			            ALL(PWA_ELEGIBILIDADE_TAREFAS_N1),
+			            PWA_ELEGIBILIDADE_TAREFAS_N1[NomedoProjeto_Tratado] = AcaoAtual &&
+			            PWA_ELEGIBILIDADE_TAREFAS_N1[NomedaTarefa] = "7. Emissão OS"
+			        ),
+			        PWA_ELEGIBILIDADE_TAREFAS_N1[DatadeTérminodaTarefa]
+			    )
+			)
+		formatString: Short Date
+		lineageTag: 93fc19e9-1576-4cb2-8ff1-8e2bde044583
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 27aef4c5-8885-4b5b-ac95-30e37dfed65a
+			defaultHierarchy: LocalDateTable_5993b874-bf19-4864-96dd-95de45799265.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Formataçao Fonte Ação' =
+			
+			
+			SWITCH(
+			    TRUE(),
+			    AND(Tabela_PANORAMA_PROMORAR[Etapa_2] <> "Aprovação",Tabela_PANORAMA_PROMORAR[Par] = 0), "A",
+			    AND(Tabela_PANORAMA_PROMORAR[Etapa_2] <> "Aprovação",Tabela_PANORAMA_PROMORAR[Par] = 1), "B",
+			    AND(Tabela_PANORAMA_PROMORAR[Etapa_2] = "Aprovação",Tabela_PANORAMA_PROMORAR[Grau de Prioridade] <> 0), "C",
+			    AND(AND(Tabela_PANORAMA_PROMORAR[Etapa_2] = "Aprovação",Tabela_PANORAMA_PROMORAR[Grau de Prioridade] = 0),Tabela_PANORAMA_PROMORAR[OS (REAL)]<=DATE(2026,3,31)), "C",
+			    AND(AND(Tabela_PANORAMA_PROMORAR[Etapa_2] = "Aprovação",Tabela_PANORAMA_PROMORAR[Grau de Prioridade] = 0),Tabela_PANORAMA_PROMORAR[OS (REAL)]>DATE(2026,3,31)), "D",
+			    "Z"
+			)
+		lineageTag: 47ee2214-6a02-4d8f-b460-7b56cb0985d9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Formatação Célula OS (PL) e OS (REAL)' = ```
+			
+			
+			VAR Data_hoje = TODAY()
+			VAR Diff = DATEDIFF(Data_hoje, Tabela_PANORAMA_PROMORAR[OS (REAL)], DAY)
+			
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        Tabela_PANORAMA_PROMORAR[Status_EmissaoOS_Licitacao] = "Finalizado", "Finalizado",
+			        AND(Tabela_PANORAMA_PROMORAR[Status_EmissaoOS_Licitacao] <> "Finalizado", Diff > 15), "mais que 15 dias",
+			        AND(Tabela_PANORAMA_PROMORAR[Status_EmissaoOS_Licitacao] <> "Finalizado", AND(Diff > 7, Diff <= 15)), "dentro de 15 dias",
+			        AND(Tabela_PANORAMA_PROMORAR[Status_EmissaoOS_Licitacao] <> "Finalizado", AND(Diff > 0, Diff <= 7)), "dentro de 7 dias",
+			        AND(Tabela_PANORAMA_PROMORAR[Status_EmissaoOS_Licitacao] <> "Finalizado", Diff <= -1), "Atrasado",
+			        "X"
+			    )
+			
+			```
+		lineageTag: 63d04a4a-84ea-4c7a-a769-244a4d9e163c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Formatação Fonte OS (PL) e OS (REAL)' = ```
+			
+			
+			SWITCH(
+			    TRUE(),
+			    Tabela_PANORAMA_PROMORAR[Etapa_2] = "Aprovação", "Azul",
+			    Tabela_PANORAMA_PROMORAR[Etapa_2] <> "Aprovação", Tabela_PANORAMA_PROMORAR[Formatação Célula OS (PL) e OS (REAL)],
+			    "X"
+			)
+			
+			```
+		lineageTag: 81879c5c-36fa-4c88-b3e8-f9a359915e0d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Formatação Fonte Prioridade' =
+			
+			
+			SWITCH(
+			    TRUE(),
+			    Tabela_PANORAMA_PROMORAR[Etapa_2] = "Aprovação", "Azul",
+			    Tabela_PANORAMA_PROMORAR[Etapa_2] <> "Aprovação", FORMAT(Tabela_PANORAMA_PROMORAR[Par],0),
+			    "X"
+			)
+		lineageTag: 9b910eb6-d9af-4696-878f-d30e65f5cbba
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tabela_PANORAMA_PROMORAR = m
+		mode: import
+		source = ```
+				let
+				    Fonte = PWA_ELEGIBILIDADE_TAREFAS,
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"NomedoProjeto_Tratado", "NomedeTarefaPai", "NomedaTarefa", "DatadeIníciodaTarefa", "DatadeTérminodaTarefa", "DatadeInícioRealdaTarefa", "DatadeTérminoRealdaTarefa"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Outras Colunas Removidas",{{"NomedoProjeto_Tratado", "Ação"}, {"NomedeTarefaPai", "Etapa"}, {"NomedaTarefa", "Pacote de Trabalho"}}),
+				    #"INICIO ADICIONAR ETAPA DE APROVAÇÃO" = #"Colunas Renomeadas",
+				    #"Linhas Filtradas" = Table.SelectRows(#"INICIO ADICIONAR ETAPA DE APROVAÇÃO", each Text.Contains([Ação], "Encosta")),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Linhas Filtradas", each ([Etapa] = "1. Projeto")),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Linhas Filtradas1","1. Projeto","3. Aprovação",Replacer.ReplaceText,{"Etapa"}),
+				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Valor Substituído",{"Ação", "Etapa"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Outras Colunas Removidas1"),
+				    #"Personalização Adicionada3" = Table.AddColumn(#"Duplicatas Removidas", "Personalizar", each #table({"Pacote de Trabalho","DatadeIníciodaTarefa","DatadeTérminodaTarefa","DatadeInícioRealdaTarefa","DatadeTérminoRealdaTarefa"},{{null,null,null,null,null}})),
+				    #"Personalizar Expandido" = Table.ExpandTableColumn(#"Personalização Adicionada3", "Personalizar", {"Pacote de Trabalho", "DatadeIníciodaTarefa", "DatadeTérminodaTarefa", "DatadeInícioRealdaTarefa", "DatadeTérminoRealdaTarefa"}, {"Pacote de Trabalho", "DatadeIníciodaTarefa", "DatadeTérminodaTarefa", "DatadeInícioRealdaTarefa", "DatadeTérminoRealdaTarefa"}),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Personalizar Expandido",{{"Pacote de Trabalho", type text}, {"DatadeIníciodaTarefa", type date}, {"DatadeTérminodaTarefa", type date}, {"DatadeInícioRealdaTarefa", type datetime}, {"DatadeTérminoRealdaTarefa", type datetime}}),
+				    Personalizar1 = Table.Combine({#"Colunas Renomeadas", #"Tipo Alterado3"}),
+				    #"TERMINO ADICIONAR ETAPA APROVAÇÃO" = Personalizar1,
+				    #"Índice Adicionado" = Table.AddIndexColumn(#"TERMINO ADICIONAR ETAPA APROVAÇÃO", "Índice", 1, 1, Int64.Type),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Índice Adicionado", {"Ação", "Etapa"}, PWA_ELEGIBILIDADE_TAREFAS_N1, {"NomedoProjeto_Tratado", "NomedaTarefa"}, "PRE_PWA_ELEGIBILIDADE_TAREFAS_N1", JoinKind.LeftOuter),
+				    #"PRE_PWA_ELEGIBILIDADE_TAREFAS_N1 Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "PRE_PWA_ELEGIBILIDADE_TAREFAS_N1", {"DatadeInícioRealdaTarefa", "DatadeTérminoRealdaTarefa"}, {"DatadeInícioRealdaEtapa", "DatadeTéminoRealdaEtapa"}),
+				    #"Coluna Duplicada" = Table.DuplicateColumn(#"PRE_PWA_ELEGIBILIDADE_TAREFAS_N1 Expandido", "Etapa", "Etapa - Copiar"),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Coluna Duplicada",{{"Etapa", "Etapa_"}, {"Etapa - Copiar", "Etapa"}}),
+				    #"Dividir Coluna por Delimitador" = Table.SplitColumn(#"Colunas Renomeadas2", "Etapa", Splitter.SplitTextByEachDelimiter({" "}, QuoteStyle.Csv, false), {"Etapa.1", "Etapa.2"}),
+				    #"Linhas Classificadas" = Table.Sort(#"Dividir Coluna por Delimitador",{{"Índice", Order.Ascending}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Linhas Classificadas",{"Etapa.1", "Índice"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Colunas Removidas",{{"Etapa.2", "Etapa"}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Colunas Renomeadas1", "Etapa_2", each if 
+				    List.Contains(
+				        {"Licitação","NO para OS","Emissão OS"},[Etapa])
+				then
+				    "Licitação e  OS"
+				else
+				    [Etapa]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"Etapa_2", type text}}),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Tipo Alterado", "Pacote de Trabalho_CAIXA_ALTA", each Text.Upper([Pacote de Trabalho])),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada1",{{"Pacote de Trabalho_CAIXA_ALTA", type text}}),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Tipo Alterado1",{"Etapa"}),
+				    #"Colunas Renomeadas3" = Table.RenameColumns(#"Colunas Removidas1",{{"Etapa_", "Etapa"}}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Colunas Renomeadas3",{"Ação", "Etapa", "Etapa_2", "Pacote de Trabalho", "Pacote de Trabalho_CAIXA_ALTA", "DatadeIníciodaTarefa", "DatadeTérminodaTarefa", "DatadeInícioRealdaTarefa", "DatadeTérminoRealdaTarefa", "DatadeInícioRealdaEtapa", "DatadeTéminoRealdaEtapa"}),
+				    #"Consultas Mescladas1" = Table.NestedJoin(#"Colunas Reordenadas", {"Etapa_2"}, Dim_Etapa_2, {"Etapa_2"}, "Dim_Etapa_2", JoinKind.LeftOuter),
+				    #"Dim_Etapa_2 Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas1", "Dim_Etapa_2", {"ID"}, {"Dim_Etapa_2.ID"}),
+				    #"Consultas Mescladas2" = Table.NestedJoin(#"Dim_Etapa_2 Expandido", {"Ação"}, PWA_ELEGIBILIDADE, {"TítulodoProjeto_Tratado"}, "PWA_ELEGIBILIDADE", JoinKind.LeftOuter),
+				    #"PWA_ELEGIBILIDADE Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas2", "PWA_ELEGIBILIDADE", {"Grau de Prioridade"}, {"Grau de Prioridade"}),
+				    #"Linhas Classificadas1" = Table.Sort(#"PWA_ELEGIBILIDADE Expandido",{{"Grau de Prioridade", Order.Ascending}, {"Ação", Order.Ascending}, {"Dim_Etapa_2.ID", Order.Ascending}}),
+				    #"Linhas Agrupadas" = Table.Group(#"Linhas Classificadas1", {"Ação"}, {{"Linhas", each _, type table [Ação=nullable text, Etapa=nullable text, Etapa_2=nullable text, Pacote de Trabalho=nullable text, Pacote de Trabalho_CAIXA_ALTA=nullable text, DatadeIníciodaTarefa=nullable date, DatadeTérminodaTarefa=nullable date, DatadeInícioRealdaTarefa=nullable datetime, DatadeTérminoRealdaTarefa=nullable datetime, DatadeInícioRealdaEtapa=nullable datetime, DatadeTéminoRealdaEtapa=nullable datetime, Dim_Etapa_2.ID=nullable number, Grau de Prioridade=nullable number]}}),
+				    #"Índice Adicionado1" = Table.AddIndexColumn(#"Linhas Agrupadas", "Índice", 1, 1, Int64.Type),
+				    #"Personalização Adicionada2" = Table.AddColumn(#"Índice Adicionado1", "Par", each if Number.Mod([Índice],2) = 0 then 1 else 0),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Personalização Adicionada2",{{"Par", Int64.Type}}),
+				    #"Linhas Expandido" = Table.ExpandTableColumn(#"Tipo Alterado2", "Linhas", {"Etapa", "Etapa_2", "Pacote de Trabalho", "Pacote de Trabalho_CAIXA_ALTA", "DatadeIníciodaTarefa", "DatadeTérminodaTarefa", "DatadeInícioRealdaTarefa", "DatadeTérminoRealdaTarefa", "DatadeInícioRealdaEtapa", "DatadeTéminoRealdaEtapa", "Dim_Etapa_2.ID", "Grau de Prioridade"}, {"Etapa", "Etapa_2", "Pacote de Trabalho", "Pacote de Trabalho_CAIXA_ALTA", "DatadeIníciodaTarefa", "DatadeTérminodaTarefa", "DatadeInícioRealdaTarefa", "DatadeTérminoRealdaTarefa", "DatadeInícioRealdaEtapa", "DatadeTéminoRealdaEtapa", "Dim_Etapa_2.ID", "Grau de Prioridade"}),
+				    #"Consultas Mescladas3" = Table.NestedJoin(#"Linhas Expandido", {"Ação", "Dim_Etapa_2.ID"}, PWA_ELEGIBILIDADE_TAREFAS_N0_aux_Panorama, {"NomedoProjeto_Tratado", "ID"}, "PWA_ELEGIBILIDADE_TAREFAS_N0_aux_Panorama", JoinKind.LeftOuter),
+				    #"PWA_ELEGIBILIDADE_TAREFAS_N0_aux_Panorama Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas3", "PWA_ELEGIBILIDADE_TAREFAS_N0_aux_Panorama", {"PlanodeAção_div", "PontodeAtenção_div", "CoordenaçãoGeral_div"}, {"PlanodeAção_div", "PontodeAtenção_div", "CoordenaçãoGeral_div"})
+				in
+				    #"PWA_ELEGIBILIDADE_TAREFAS_N0_aux_Panorama Expandido"
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

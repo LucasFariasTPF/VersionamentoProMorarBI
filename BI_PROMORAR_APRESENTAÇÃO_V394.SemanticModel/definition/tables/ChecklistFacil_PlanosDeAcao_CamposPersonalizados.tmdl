@@ -1,0 +1,132 @@
+table ChecklistFacil_PlanosDeAcao_CamposPersonalizados
+	lineageTag: df205dc9-7f0a-4937-b417-aaa4badf9133
+
+	column Cod_PlanAcao
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b30905b-f73e-4bfc-8258-c01b7284e805
+		summarizeBy: none
+		sourceColumn: Cod_PlanAcao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cod_Avaliacao
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d137be1-d9f6-42d0-a348-f4be557624d8
+		summarizeBy: sum
+		sourceColumn: Cod_Avaliacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column AreaID
+		dataType: int64
+		formatString: 0
+		lineageTag: afff6a05-6110-4643-84c3-dc6bf3cb90ef
+		summarizeBy: count
+		sourceColumn: AreaID
+
+		annotation SummarizationSetBy = Automatic
+
+	column itemID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d2cd315-9f6e-4eaf-a08f-7a539415549b
+		summarizeBy: count
+		sourceColumn: itemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Campo_Personalizado
+		dataType: string
+		lineageTag: 4d0cd4e2-5f76-4673-bd4e-d778cb031036
+		summarizeBy: none
+		sourceColumn: Campo_Personalizado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Campo_Personalizado_Resposta
+		dataType: string
+		lineageTag: ed263ee4-7c12-45ef-89ad-e49985420647
+		summarizeBy: none
+		sourceColumn: Campo_Personalizado_Resposta
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prazo para Correção'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 5c78f5b2-9ef1-4bcf-8528-7b275d1d47bf
+		summarizeBy: none
+		sourceColumn: Prazo para Correção
+
+		variation Variation
+			isDefault
+			relationship: 81607d42-07ba-412b-9d9f-1b58c6528281
+			defaultHierarchy: LocalDateTable_3a7a3ee3-e3ea-488a-b29d-1fa444216036.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Farol = ```
+			
+			VAR DataAtual = TODAY()
+			VAR StatusAtividade = 
+			    LOOKUPVALUE(
+			        ChecklistFacil_PlanosDeAcao[Status], 
+			        ChecklistFacil_PlanosDeAcao[Cod_PlanAcao],
+			        ChecklistFacil_PlanosDeAcao_CamposPersonalizados[Cod_PlanAcao]  
+			    )
+			RETURN
+			IF(
+			    StatusAtividade <> "Concluído" && ChecklistFacil_PlanosDeAcao_CamposPersonalizados[Prazo Corrigido] < DataAtual,
+			    "Atrasado",
+			    "No Prazo"
+			)
+			```
+		lineageTag: dca354f0-94c1-44a2-805b-779655368f2c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prazo Corrigido' =
+			
+			CALCULATE(
+			    MAX(ChecklistFacil_PlanosDeAcao_CamposPersonalizados[Campo_Personalizado_Resposta]),
+			    FILTER(
+			        ChecklistFacil_PlanosDeAcao_CamposPersonalizados,
+			        ChecklistFacil_PlanosDeAcao_CamposPersonalizados[Cod_PlanAcao] = EARLIER(ChecklistFacil_PlanosDeAcao_CamposPersonalizados[Cod_PlanAcao]) &&
+			        ChecklistFacil_PlanosDeAcao_CamposPersonalizados[Campo_Personalizado] = "Prazo para correção"
+			    )
+			)
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: d53b72ab-fb58-48f4-bda0-1d4ec1d7d212
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 416d59d4-698d-4f3e-a2b1-7b329d0a0558
+			defaultHierarchy: LocalDateTable_11acad46-7cf4-4b05-93c5-22900c6e755e.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition ChecklistFacil_PlanosDeAcao_CamposPersonalizados = m
+		mode: import
+		queryGroup: CHECKLIST
+		source =
+				let
+				    Fonte = DB_PLUG,
+				    dbo_ChecklistFacil_PlanosDeAcao_CamposPersonalizados = Fonte{[Schema="dbo",Item="ChecklistFacil_PlanosDeAcao_CamposPersonalizados"]}[Data],
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(dbo_ChecklistFacil_PlanosDeAcao_CamposPersonalizados, "Prazo para Correção", each if [Campo_Personalizado] = "Prazo para Correção" then [Campo_Personalizado_Resposta] else null),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna Condicional Adicionada",{{"Prazo para Correção", type datetime}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

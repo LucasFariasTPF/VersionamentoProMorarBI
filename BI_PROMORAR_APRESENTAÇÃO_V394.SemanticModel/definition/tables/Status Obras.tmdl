@@ -1,0 +1,31 @@
+table 'Status Obras'
+	lineageTag: 8d885278-7260-40d5-89b4-ff6e768f7fd4
+
+	column Contrato
+		dataType: string
+		lineageTag: 598576bf-dcad-422c-bca3-84a12baa4c46
+		summarizeBy: none
+		sourceColumn: Contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column Situação
+		dataType: string
+		lineageTag: 733a2f6b-bed6-42be-bd00-bb4ab7efaf72
+		summarizeBy: none
+		sourceColumn: Situação
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Status Obras' = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("jZLNTsJAFIVf5YaVJlj7A+IWKvEPEwLKhhByaS8wpp3BmWIib2NcGBeu3LHtizktaEQG6KpdfOfcc8/cfr/U5IFQCSpoiYTA9YbDnlMql+rQYgFLUJYG5S2oUgRyjZCPHCO4lDRJvyQTEBL4GIWoiljaeyxDBH9KamxE2iTHLMKYeCLAvb0zD1MzTN+Fgna6HEVMTwaCrggs8EU85yxEHTYU0KC4SFjHHFbwRwuucGRBN30TcCNU+gE9HS6zbuOMorWuGUOdh6vMK6mkYEoFw+gJ+j9gIuvGZP+vIJRPc4L7dMl3EH+CXyAPGJ/o74uCIy1l6tiosT3bsSq2fX7q2m4VTEs9SG2YLzWzsmNo4YJkPsHK/Y2+WoScLfRrZRXWJTE+xQJkg5jMi+joyyPdfWBW7dy1MY8m6atkaN63Q4rkMyar02509gMKruMRk2yUpzqBZoIzBNvbVaNTy2r0shp1wCCap58hbgDVDKjsAZxfYOshfpDKQcQ9jDhnhxH7MFLbjexpct2ju9nj4Bs=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Contrato = _t, Situação = _t])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

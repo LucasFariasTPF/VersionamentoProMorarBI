@@ -1,0 +1,79 @@
+table BD_CFIN_MESES
+	lineageTag: 5780b88f-5b6d-4136-bb93-211ea37682d1
+
+	column Id_Contrato
+		dataType: int64
+		formatString: 0
+		lineageTag: ca6ee8e9-0cfa-4785-bb86-b99d8e1bbb9b
+		summarizeBy: sum
+		sourceColumn: Id_Contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumContrato
+		dataType: string
+		lineageTag: 8d4122a6-7dd6-4f79-aa47-c3d521338bb2
+		summarizeBy: none
+		sourceColumn: NumContrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column Versao
+		dataType: int64
+		formatString: 0
+		lineageTag: 365ab68b-f381-4470-ac1c-b1eb02365197
+		summarizeBy: sum
+		sourceColumn: Versao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: 38cad0bb-ca72-4904-b730-6beeb1930104
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesAno
+		dataType: string
+		lineageTag: 533264dd-b448-43ce-a493-63a72ac9bde7
+		summarizeBy: none
+		sourceColumn: MesAno
+
+		annotation SummarizationSetBy = Automatic
+
+	column Previsto
+		dataType: double
+		lineageTag: 56addfe9-b13a-40a3-8849-cbc4a0754d3a
+		summarizeBy: sum
+		sourceColumn: Previsto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Realizado
+		dataType: double
+		lineageTag: 5f8fda40-8ac2-420c-bbb2-3fe5f0c75c53
+		summarizeBy: sum
+		sourceColumn: Realizado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition BD_CFIN_MESES = m
+		mode: import
+		queryGroup: BD_
+		source =
+				let
+				    Fonte = DB_PLUG,
+				    dbo_BD_CFIN_MESES = Fonte{[Schema="dbo",Item="BD_CFIN_MESES"]}[Data]
+				in
+				    dbo_BD_CFIN_MESES
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

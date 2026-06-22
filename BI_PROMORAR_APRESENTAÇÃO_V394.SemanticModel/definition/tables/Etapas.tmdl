@@ -1,0 +1,282 @@
+table Etapas
+	lineageTag: 901ae25d-46b1-49f7-bacb-ea627de7af9e
+
+	measure 'Codigo SVG Barra de Progresso' = ```
+			
+			VAR StatusProjetos = 
+			    VAR ValorProjetos = SELECTEDVALUE(RESUMO[PROJETOS])
+			    RETURN
+			        SWITCH(
+			            ValorProjetos,
+			            "NÃO SE APLICA", "Não Se Aplica",
+			            "APROVADO", "Concluido",
+			            "CONDICIONANTE", "Concluído com Condicionante",
+			            "EM ELABORAÇÃO", "Em Andamento",
+			            "AGUARDANDO ENVIO AO BID", "Em Andamento",
+			            "AGUARDANDO BID", "Em Andamento",
+			            "REVISÃO PENDENTE", "Em Andamento",
+			            "Pendente"
+			        )
+			
+			VAR StatusElegibilidade = 
+			    VAR ValorElegibilidade = SELECTEDVALUE(RESUMO[ELEGIBILIDADE])
+			    RETURN
+			        SWITCH(
+			            ValorElegibilidade,
+			            "NÃO SE APLICA", "Não Se Aplica",
+			            "APROVADO", "Concluido",
+			            "CONDICIONANTE", "Concluído com Condicionante",
+			            "EM ELABORAÇÃO", "Em Andamento",
+			            "AGUARDANDO ENVIO AO BID", "Em Andamento",
+			            "AGUARDANDO BID", "Em Andamento",
+			            "REVISÃO PENDENTE", "Em Andamento",
+			            "Pendente"
+			        )
+			
+			VAR StatusLicitacao = 
+			    VAR ValorLicitacao = SELECTEDVALUE(RESUMO[LICITAÇÃO])
+			    RETURN
+			        SWITCH(
+			            ValorLicitacao,
+			            "NÃO SE APLICA", "Não Se Aplica",
+			            "CONTRATO ASSINADO", "Concluido",
+			            "EM ELABORAÇÃO DE EDITAL", "Em Andamento",
+			            "CPF", "Em Andamento",
+			            "PGM", "Em Andamento",
+			            "EDITAL PUBLICADO", "Em Andamento",
+			            "ANALISE DE PROPOSTAS", "Em Andamento",
+			            "PRAZO DE RECURSO","Em Andamento",
+			            "A INICIAR", "Em preparação para iniciar",
+			            "NÃO INICIADO", "Pendente",
+			            "Pendente"
+			        )
+			
+			VAR StatusNoParaOs = 
+			    VAR ValorNoParaOs = SELECTEDVALUE(RESUMO[NO PARA OS])
+			    VAR ValorProjetos = SELECTEDVALUE(RESUMO[PROJETOS])
+			    VAR ValorElegibilidade = SELECTEDVALUE(RESUMO[ELEGIBILIDADE])
+			    VAR ValorLicitacao = SELECTEDVALUE(RESUMO[LICITAÇÃO])
+			    RETURN
+			        SWITCH(
+			            ValorNoParaOs,
+			            "NÃO SE APLICA", "Não Se Aplica",
+			            "APROVADO", "Concluido",
+			            "CONDICIONANTE", "Concluído com Condicionante",
+			            "EM ELABORAÇÃO", "Em Andamento",
+			            "AGUARDANDO ENVIO AO BID", "Em Andamento",
+			            "AGUARDANDO BID", "Em Andamento",
+			            "REVISÃO PENDENTE", "Em Andamento",
+			            IF(
+			                (ValorProjetos = "APROVADO" || ValorProjetos = "CONDICIONANTE") &&
+			                (ValorElegibilidade = "APROVADO" || ValorElegibilidade = "CONDICIONANTE") &&
+			                ValorLicitacao = "CONTRATO ASSINADO",
+			                "Em preparação para iniciar",
+			                "Pendente"
+			            )
+			        )
+			
+			VAR StatusObra = 
+			    VAR ValorObra = SELECTEDVALUE(RESUMO[OBRA])
+			    RETURN
+			        SWITCH(
+			            ValorObra,
+			            "NÃO SE APLICA", "Não Se Aplica",
+			            "PARALISADA", "Paralisada",
+			            "CONCLUÍDA", "Concluido",
+			            "EM ANDAMENTO", "Em Andamento",
+			            "Pendente"
+			        )
+			
+			VAR StatusObraConcluida = 
+			    VAR ValorObra = SELECTEDVALUE(RESUMO[OBRA])
+			    RETURN
+			        IF(ValorObra = "CONCLUÍDA", "Concluido", "Pendente")
+			
+			VAR CorCirculoProjetos = 
+			    SWITCH(
+			        StatusProjetos,
+			        "Concluido", "#34C759",
+			        "Concluído com Condicionante", "#34C759",
+			        "Em Andamento", "#007AFF",
+			        "Não Se Aplica", "#FFA500",
+			        "#E5E5EA"
+			    )
+			VAR CorTextoProj = IF(StatusProjetos = "Pendente", "#999999", "#000000")
+			VAR TamanhoCirculoProjetos = IF(StatusProjetos = "Em Andamento", "12", "10")
+			
+			VAR CorCirculoElegibilidade = 
+			    SWITCH(
+			        StatusElegibilidade,
+			        "Concluido", "#34C759",
+			        "Concluído com Condicionante", "#34C759",
+			        "Em Andamento", "#007AFF",
+			        "Não Se Aplica", "#FFA500",
+			        "#E5E5EA"
+			    )
+			VAR CorTextoEleg = IF(StatusElegibilidade = "Pendente", "#999999", "#000000")
+			VAR TamanhoCirculoElegibilidade = IF(StatusElegibilidade = "Em Andamento", "12", "10")
+			
+			VAR CorCirculoLicitacao = 
+			    SWITCH(
+			        StatusLicitacao,
+			        "Concluido", "#34C759",
+			        "Concluído com Condicionante", "#34C759",
+			        "Em Andamento", "#007AFF",
+			        "Em preparação para iniciar", "#FF9500",
+			        "Não Se Aplica", "#FFA500",
+			        "#E5E5EA"
+			    )
+			VAR CorTextoLici = IF(StatusLicitacao = "Pendente", "#999999", "#000000")
+			VAR TamanhoCirculoLicitacao = 
+			    SWITCH(
+			        StatusLicitacao,
+			        "Em Andamento", "12",
+			        "Em preparação para iniciar", "11",
+			        "10"
+			    )
+			
+			VAR CorCirculoNoParaOs = 
+			    SWITCH(
+			        StatusNoParaOs,
+			        "Concluido", "#34C759",
+			        "Concluído com Condicionante", "#34C759",
+			        "Em Andamento", "#007AFF",
+			        "Em preparação para iniciar", "#FF9500",
+			        "Não Se Aplica", "#FFA500",
+			        "#E5E5EA"
+			    )
+			VAR CorTextoNoPara = IF(StatusNoParaOs = "Pendente", "#999999", "#000000")
+			VAR TamanhoCirculoNoParaOs = 
+			    SWITCH(
+			        StatusNoParaOs,
+			        "Em Andamento", "12",
+			        "Em preparação para iniciar", "11",
+			        "10"
+			    )
+			
+			VAR CorCirculoObra = 
+			    SWITCH(
+			        StatusObra,
+			        "Concluido", "#34C759",
+			        "Concluído com Condicionante", "#34C759",
+			        "Em Andamento", "#007AFF",
+			        "Não Se Aplica", "#FFA500",
+			        "#E5E5EA"
+			    )
+			VAR CorTextoObra = IF(StatusObra = "Pendente", "#999999", "#000000")
+			VAR TamanhoCirculoObra = IF(StatusObra = "Em Andamento", "12", "10")
+			
+			VAR CorCirculoObraConcluida = 
+			    SWITCH(
+			        StatusObraConcluida,
+			        "Concluido", "#34C759",
+			        "Concluído com Condicionante", "#34C759",
+			        "Em Andamento", "#007AFF",
+			        "Não Se Aplica", "#FFA500",
+			        "#E5E5EA"
+			    )
+			VAR CorTextoObraConcl = IF(StatusObraConcluida = "Pendente", "#999999", "#000000")
+			VAR TamanhoCirculoObraConcluida = IF(StatusObraConcluida = "Em Andamento", "12", "10")
+			
+			VAR Segmento1 = 
+			    IF((StatusProjetos = "Concluido" || StatusProjetos = "Concluído com Condicionante") && (StatusElegibilidade = "Concluido" || StatusElegibilidade = "Concluído com Condicionante"), "#34C759",
+			       IF((StatusProjetos = "Em Andamento" || StatusProjetos = "Concluido" || StatusProjetos = "Concluído com Condicionante") && 
+			          (StatusElegibilidade = "Em Andamento" || StatusElegibilidade = "Concluido" || StatusElegibilidade = "Concluído com Condicionante"), "#007AFF", "#E5E5EA"))
+			
+			VAR Segmento2 = 
+			    IF((StatusElegibilidade = "Concluido" || StatusElegibilidade = "Concluído com Condicionante") && (StatusLicitacao = "Concluido" || StatusLicitacao = "Concluído com Condicionante"), "#34C759",
+			       IF((StatusElegibilidade = "Em Andamento" || StatusElegibilidade = "Concluido" || StatusElegibilidade = "Concluído com Condicionante") && 
+			          (StatusLicitacao = "Em Andamento" || StatusLicitacao = "Concluido" || StatusLicitacao = "Concluído com Condicionante" || StatusLicitacao = "Em preparação para iniciar"), "#007AFF", "#E5E5EA"))
+			
+			VAR Segmento3 = 
+			    IF((StatusLicitacao = "Concluido" || StatusLicitacao = "Concluído com Condicionante") && (StatusNoParaOs = "Concluido" || StatusNoParaOs = "Concluído com Condicionante"), "#34C759",
+			       IF((StatusLicitacao = "Em Andamento" || StatusLicitacao = "Concluido" || StatusLicitacao = "Concluído com Condicionante") && 
+			          (StatusNoParaOs = "Em Andamento" || StatusNoParaOs = "Concluido" || StatusNoParaOs = "Concluído com Condicionante" || StatusNoParaOs = "Em preparação para iniciar"), "#007AFF", "#E5E5EA"))
+			
+			VAR Segmento4 = 
+			    IF((StatusNoParaOs = "Concluido" || StatusNoParaOs = "Concluído com Condicionante") && (StatusObra = "Concluido" || StatusObra = "Concluído com Condicionante"), "#34C759",
+			       IF((StatusNoParaOs = "Em Andamento" || StatusNoParaOs = "Concluido" || StatusNoParaOs = "Concluído com Condicionante") && 
+			          (StatusObra = "Em Andamento" || StatusObra = "Concluido" || StatusObra = "Concluído com Condicionante"), "#007AFF", "#E5E5EA"))
+			
+			VAR Segmento5 = 
+			    IF((StatusObra = "Concluido" || StatusObra = "Concluído com Condicionante") && (StatusObraConcluida = "Concluido" || StatusObraConcluida = "Concluído com Condicionante"), "#34C759",
+			       IF((StatusObra = "Em Andamento" || StatusObra = "Concluido" || StatusObra = "Concluído com Condicionante") && 
+			          (StatusObraConcluida = "Em Andamento" || StatusObraConcluida = "Concluido" || StatusObraConcluida = "Concluído com Condicionante"), "#007AFF", "#E5E5EA"))
+			
+			RETURN
+			"<svg viewBox='0 0 1280 170' xmlns='http://www.w3.org/2000/svg'>
+			  <rect x='10' y='10' width='1260' height='105' rx='8' ry='8' fill='#f5f5f5' stroke='#dddddd' stroke-width='1'/>
+			  <text x='640' y='30' font-family='SEGOE UI semibold, Arial, sans-serif' font-size='14' font-weight='bold' text-anchor='middle' fill='#333333'>PROGRESSO DA AÇÃO</text>
+			  <rect x='60' y='55' width='1160' height='8' rx='4' ry='4' fill='#E5E5EA'/>
+			  <rect x='60' y='55' width='232' height='8' rx='4' ry='4' fill='" & Segmento1 & "'/>
+			  <rect x='292' y='55' width='232' height='8' rx='4' ry='4' fill='" & Segmento2 & "'/>
+			  <rect x='524' y='55' width='232' height='8' rx='4' ry='4' fill='" & Segmento3 & "'/>
+			  <rect x='756' y='55' width='232' height='8' rx='4' ry='4' fill='" & Segmento4 & "'/>
+			  <rect x='988' y='55' width='232' height='8' rx='4' ry='4' fill='" & Segmento5 & "'/>
+			  <circle cx='60' cy='55' r='" & TamanhoCirculoProjetos & "' fill='" & CorCirculoProjetos & "' stroke='#ffffff' stroke-width='2'/>
+			  <text x='60' y='85' font-family='SEGOE UI semibold, Arial, sans-serif' font-size='11' text-anchor='middle' fill='" & CorTextoProj & "' font-weight='bold'>PROJETOS</text>
+			  <text x='60' y='100' font-family='SEGOE UI semibold, Arial, sans-serif' font-size='10' text-anchor='middle' fill='#666666'>" & StatusProjetos & "</text>
+			  <circle cx='292' cy='55' r='" & TamanhoCirculoElegibilidade & "' fill='" & CorCirculoElegibilidade & "' stroke='#ffffff' stroke-width='2'/>
+			  <text x='292' y='85' font-family='SEGOE UI semibold, Arial, sans-serif' font-size='11' text-anchor='middle' fill='" & CorTextoEleg & "' font-weight='bold'>ELEGIBILIDADE</text>
+			  <text x='292' y='100' font-family='SEGOE UI semibold, Arial, sans-serif' font-size='10' text-anchor='middle' fill='#666666'>" & StatusElegibilidade & "</text>
+			  <circle cx='524' cy='55' r='" & TamanhoCirculoLicitacao & "' fill='" & CorCirculoLicitacao & "' stroke='#ffffff' stroke-width='2'/>
+			  <text x='524' y='85' font-family='SEGOE UI semibold, Arial, sans-serif' font-size='11' text-anchor='middle' fill='" & CorTextoLici & "' font-weight='bold'>LICITACAO</text>
+			  <text x='524' y='100' font-family='SEGOE UI semibold, Arial, sans-serif' font-size='10' text-anchor='middle' fill='#666666'>" & StatusLicitacao & "</text>
+			  <circle cx='756' cy='55' r='" & TamanhoCirculoNoParaOs & "' fill='" & CorCirculoNoParaOs & "' stroke='#ffffff' stroke-width='2'/>
+			  <text x='756' y='85' font-family='SEGOE UI semibold, Arial, sans-serif' font-size='11' text-anchor='middle' fill='" & CorTextoNoPara & "' font-weight='bold'>NO PARA OS</text>
+			  <text x='756' y='100' font-family='SEGOE UI semibold, Arial, sans-serif' font-size='10' text-anchor='middle' fill='#666666'>" & StatusNoParaOs & "</text>
+			  <circle cx='988' cy='55' r='" & TamanhoCirculoObra & "' fill='" & CorCirculoObra & "' stroke='#ffffff' stroke-width='2'/>
+			  <text x='988' y='85' font-family='SEGOE UI semibold, Arial, sans-serif' font-size='11' text-anchor='middle' fill='" & CorTextoObra & "' font-weight='bold'>OBRA</text>
+			  <text x='988' y='100' font-family='SEGOE UI semibold, Arial, sans-serif' font-size='10' text-anchor='middle' fill='#666666'>" & StatusObra & "</text>
+			  <circle cx='1220' cy='55' r='" & TamanhoCirculoObraConcluida & "' fill='" & CorCirculoObraConcluida & "' stroke='#ffffff' stroke-width='2'/>
+			  <text x='1220' y='85' font-family='SEGOE UI semibold, Arial, sans-serif' font-size='11' text-anchor='middle' fill='" & CorTextoObraConcl & "' font-weight='bold'>OBRA CONCLUIDA</text>
+			  <text x='1220' y='100' font-family='SEGOE UI semibold, Arial, sans-serif' font-size='10' text-anchor='middle' fill='#666666'>" & StatusObraConcluida & "</text>
+			</svg>"
+			```
+		lineageTag: d0eb9bb0-af2e-4d5d-864b-f0e27f22544f
+
+	column Ordem
+		formatString: 0
+		lineageTag: 93404219-bc4c-4ed3-bfc8-db0f8e549348
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Etapa
+		lineageTag: 8b8cbdfe-ad58-459b-aa79-822af9cfc08d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Etapa]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		lineageTag: 80d0ebe4-09b1-4ffd-976e-22b8b5d0842c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Status]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Etapas = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Ordem", INTEGER,
+				    "Etapa", STRING,
+				    "Status", STRING,
+				    {
+				        { 1, "PROJETOS", "Não Iniciado" },
+				        { 2, "ELEGIBILIDADE", "Não Iniciado" },
+				        { 3, "LICITAÇÃO", "Não Iniciado" },
+				        { 4, "NO PARA OS", "Não Iniciado" },
+				        { 5, "OBRA", "Não Iniciado" },
+				        { 6, "OBRA CONCLUÍDA", "Não Iniciado" }
+				    }
+				)
+
+	annotation PBI_Id = 859e778c2f5448b7a989456a4c681a24
+

@@ -1,0 +1,255 @@
+table PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS
+	lineageTag: 12de2f13-35a8-442a-af06-204dd942ac48
+
+	column IddeProjeto
+		dataType: string
+		lineageTag: b53ba2ff-895d-4362-aa5c-f2b33738c6fd
+		summarizeBy: none
+		sourceColumn: IddeProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedoProjeto
+		dataType: string
+		lineageTag: d9520a9f-6c74-4bd6-8a2a-eb76657e92be
+		summarizeBy: none
+		sourceColumn: NomedoProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column PredecessorTaskId
+		dataType: string
+		lineageTag: 6b633bf4-9c44-46d9-8b9c-54b739b71527
+		summarizeBy: none
+		sourceColumn: PredecessorTaskId
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Em Dia (Predecessoras)' =
+			
+			
+			LOOKUPVALUE(PWA_ELEGIBILIDADE_TAREFAS[Em Dia],PWA_ELEGIBILIDADE_TAREFAS[iddeTarefa],PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[PredecessorTaskId])
+		lineageTag: c2423c96-d51e-4a2e-bbe7-7eaa70c73dff
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Início Real (Predecessoras)' =
+			
+			
+			LOOKUPVALUE(PWA_ELEGIBILIDADE_TAREFAS[Início Real],PWA_ELEGIBILIDADE_TAREFAS[iddeTarefa],PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[PredecessorTaskId])
+		lineageTag: 595f4a89-9ad8-49fb-8428-a22a06cba6a2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tarefa tem alguma predecessora que não está em dia' = ```
+			
+			VAR TemNao = 
+			    CALCULATE(
+			        COUNTROWS(PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS),
+			        FILTER(
+			            PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS,
+			            PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[IddeTarefa] = EARLIER(PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[IddeTarefa])
+			            && PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[Em Dia (Predecessoras)] = "Não"
+			        )
+			    )
+			RETURN
+			    IF(TemNao > 0, "Sim", "Não")
+			```
+		lineageTag: 345bb87e-5cb0-49b9-8b5a-9dd0ca91d153
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tarefa tem alguma predecessora que não tem inicio real' = ```
+			
+			VAR TemNao = 
+			    CALCULATE(
+			        COUNTROWS(PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS),
+			        FILTER(
+			            PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS,
+			            PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[IddeTarefa] = EARLIER(PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[IddeTarefa])
+			            && PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[Início Real (Predecessoras)] = "Não"
+			        )
+			    )
+			RETURN
+			    IF(TemNao > 0, "Sim", "Não")
+			```
+		lineageTag: 962e5402-bad6-4c9b-8e69-65bc454b8573
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Situação (Predecessoras)' =
+			
+			
+			LOOKUPVALUE(PWA_ELEGIBILIDADE_TAREFAS[Situação Elegibilidade Tarefas],PWA_ELEGIBILIDADE_TAREFAS[iddeTarefa],PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[PredecessorTaskId])
+		lineageTag: 1fe42837-b364-445a-bdee-c7b3caa343cf
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Concluídas (Predecessoras)' =
+			
+			
+			IF(PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[Situação (Predecessoras)]="Concluído","Sim","Não")
+		lineageTag: 156de8ed-db12-4fae-85d5-c5e239484fb4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tarefa tem alguma predecessora que não está concluida' = ```
+			
+			VAR TemNao = 
+			    CALCULATE(
+			        COUNTROWS(PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS),
+			        FILTER(
+			            PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS,
+			            PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[IddeTarefa] = EARLIER(PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[IddeTarefa])
+			            && PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[Concluídas (Predecessoras)] = "Não"
+			        )
+			    )
+			RETURN
+			    IF(TemNao > 0, "Sim", "Não")
+			```
+		lineageTag: 57d64db5-4086-4325-8c78-b6782217df6a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NomedaTarefa (Predecessoras)' =
+			
+			
+			LOOKUPVALUE(PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa],PWA_ELEGIBILIDADE_TAREFAS[iddeTarefa],PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[PredecessorTaskId])
+		lineageTag: 09e7e8fd-4c1d-4b0f-9411-d8fa7a7f25cc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Índice (Predecessoras)' =
+			
+			
+			LOOKUPVALUE(PWA_ELEGIBILIDADE_TAREFAS[Índice],PWA_ELEGIBILIDADE_TAREFAS[iddeTarefa],PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[PredecessorTaskId])
+		formatString: 0
+		lineageTag: 14cfb56a-f5e5-4996-ae82-92c3c5c6afbe
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Predecessoras Concluídas (Predecessoras)' =
+			
+			
+			LOOKUPVALUE(PWA_ELEGIBILIDADE_TAREFAS[Predecessoras Concluídas],PWA_ELEGIBILIDADE_TAREFAS[iddeTarefa],PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[PredecessorTaskId])
+		lineageTag: 11252361-74ce-4dac-b94a-ff81d670ea1a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PorcFisicaRealizada (Predecessoras)' =
+			
+			
+			LOOKUPVALUE(PWA_ELEGIBILIDADE_TAREFAS[PorcFisicaRealizada],PWA_ELEGIBILIDADE_TAREFAS[iddeTarefa],PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[PredecessorTaskId])
+		lineageTag: efa4ad03-7370-499b-9f8a-e8b1ea7d0e69
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IddeTarefa
+		dataType: string
+		lineageTag: e3167482-97f0-4984-8387-19b8d6763042
+		summarizeBy: none
+		sourceColumn: IddeTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedaTarefa
+		dataType: string
+		lineageTag: 2e7aa51b-313d-46c9-82c1-9b3dc58525bc
+		summarizeBy: none
+		sourceColumn: NomedaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatadeTérminoRealdaTarefa
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 67cdae7f-a169-4561-87dd-f81b73703386
+		summarizeBy: none
+		sourceColumn: DatadeTérminoRealdaTarefa
+
+		variation Variation
+			isDefault
+			relationship: 06cbf0e0-420a-45b6-9934-4f29c31fc22d
+			defaultHierarchy: LocalDateTable_f75b4dbb-0786-45d2-b38e-223c2943a3e0.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+		source =
+				let
+				BaseUrl = "https://tpfecombr.sharepoint.com/sites/PWAD/_api/ProjectServer
+				",
+				Fonte = OData.Feed("https://tpfecombr.sharepoint.com/sites/pwad/_api/Projectdata/
+				", null, [Implementation="2.0"]),
+				Projetos_table = Fonte{[Name="Projetos",Signature="table"]}[Data],
+				
+				// Filtrar apenas "Elegibilidade" e manter colunas úteis
+				#"Coluna Duplicada" = Table.DuplicateColumn(Projetos_table, "NomedoProjeto", "NomedoProjeto - Copiar"),
+				#"Dividir Coluna por Delimitador" = Table.SplitColumn(#"Coluna Duplicada", "NomedoProjeto - Copiar", Splitter.SplitTextByEachDelimiter({" - "}, QuoteStyle.Csv, false), {"NomedoProjeto.1", "NomedoProjeto.2"}),
+				#"Linhas Filtradas" = Table.SelectRows(#"Dividir Coluna por Delimitador", each ([NomedoProjeto.1] = "Elegibilidade")),
+				#"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Filtradas",{"IddeProjeto","NomedoProjeto"}),
+				// Projetos distintos (uma chamada por projeto)
+				ProjetosDistinct = Table.Distinct(Table.SelectColumns(#"Outras Colunas Removidas", {"IddeProjeto","NomedoProjeto"})),
+				
+				// Função que traz todas as Tasks de um projeto com seus Predecessors (usa $expand=Predecessors)
+				GetTasksNotes = (projId as text) as table =>
+				    let
+				        // Monta caminho relativo para chamar Tasks com expand
+				        // Observação: dependendo do endpoint, talvez precise de encoding ou usar Query options ($expand)
+				        Relative = "Projects(guid'" & projId & "')/Tasks?$expand=Name,Predecessors",
+				        Response = try Json.Document(Web.Contents(BaseUrl, [ RelativePath = Relative, Headers = [ Accept = "application/json;odata=nometadata" ] ])) otherwise [value = {}],
+				        Items = if Record.HasFields(Response, "value") then Response[value] else {},
+				        // Se não houver itens, retornar tabela vazia com esquema conhecido
+				        RawTable = if (Type.Is(Value.Type(Items), type list) and List.Count(Items) > 0)
+				                   then Table.FromList(Items, Splitter.SplitByNothing(), null, null, ExtraValues.Error)
+				                   else #table({}, {}),
+				        // Expandir records de task; incluir os campos que precisar (Id, Name, Predecessors)
+				        Expanded =
+				            if Table.RowCount(RawTable) = 0 then
+				                #table({"Id","Name","Predecessors"}, {})
+				            else
+				                let
+				                    t1 = Table.ExpandRecordColumn(RawTable, "Column1", {"Id","Name","Predecessors"}, {"TaskId","Name","Predecessors"}),
+				                    // adicionar ProjectId em cada linha
+				                    t2 = Table.AddColumn(t1, "ProjectId", each projId, type text)
+				                in
+				                    t2
+				    in
+				        Expanded,
+				
+				// Chamar a função para cada projeto (uma chamada por projeto)
+				ProjetosWithTasks = Table.AddColumn(ProjetosDistinct, "TasksTable", each GetTasksNotes([IddeProjeto])),
+				    #"TasksTable Expandido" = Table.ExpandTableColumn(ProjetosWithTasks, "TasksTable", {"TaskId", "Name","Predecessors"}, {"TaskId", "Name","Predecessors"}),
+				    #"Predecessors Expandido" = Table.ExpandListColumn(#"TasksTable Expandido", "Predecessors"),
+				    #"Predecessors Expandido1" = Table.ExpandRecordColumn(#"Predecessors Expandido", "Predecessors", {"PredecessorTaskId"}, {"PredecessorTaskId"}),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Predecessors Expandido1", each ([PredecessorTaskId] <> null)),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Linhas Filtradas1",{{"TaskId", "IddeTarefa"}, {"Name", "NomedaTarefa"}}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Colunas Renomeadas1",{"IddeProjeto", "IddeTarefa", "NomedoProjeto", "NomedaTarefa", "PredecessorTaskId"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Reordenadas",{{"IddeTarefa", type text}, {"NomedaTarefa", type text}, {"PredecessorTaskId", type text}}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Tipo Alterado1", {"PredecessorTaskId"}, PWA_ELEGIBILIDADE_TAREFAS, {"IddeTarefa"}, "PWA_ELEGIBILIDADE_TAREFAS", JoinKind.LeftOuter),
+				    #"PWA_ELEGIBILIDADE_TAREFAS Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "PWA_ELEGIBILIDADE_TAREFAS", {"DatadeTérminoRealdaTarefa"}, {"DatadeTérminoRealdaTarefa"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"PWA_ELEGIBILIDADE_TAREFAS Expandido",{{"DatadeTérminoRealdaTarefa", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

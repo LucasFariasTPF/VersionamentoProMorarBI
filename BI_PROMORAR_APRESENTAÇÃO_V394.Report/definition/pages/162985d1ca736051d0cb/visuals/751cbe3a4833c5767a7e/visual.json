@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "751cbe3a4833c5767a7e",
+  "position": {
+    "x": 156.73170731707316,
+    "y": 187.02439024390242,
+    "z": 0,
+    "height": 155.41463414634146,
+    "width": 1747.7560975609756,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "base01"
+                    }
+                  },
+                  "Property": "Codigo_SVG_Barra_Progresso_Novo"
+                }
+              },
+              "queryRef": "base01.Codigo_SVG_Barra_Progresso",
+              "nativeQueryRef": "Codigo_SVG_Barra_Progresso_Novo"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

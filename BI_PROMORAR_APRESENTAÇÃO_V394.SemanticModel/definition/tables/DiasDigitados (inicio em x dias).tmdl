@@ -1,0 +1,22 @@
+table 'DiasDigitados (inicio em x dias)'
+	lineageTag: 80589a22-089c-4951-a5f6-2169c74edee7
+
+	column 'DiasDigitados (inicio em x dias)'
+		formatString: 0
+		lineageTag: 8aac32d2-d36e-472d-96f1-151fd31ac070
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'DiasDigitados (inicio em x dias)' = calculated
+		mode: import
+		source = GENERATESERIES(0, 90, 1)
+
+	annotation PBI_Id = 4f18d5c869234a0cb90dd1b43e7a0f23
+

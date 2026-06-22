@@ -1,0 +1,16 @@
+{
+  "name": "City Park",
+  "dataColors": [
+    "#FCB906",
+    "#F09A1F",
+    "#97BF40",
+    "#018E30",
+    "#E4578C",
+    "#017CB8",
+    "#3DA9DA",
+    "#95DABB"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#070f25",
+  "tableAccent": "#0F1934"
+}

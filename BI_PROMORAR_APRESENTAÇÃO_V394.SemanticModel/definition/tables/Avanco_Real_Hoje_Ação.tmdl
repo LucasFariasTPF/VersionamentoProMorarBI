@@ -1,0 +1,53 @@
+table Avanco_Real_Hoje_Ação
+	lineageTag: 2efd13cf-bff5-472f-ab5d-243a401c0f44
+
+	column IddeProjeto
+		dataType: string
+		lineageTag: 5d5cd8b7-eb1f-4e3b-aa32-73cc5ef0a2ff
+		summarizeBy: none
+		sourceColumn: IddeProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Atributo
+		dataType: string
+		lineageTag: c580b231-30bb-43f5-a501-600c03bcc804
+		summarizeBy: none
+		sourceColumn: Atributo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hoje
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6a21b9c0-722a-4c93-878e-9b8e0f3699fe
+		summarizeBy: none
+		sourceColumn: Hoje
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column AvancoReal
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c0a37e33-ae22-4ad7-9701-a69bc518d4cf
+		summarizeBy: sum
+		sourceColumn: AvancoReal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Avanco_Real_Hoje_Ação = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+		source =
+				let
+				    Fonte = PWA_ELEGIBILIDADE_TAREFAS_CS_Real_Ação,
+				    #"Linhas Agrupadas" = Table.Group(Fonte, {"IddeProjeto", "Atributo"}, {{"Hoje", each List.Max([Data]), type nullable date}, {"AvancoReal", each List.Max([Valor_Curva_S_Real]), type nullable number}})
+				in
+				    #"Linhas Agrupadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

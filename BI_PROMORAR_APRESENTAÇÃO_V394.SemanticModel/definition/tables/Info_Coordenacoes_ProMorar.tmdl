@@ -1,0 +1,52 @@
+table Info_Coordenacoes_ProMorar
+	lineageTag: 80fd34aa-e068-49b2-ac06-608715d7c0d9
+
+	column Coordenação
+		dataType: string
+		lineageTag: a754cae1-dc53-489e-bfb7-50bd37b5b149
+		summarizeBy: none
+		sourceColumn: Coordenação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Coordenador'
+		dataType: string
+		lineageTag: b341fd6a-ee1a-464a-b65c-976017ff7be4
+		summarizeBy: none
+		sourceColumn: Nome Coordenador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Responsavel (Project)'
+		dataType: string
+		lineageTag: b7387afb-9770-4898-bcbe-314d6f2adc6c
+		summarizeBy: none
+		sourceColumn: Responsavel (Project)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Responsavel (Email)'
+		dataType: string
+		lineageTag: 79690139-7611-4bac-acf4-9b6482e7d543
+		summarizeBy: none
+		sourceColumn: Responsavel (Email)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Info_Coordenacoes_ProMorar = m
+		mode: import
+		queryGroup: 'PWA_PROMORAR\MODELO_PWA\OBRA\CONSULTAS AUXILIARES'
+		source =
+				let
+				    Fonte = Excel.Workbook(Web.Contents("https://tpfecombr.sharepoint.com/sites/PMRecife-GerenciamnetoPROMORAR/Shared%20Documents/General/Em%20Elabora%C3%A7%C3%A3o%20Colaborativa/Plug/DB_PWA_PROMORAR/Cadastro_Info_Extras_Contratos_ProMorar.xlsx"), null, true),
+				    Coordenações_Sheet = Fonte{[Item="Coordenações",Kind="Sheet"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Coordenações_Sheet,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}}),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Tipo Alterado", [PromoteAllScalars=true]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Cabeçalhos Promovidos",{{"NomeCoordenador", "Nome Coordenador"}, {"Responsavel_Project", "Responsavel (Project)"}, {"Responsavel_Email", "Responsavel (Email)"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

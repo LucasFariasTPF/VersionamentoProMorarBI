@@ -1,0 +1,160 @@
+table BD_PAG
+	lineageTag: 3da6d1a2-5e5f-4056-b1bd-804c9a577497
+
+	column ContratoID
+		dataType: int64
+		formatString: 0
+		lineageTag: b9fef390-76ba-4a7c-bf7d-5b8107063199
+		summarizeBy: count
+		sourceColumn: ContratoID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Num_ContratoFinanciamento
+		dataType: string
+		lineageTag: f33e6547-a90f-4677-8246-61e3491de6e4
+		summarizeBy: none
+		sourceColumn: Num_ContratoFinanciamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_MI
+		dataType: string
+		lineageTag: 2eb41342-03a4-4e20-ab40-a43e6520fd83
+		summarizeBy: none
+		sourceColumn: Código_MI
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descricao_MI
+		dataType: string
+		lineageTag: 0f725504-097e-485d-b22d-861d5a1a1b5f
+		summarizeBy: none
+		sourceColumn: Descricao_MI
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fonte_de_Financiamento
+		dataType: string
+		lineageTag: f53708f5-ecb1-45c6-83eb-dd117107fe50
+		summarizeBy: none
+		sourceColumn: Fonte_de_Financiamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Pagamento
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a074c5be-bd9f-41e5-9a35-be94543b4288
+		summarizeBy: none
+		sourceColumn: Data_Pagamento
+
+		variation Variation
+			isDefault
+			relationship: e0f99e7e-0b52-4871-9516-944d2c6889ac
+			defaultHierarchy: LocalDateTable_a42df409-468f-49e0-adc7-c98fe2888e0e.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Numero_Pagamento
+		dataType: string
+		lineageTag: 4993d14b-2b32-4cf3-bd9c-bf51d3182b31
+		summarizeBy: none
+		sourceColumn: Numero_Pagamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor(R$)
+		dataType: double
+		lineageTag: f679c70f-dc3c-4449-9057-965027e71aa7
+		summarizeBy: sum
+		sourceColumn: Valor(R$)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Data_TaxaConversao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c9556324-a93d-42e9-91bd-f5ea6bcdcc5d
+		summarizeBy: none
+		sourceColumn: Data_TaxaConversao
+
+		variation Variation
+			isDefault
+			relationship: bbecf12c-c7ed-4548-ae3e-29309145b888
+			defaultHierarchy: LocalDateTable_e8a4e901-e654-4726-80eb-ef53c5b326fa.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column TaxaConversao
+		dataType: double
+		lineageTag: 882916b7-619f-45b6-b360-dcfe3a728f24
+		summarizeBy: sum
+		sourceColumn: TaxaConversao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Valor(US$)
+		dataType: double
+		lineageTag: b4b44de8-2ea2-409e-a485-cb2761e156d2
+		summarizeBy: sum
+		sourceColumn: Valor(US$)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Num_ContratoExecucao
+		dataType: string
+		lineageTag: 07024697-e453-4706-9f30-b8a263255c30
+		summarizeBy: none
+		sourceColumn: Num_ContratoExecucao
+
+		annotation SummarizationSetBy = Automatic
+
+	column BM
+		dataType: double
+		lineageTag: cbc2f71d-eb3b-4166-a429-46d6d4c7a477
+		summarizeBy: sum
+		sourceColumn: BM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CNPJdoCredor
+		dataType: string
+		lineageTag: 4f9f881d-7b0b-4636-89f1-5617a9da0d16
+		summarizeBy: none
+		sourceColumn: CNPJdoCredor
+
+		annotation SummarizationSetBy = Automatic
+
+	column BMBKP
+		dataType: double
+		lineageTag: d60c2d4c-2f13-45e9-9781-5a57a02d14ee
+		summarizeBy: sum
+		sourceColumn: BMBKP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition BD_PAG = m
+		mode: import
+		queryGroup: BD_
+		source =
+				let
+				    Fonte = DB_PLUG,
+				    dbo_BD_PAG = Fonte{[Schema="dbo",Item="BD_PAG"]}[Data]
+				in
+				    dbo_BD_PAG
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

@@ -1,0 +1,4668 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "57f842d0707965157c00",
+  "position": {
+    "x": 337.14285714285717,
+    "y": 141.42857142857144,
+    "z": 7000,
+    "height": 544.28571428571433,
+    "width": 945.71428571428578,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "calendarVisual74934D05B71F4C31B0F79D925EE89638",
+    "query": {
+      "queryState": {
+        "events": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PWA_FLUXO_BID"
+                    }
+                  },
+                  "Property": "AÇÃO"
+                }
+              },
+              "queryRef": "PWA_FLUXO_BID.AÇÃO",
+              "nativeQueryRef": "AÇÃO"
+            }
+          ]
+        },
+        "StartDate": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PWA_FLUXO_BID"
+                    }
+                  },
+                  "Property": "OS PREVISÃO ENVIO"
+                }
+              },
+              "queryRef": "PWA_FLUXO_BID.OS PREVISÃO ENVIO",
+              "nativeQueryRef": "OS PREVISÃO ENVIO"
+            }
+          ]
+        },
+        "EndDate": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PWA_FLUXO_BID"
+                    }
+                  },
+                  "Property": "OS PREVISÃO ENVIO"
+                }
+              },
+              "queryRef": "PWA_FLUXO_BID.OS PREVISÃO ENVIO",
+              "nativeQueryRef": "OS PREVISÃO ENVIO"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "PWA_FLUXO_BID"
+                  }
+                },
+                "Property": "OS PREVISÃO ENVIO"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "persistCalendarDate": [
+        {
+          "properties": {
+            "persistedDate": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2026-03-31'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "caption": [
+        {
+          "properties": {
+            "captionValue": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"Canal Gregório de Caldas\":\"#E74685\",\"Encosta Lote 14\":\"#e669b9\",\"Encosta Lote 15\":\"#e669b9\",\"Encosta Novo Lote 01\":\"#E74685\",\"Encosta Novo Lote 20\":\"#E74685\",\"Encosta Novo Lote 21\":\"#E74685\",\"Encosta Novo Lote 22\":\"#E74685\",\"Habitacional Bulgária Dancing Days\":\"#007ABB\",\"Habitacional Paris Dancing Days\":\"#007ABB\",\"Habitacional São José\":\"#007ABB\",\"Parque Urbano Túnel Augusto Lucena\":\"#007ABB\",\"Urbanização Areinha\":\"#007ABB\",\"Urbanização Beira Rio Joca\":\"#007ABB\",\"Urbanização Dancing Days\":\"#007ABB\",\"Urbanização Vila Brasil\":\"#007ABB\",\"null\":\"#118DFF\",\"Encosta Lote 14 P02\":\"#E74685\",\"Encosta Lote 15 P01\":\"#E74685\",\"Encosta Lote 14 P01\":\"#E74685\",\"Encosta Lote 15 P02\":\"#E74685\",\"Complexo de Lazer de Areinha (Coque)\":\"#007ABB\",\"Construção de espaços sociais (Espaços Vazios, Ecoestação e Centro de Reciclagem) Comunidde do Bem\":\"#007ABB\",\"Creche Vila do Papel\":\"#007ABB\",\"Dique Avenida Recife\":\"#E74685\",\"Habitacional Areinha\":\"#007ABB\",\"Parque de agricultura Urbana de Vila Brasil\":\"#007ABB\",\"Parque Linear Campo do Sena\":\"#E74685\",\"Parque Linear Campo do Sena Fase 2\":\"#E74685\",\"Parque Linear Campo do Sena Fase 3\":\"#E74685\",\"Parque Linear Coelhos\":\"#E74685\",\"Parque Linear Jardim Uchôa\":\"#E74685\",\"Perfilamento Rio Tejipió\":\"#E74685\",\"Reservatório BR-101\":\"#E74685\",\"Reservatório BR-232\":\"#E74685\",\"Reservatórios Imbiribeira\":\"#E74685\",\"Reservatórios Imbiribeira Etapa 2\":\"#E74685\",\"Urbanização Chico Mendes\":\"#007ABB\",\"Urbanização Coelhos\":\"#007ABB\",\"Urbanização Comunidade do Bem\":\"#007ABB\",\"Urbanização Invasões da Chesf/Vietnã\":\"#007ABB\",\"Urbanização Vila do Papel\":\"#007ABB\",\"USF Comunidade do Bem\":\"#007ABB\",\"Arrecifes Comunidade do Bem\":\"#007ABB\",\"Canais Chesf e Vietnã\":\"#E74685\",\"Complexo de Lazer Vila do Papel\":\"#007ABB\",\"Comporta Dancing Days\":\"#E74685\",\"Habitacional Comunidade do Bem\":\"#007ABB\",\"Perfilamento Rio Tejipió Etapa 2\":\"#E74685\",\"Urbanização Jardim Uchoa\":\"#007ABB\",\"Ampliação Lazer Vila do Papel\":\"#007ABB\",\"Creche Comunidade do Bem\":\"#007ABB\",\"Construção de espaços sociais (Espaços Vazios, Ecoestação e Centro de Reciclagem) Comunidade do Bem\":\"#EC008C\",\"Encosta Novo Lote 23\":\"#E74685\",\"Encosta Novo Lote 24\":\"#E74685\",\"Mudança Famílias\":\"#1D901D\",\"Projeto LAB Jovem - Consultoria\":\"#007ABB\",\"Supervisão Comunidade do Bem\":\"#1D901D\",\"Auditoria Financeira\":\"#1D901D\",\"Gerenciadora do Moradia Primeiro\":\"#1D901D\",\"Construção de espaços sociais (Espaços Vazios, Ecoestação e Centro de Reciclagem)\":\"#8AA3EB\",\"Reservatórios Imbiribeira Etapa 4\":\"#E74685\",\"Via Parque Comunidade do Bem\":\"#007ABB\",\"Espaços Sociais Comunidade do Bem\":\"#007ABB\",\"Reservatórios Imbiribeira Etapa 3\":\"#E74685\",\"Canal Gregório de Caldas - Etapa 02\":\"#E74685\",\"Complexo de Lazer de Areinha\":\"#007ABB\",\"Ecoestação e Centro de Reciclagem Comunidade do Bem\":\"#007ABB\",\"Ecoestação e Centro de Reciclagem Vila Brasil\":\"#007ABB\",\"Encosta Novo Lote 25\":\"#E74685\",\"Microdrenagem, Dique/Mureta AML\":\"#E74685\",\"Reservatório Praça da Chesf\":\"#E74685\",\"Reforço Parque Urbano Túnel Augusto Lucena\":\"#007ABB\",\"Centro de Reciclagem Vila Brasil\":\"#E66C37\",\"Comporta IPSEP (Dancing Days)\":\"#E74685\",\"Equipamentos Areinha\":\"#007ABB\",\"Equipamentos Comunitários Vila Brasil\":\"#007ABB\",\"Equipamentos Comunitários Vila do Papel\":\"#007ABB\",\"Equipamentos Dancing Days\":\"#007ABB\",\"Equipamentos Jardim Uchoa\":\"#007ABB\",\"Escola Coelhos\":\"#007ABB\",\"USF Coelhos\":\"#007ABB\",\"Via Elevada IPSEP (Dancing Days)\":\"#E74685\",\"Encosta Novo Lote 02\":\"#F472D0\",\"Urbanização Beira Rio Joca Bloco 01\":\"#373D49\",\"Urbanização Beira Rio Joca Bloco 02\":\"#FDB15D\",\"Reforço Estrutural do Túnel Augusto Lucena e Construção do Parque Urbano\":\"#165889\",\"Centro Comunitário Vila do Papel\":\"#6B007B\",\"Microdrenagem Abdias e Chesf\":\"#99008A\",\"Centro das Sururuzeiras Areinha\":\"#E66C37\",\"Encosta Ladeira da Cohab\":\"#744EC2\",\"Habitacional Ibiporã\":\"#F472D0\",\"Habitacional Jardim Uchôa\":\"#B5A1FF\",\"Habitacional Parque Coque\":\"#C4A200\",\"Habitacional Pocotó\":\"#FF8080\",\"Reservatório Sapo Nú\":\"#4668C5\",\"Terreno Bacia de Contenção Usina Asfalto\":\"#99008A\",\"Urbanização Chesf e Vietnã\":\"#EC008C\",\"Urbanização Sapo Nú\":\"#FF4141\",\"Complexo de Lazer Ampliação Vila do Papel\":\"#450F54\",\"Espaços Sociais Comunidade do Bem Etapa 1\":\"#BA141A\",\"Parque Túnel Augusto Lucena\":\"#0B511F\",\"Urbanização B1 Beira do Rio e Joca\":\"#5F646D\",\"Urbanização B2 Beira do Rio e Joca\":\"#A6687A\",\"Parque Linear Campo do Sena Etapa 2\":\"#DFCFBF\",\"Espaços Sociais Vila do Papel (Hab H2)\":\"#C9F459\",\"Equipamentos Vila Brasil\":\"#B68794\",\"Complexo de Lazer Areinha\":\"#A79B8F\",\"Canal Gregório de Caldas Etapa 2\":\"#BB824A\",\"Parque de Agricultura Vila Brasil\":\"#474A52\",\"Comporta Ipsep\":\"#6A7CB0\",\"Urbanização Jardim Uchôa\":\"#BDA750\",\"Urbanização B3 Beira do Rio e Joca (Fazendinha)\":\"#7B4F5A\",\"Via Elevada Ipsep\":\"#1B2C5C\",\"Microdrenagem e Mureta AML\":\"#706860\",\"Encosta Novo Lote 26\":\"#0F3C5C\",\"Parque Linear do Barro Etapa 2\":\"#FEE266\",\"Urbanização Moxotó\":\"#A4B8EE\",\"Reservatórios Imbiribeira Etapa 5\":\"#0F3C5C\",\"Parque da Ladeira Cohab\":\"#118DFF\",\"Parque Alagável Umuarama\":\"#1F9A85\",\"Centro das Marisqueiras Areinha\":\"#373D49\",\"Microdrenagem e Reservatório Avenida Recife\":\"#FDE489\"}'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "formatGroup": [
+        {
+          "properties": {
+            "formatGroupValue": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "cellCaption": [
+        {
+          "properties": {
+            "cellCaptionValue": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "workDays": [
+        {
+          "properties": {
+            "daysOff": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "holidayJSON": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "calendarSettings": [
+        {
+          "properties": {
+            "startingWeekDay": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Monday'"
+                }
+              }
+            },
+            "currentDateCellColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 4,
+                      "Percent": 0.6
+                    }
+                  }
+                }
+              }
+            },
+            "navLink": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "weekNumber": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "rtl": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "timeInWeek": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "timeInList": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "persistCalendarView": [
+        {
+          "properties": {
+            "calendarView": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dayGridMonth'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "events": [
+        {
+          "properties": {
+            "intelligentColor": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'wf_standard-font, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "showAllEvents": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showWordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "darkColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorForList": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "lightColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "fonts": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "properties": {
+            "year": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "view": {
+              "expr": {
+                "Literal": {
+                  "Value": "'quarter'"
+                }
+              }
+            },
+            "multiMonth": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "workHours": [
+        {
+          "properties": {
+            "startTime": {
+              "expr": {
+                "Literal": {
+                  "Value": "'08:00'"
+                }
+              }
+            },
+            "endTime": {
+              "expr": {
+                "Literal": {
+                  "Value": "'18:00'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "persistCalendarToday": [
+        {
+          "properties": {
+            "persistedToday": {
+              "expr": {
+                "Literal": {
+                  "Value": "''"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "colorSelector": [
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Complexo de Lazer de Areinha (Coque)'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Construção de espaços sociais (Espaços Vazios, Ecoestação e Centro de Reciclagem) Comunidde do Bem'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Creche Vila do Papel'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Dique Avenida Recife'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Habitacional Areinha'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Parque de agricultura Urbana de Vila Brasil'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Parque Linear Campo do Sena'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Parque Linear Campo do Sena Fase 2'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Parque Linear Campo do Sena Fase 3'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Parque Linear Coelhos'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Parque Linear Jardim Uchôa'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Perfilamento Rio Tejipió'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Reservatório BR-101'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Reservatório BR-232'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Reservatórios Imbiribeira'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Reservatórios Imbiribeira Etapa 2'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Urbanização Chico Mendes'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Urbanização Coelhos'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Urbanização Comunidade do Bem'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Urbanização Invasões da Chesf/Vietnã'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Arrecifes Comunidade do Bem'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Canais Chesf e Vietnã'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Complexo de Lazer Vila do Papel'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Comporta Dancing Days'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Encosta Novo Lote 20'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Habitacional Comunidade do Bem'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Perfilamento Rio Tejipió Etapa 2'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Urbanização Jardim Uchoa'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Canal Gregório de Caldas'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'2025-05-06T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Ampliação Lazer Vila do Papel'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'2025-05-28T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Creche Comunidade do Bem'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'2025-06-02T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1D901D'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Mudança Famílias'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1D901D'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Projeto LAB Jovem - Consultoria'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1D901D'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Supervisão Comunidade do Bem'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'USF Comunidade do Bem'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'2024-12-01T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Encosta Novo Lote 24'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'2025-07-11T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Encosta Novo Lote 23'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'2025-07-04T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1D901D'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Auditoria Financeira'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'2025-07-12T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1D901D'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Gerenciadora do Moradia Primeiro'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'2025-07-13T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Canais Chesf e Vietnã'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO/REENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'2025-07-15T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Canal Gregório de Caldas - Etapa 02'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Complexo de Lazer de Areinha'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Ecoestação e Centro de Reciclagem Comunidade do Bem'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Ecoestação e Centro de Reciclagem Vila Brasil'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Encosta Novo Lote 25'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Microdrenagem, Dique/Mureta AML'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Reservatórios Imbiribeira Etapa 4'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Projeto LAB Jovem - Consultoria'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Reservatório Praça da Chesf'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Via Parque Comunidade do Bem'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Espaços Sociais Comunidade do Bem'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'2025-07-21T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Reservatórios Imbiribeira Etapa 3'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'2025-07-31T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Reforço Parque Urbano Túnel Augusto Lucena'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'2025-08-08T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Comporta IPSEP (Dancing Days)'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Equipamentos Areinha'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Equipamentos Comunitários Vila Brasil'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Equipamentos Comunitários Vila do Papel'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Equipamentos Dancing Days'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Equipamentos Jardim Uchoa'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Escola Coelhos'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'USF Coelhos'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E74685'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Via Elevada IPSEP (Dancing Days)'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'1899-12-30T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ABB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "And": {
+                    "Left": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "AÇÃO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'Urbanização Vila do Papel'"
+                          }
+                        }
+                      }
+                    },
+                    "Right": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "ELEGIBILIDADE"
+                              }
+                            },
+                            "Property": "PREVISÃO ENVIO"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "datetime'2024-05-07T00:00:00'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'NO PARA OS - PREVISÃO DE ENVIO AO BID'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0C5986'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0.6
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.3
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

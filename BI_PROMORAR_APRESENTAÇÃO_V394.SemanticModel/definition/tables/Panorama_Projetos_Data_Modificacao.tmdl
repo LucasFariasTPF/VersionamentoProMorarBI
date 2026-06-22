@@ -1,0 +1,73 @@
+table Panorama_Projetos_Data_Modificacao
+	lineageTag: 183ead39-b4b7-4085-8b7f-f901adfbd6a2
+
+	column Id
+		dataType: int64
+		formatString: 0
+		lineageTag: ec580bb9-5c78-4a21-9a14-93bd7420e010
+		summarizeBy: count
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modificado Por'
+		dataType: string
+		lineageTag: 9fa20b3c-f3b2-4f92-a9d6-bfe58f5879ab
+		summarizeBy: none
+		sourceColumn: Modificado Por
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Hora Modificacao'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3b8e60bb-d7af-4a7d-a918-2c977495698a
+		summarizeBy: none
+		sourceColumn: Data Hora Modificacao
+
+		variation Variation
+			isDefault
+			relationship: cf4a964b-e93f-40a4-9343-1a52e282888c
+			defaultHierarchy: LocalDateTable_90077333-df90-4a72-909f-02c7dbb1c50c.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Modificacao'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d82e5e85-94a2-4f7b-81e0-8d8388097767
+		summarizeBy: none
+		sourceColumn: Data Modificacao
+
+		variation Variation
+			isDefault
+			relationship: e6333dd1-341b-4b52-8c00-36d3089c69a6
+			defaultHierarchy: LocalDateTable_cbf343f2-51b0-4c33-a746-c9f04fdf260c.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Panorama_Projetos_Data_Modificacao = m
+		mode: import
+		queryGroup: PROJETOS_PROMORAR
+		source =
+				let
+				    Fonte = Excel.Workbook(Web.Contents("https://tpfecombr.sharepoint.com/sites/PMRecife-GerenciamnetoPROMORAR/Shared%20Documents/General/Em%20Elabora%C3%A7%C3%A3o%20Colaborativa/Plug/Panorama%20de%20Projetos/Planilha%20Base/Panorama_Projetos_Data_Modificacao.xlsx"), null, true),
+				    Tabela_Panorama_Projetos_Data_Modificacao_Table = Fonte{[Item="Tabela_Panorama_Projetos_Data_Modificacao",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela_Panorama_Projetos_Data_Modificacao_Table,{{"Data Modificacao", type datetimezone}, {"Modificado Por", type text}, {"Id", Int64.Type}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Tipo Alterado", "Data Hora Modificacao", each DateTimeZone.RemoveZone(
+				        DateTimeZone.SwitchZone([Data Modificacao], -3)
+				    )),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Personalização Adicionada",{"Data Modificacao"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Removidas",{{"Data Hora Modificacao", type datetime}}),
+				    #"Coluna Duplicada" = Table.DuplicateColumn(#"Tipo Alterado1", "Data Hora Modificacao", "Data Hora Modificacao - Copiar"),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Coluna Duplicada",{{"Data Hora Modificacao - Copiar", "Data Modificacao"}}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"Data Modificacao", type date}})
+				in
+				    #"Tipo Alterado2"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

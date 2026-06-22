@@ -1,0 +1,189 @@
+table LICITAÇÃO
+	lineageTag: b633ef7d-1acd-4edc-a3f2-706c60e3f57b
+
+	measure 'Caixa Atencao Licitacao' = ```
+			
+			VAR EtapaAtual = SELECTEDVALUE(RESUMO[ETAPA GERAL])
+			VAR MostrarAviso = 
+			    IF(
+			        EtapaAtual IN {"NAO INICIADO", "PROJETOS", "ELEGIBILIDADE"},
+			        TRUE(),
+			        FALSE()
+			    )
+			
+			RETURN
+			IF(
+			    MostrarAviso,
+			    "<div style='font-family: DIN, Arial, sans-serif; margin: 5px 0; padding: 8px; background-color: #fff3cd; border: 1px solid #ffeaa7; border-radius: 8px; border-left: 3px solid #f39c12;'>
+			        <div style='display: flex; align-items: center; margin-bottom: 8px;'>
+			            <span style='font-size: 16px; margin-right: 8px; color: #856404;'>⚠️</span>
+			            <span style='font-weight: bold; color: #856404; font-size: 14px;'>ATENÇÃO: Esta ação ainda não atingiu a etapa de Licitação</span>
+			        </div>
+			        <div style='color: #856404; font-size: 12px; line-height: 1.4;'>
+			            A licitação só será iniciada quando a NO para Licitar for liberada.
+			        </div>
+			    </div>",
+			    ""
+			)
+			```
+		lineageTag: 8ca8e22e-f3c5-490e-a21a-55f153c8f93e
+
+	measure 'Codigo HTML Tabela Licitacao' =
+			
+			VAR AcaoSelecionada = SELECTEDVALUE(RESUMO[AÇÃO])
+			
+			// Obter informacoes dos 3 NOs para a acao selecionada
+			// 1ª NO
+			VAR NO1Status = LOOKUPVALUE('LICITAÇÃO'[1ª NO], 'LICITAÇÃO'[AÇÃO], AcaoSelecionada, "PENDENTE")
+			VAR NO1Cor = LOOKUPVALUE(StatusLicitacao[Cor], StatusLicitacao[Status], NO1Status, "#f7afa6")
+			VAR NO1Icone = LOOKUPVALUE(StatusLicitacao[Icone], StatusLicitacao[Status], NO1Status, " ")
+			
+			// 2ª NO
+			VAR NO2Status = LOOKUPVALUE('LICITAÇÃO'[2ª NO], 'LICITAÇÃO'[AÇÃO], AcaoSelecionada, "PENDENTE")
+			VAR NO2Cor = LOOKUPVALUE(StatusLicitacao[Cor], StatusLicitacao[Status], NO2Status, "#f7afa6")
+			VAR NO2Icone = LOOKUPVALUE(StatusLicitacao[Icone], StatusLicitacao[Status], NO2Status, " ")
+			
+			// 3ª NO
+			VAR NO3Status = LOOKUPVALUE('LICITAÇÃO'[3ª NO], 'LICITAÇÃO'[AÇÃO], AcaoSelecionada, "PENDENTE")
+			VAR NO3Cor = LOOKUPVALUE(StatusLicitacao[Cor], StatusLicitacao[Status], NO3Status, "#f7afa6")
+			VAR NO3Icone = LOOKUPVALUE(StatusLicitacao[Icone], StatusLicitacao[Status], NO3Status, " ")
+			
+			// Gerar o codigo HTML da tabela
+			RETURN
+			"<div style='font-family: SEGOE UI semibold, sans-serif; background-color: #f8f9fa; padding: 6px; border-radius: 6px;'>
+			  <table style='width: 100%; border-collapse: collapse; background-color: white; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1);'>
+			    <thead>
+			      <tr style='background-color: #4472C4; color: white;'>
+			        <th style='padding: 5px; text-align: center; font-weight: bold; width: 33.33%; font-family: SEGOE UI semibold, Arial, sans-serif;'>1a NO</th>
+			        <th style='padding: 5px; text-align: center; font-weight: bold; width: 33.33%; font-family: SEGOE UI semibold, Arial, sans-serif;'>2a NO</th>
+			        <th style='padding: 5px; text-align: center; font-weight: bold; width: 33.33%; font-family: SEGOE UI semibold, Arial, sans-serif;'>3a NO</th>
+			      </tr>
+			    </thead>
+			    <tbody>
+			      <tr style='border-bottom: 1px solid #eee;'>
+			        <td style='padding: 8px; text-align: center;'>
+			          <span style='background-color: " & NO1Cor & "; color: white; padding: 10px 15px; border-radius: 8px; font-weight: bold; display: inline-block; min-width: 120px; font-family: SEGOE UI semibold, Arial, sans-serif;'>
+			            " & NO1Icone & " " & NO1Status & "
+			          </span>
+			        </td>
+			        <td style='padding: 8px; text-align: center;'>
+			          <span style='background-color: " & NO2Cor & "; color: white; padding: 10px 15px; border-radius: 8px; font-weight: bold; display: inline-block; min-width: 120px; font-family: SEGOE UI semibold, Arial, sans-serif;'>
+			            " & NO2Icone & " " & NO2Status & "
+			          </span>
+			        </td>
+			        <td style='padding: 8px; text-align: center;'>
+			          <span style='background-color: " & NO3Cor & "; color: white; padding: 10px 15px; border-radius: 8px; font-weight: bold; display: inline-block; min-width: 120px; font-family: SEGOE UI semibold, Arial, sans-serif;'>
+			            " & NO3Icone & " " & NO3Status & "
+			          </span>
+			        </td>
+			      </tr>
+			    </tbody>
+			  </table>
+			</div>"
+		lineageTag: 08ad6771-2fc5-4e11-a37c-3fb7da466d86
+
+	column COMPONENTE
+		dataType: string
+		lineageTag: 6942221d-d203-46ff-8875-ebf10c46e16b
+		summarizeBy: none
+		sourceColumn: COMPONENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column AÇÃO
+		dataType: string
+		lineageTag: 5a0516d1-7923-48a3-8df6-ffa6ba75988c
+		summarizeBy: none
+		sourceColumn: AÇÃO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ETAPA LICITAÇÃO'
+		dataType: string
+		lineageTag: c75bd855-abc0-4f97-b8fa-015b90dd5589
+		summarizeBy: none
+		sourceColumn: ETAPA LICITAÇÃO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MODALIDADE
+		dataType: string
+		lineageTag: c7d240d0-90e1-4c0d-8bfa-9f416c2b0c79
+		summarizeBy: none
+		sourceColumn: MODALIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO DE REVISÃO BID'
+		dataType: string
+		lineageTag: 93caf832-46ee-4afb-9837-2854af57cc86
+		summarizeBy: none
+		sourceColumn: TIPO DE REVISÃO BID
+
+		annotation SummarizationSetBy = Automatic
+
+	column '1ª NO'
+		dataType: string
+		lineageTag: 5ae6d170-4e2c-4043-be09-d3352bed0e01
+		summarizeBy: none
+		sourceColumn: 1ª NO
+
+		annotation SummarizationSetBy = Automatic
+
+	column '2ª NO'
+		dataType: string
+		lineageTag: af375fac-cc3a-46ab-a01b-3a31a1f261e2
+		summarizeBy: none
+		sourceColumn: 2ª NO
+
+		annotation SummarizationSetBy = Automatic
+
+	column '3ª NO'
+		dataType: string
+		lineageTag: 2d992d46-1ac1-4839-b125-1265c4292a18
+		summarizeBy: none
+		sourceColumn: 3ª NO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PREVISÃO ENVIO DO PACOTE A LICITAÇÃO'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 50aa30de-c8d9-422e-88da-49ec4a9bbd5d
+		summarizeBy: none
+		sourceColumn: PREVISÃO ENVIO DO PACOTE A LICITAÇÃO
+
+		variation Variation
+			isDefault
+			relationship: 4d375bbf-1bc3-41cd-b8c2-dd81e17e78db
+			defaultHierarchy: LocalDateTable_267dc200-7b7a-4cee-8f2e-5860a76ca00f.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column OBS
+		dataType: string
+		lineageTag: c51f5164-048f-4276-9eb4-70577302f813
+		summarizeBy: none
+		sourceColumn: OBS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition LICITAÇÃO = m
+		mode: import
+		queryGroup: 'Fluxo BID'
+		source =
+				let
+				    Fonte = FONTE_FLUXO_BID,
+				    LICITAÇÃO_Sheet = Fonte{[Item="LICITAÇÃO",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(LICITAÇÃO_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"COMPONENTE", type text}, {"AÇÃO", type text}, {"ETAPA LICITAÇÃO", type text}, {"MODALIDADE", type text}, {"TIPO DE REVISÃO BID", type text}, {"1ª NO", type text}, {"2ª NO", type text}, {"3ª NO", type text}, {"PREVISÃO ENVIO DO PACOTE A LICITAÇÃO", type date}, {"OBS", type text}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([AÇÃO] <> null))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

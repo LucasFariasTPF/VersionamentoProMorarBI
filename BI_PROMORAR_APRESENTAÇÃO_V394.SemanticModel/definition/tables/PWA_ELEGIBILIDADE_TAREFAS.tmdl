@@ -1,0 +1,2642 @@
+table PWA_ELEGIBILIDADE_TAREFAS
+	lineageTag: 16d1f57a-0895-478f-8d33-a2d56b8cac95
+
+	measure Inicio_NIVEL_2 = SELECTEDVALUE('PWA_ELEGIBILIDADE_TAREFAS'[DatadeIníciodaTarefa])
+		formatString: General Date
+		lineageTag: 8e7d202e-2703-4734-af43-fa3d7fbccaff
+
+	measure Termino_NIVEL_2 = SELECTEDVALUE('PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminodaTarefa])
+		formatString: General Date
+		lineageTag: 165a4916-4bdd-4ec5-bb46-01ed61862a01
+
+	measure porcplan_NIVEL_2 = SELECTEDVALUE('PWA_ELEGIBILIDADE_TAREFAS'[PorcFisicaPlanejada_V2])
+		lineageTag: 1dfb33e8-d07a-4ffd-bc20-a56ebae5df2d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure porcreal_NIVEL_2 = SELECTEDVALUE('PWA_ELEGIBILIDADE_TAREFAS'[PorcFisicaRealizada])
+		lineageTag: 023912c3-8a4b-4046-953d-8b1de431335c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Data_Termino_Elegibilidade_N2_Medida =
+			
+			
+			MAX(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa])
+		formatString: General Date
+		lineageTag: 4aa99987-2239-49c5-ac8a-5913007f28e0
+
+	measure Data_Inicio_Elegibilidade_N2_Medida =
+			
+			
+			MIN(PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa])
+		formatString: Short Date
+		lineageTag: 847e0b08-30a3-4c1a-9670-7f5a2a0a24bb
+
+	measure 'Mostrar Tarefas com termino nos próximos x dias' =
+			
+			VAR Hoje = TODAY()
+			VAR DiasSelecionados = SELECTEDVALUE('DiasDigitados (termino em x dias)'[DiasDigitados])
+			VAR Limite = Hoje + DiasSelecionados
+			RETURN
+			IF(
+			    [Data_Termino_Elegibilidade_N2_Medida] >= Hoje &&
+			    [Data_Termino_Elegibilidade_N2_Medida] <= Limite,
+			    1,
+			    0
+			)
+		formatString: 0
+		lineageTag: 49de9d5d-0c13-4a9f-a50b-539fbf64a605
+
+	measure 'Mostrar Tarefas com Início nos próximos x dias' =
+			
+			VAR Hoje = TODAY()
+			VAR DiasSelecionados = SELECTEDVALUE('DiasDigitados (inicio em x dias)'[DiasDigitados (inicio em x dias)])
+			VAR Limite = Hoje + DiasSelecionados
+			RETURN
+			IF(
+			    [Data_Inicio_Elegibilidade_N2_Medida] >= Hoje &&
+			    [Data_Inicio_Elegibilidade_N2_Medida] <= Limite,
+			    1,
+			    0
+			)
+		formatString: 0
+		lineageTag: 5d01c664-6dc3-427f-a586-635589caf437
+
+	measure SVG_Gantt_Elegibilidade_N2 =
+			
+			VAR MinData = CALCULATE(
+			    MIN(PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa]),
+			    ALLSELECTED(PWA_ELEGIBILIDADE_TAREFAS)
+			)
+			
+			VAR MaxData = CALCULATE(
+			    MAX(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa]),
+			    ALLSELECTED(PWA_ELEGIBILIDADE_TAREFAS)
+			)
+			
+			VAR Hoje = TODAY()
+			VAR dif_data_Min_Max = DATEDIFF(MinData, MaxData, DAY)
+			VAR Escala = 800
+			
+			-- Posição da tarefa
+			VAR InicioReplan = Escala * (DATEDIFF(MinData, [Data_Inicio_Elegibilidade_N2_Medida], DAY) / dif_data_Min_Max)
+			VAR TamanhoReplan = Escala * (DATEDIFF([Data_Inicio_Elegibilidade_N2_Medida], [Data_Termino_Elegibilidade_N2_Medida], DAY) / dif_data_Min_Max)
+			
+			-- Linha "Hoje"
+			VAR PosicaoHoje = Escala * (DATEDIFF(MinData, Hoje, DAY) / dif_data_Min_Max)
+			
+			-- Cor da tarefa
+			VAR EhCritica = SELECTEDVALUE(PWA_ELEGIBILIDADE_TAREFAS[TarefaÉCrítica])
+			VAR CorPreenchimento = IF(EhCritica, "#d64550", "#e6e6e6")
+			
+			-- Linhas verticais dos meses
+			VAR LinhasMeses = [SVG_Linhas_SemAnoEMes]
+			
+			-- Prefixo SVG
+			VAR SvgPrefix = "data:image/svg+xml;utf8, "
+			
+			-- SVG Final
+			VAR SVG =
+			"<svg width='" & FORMAT(Escala + 10, "0") & "' height='80' xmlns='http://www.w3.org/2000/svg'>
+			    " & LinhasMeses & "
+			    <rect x='" & FORMAT(InicioReplan, "0") & "' y='20' width='" & FORMAT(TamanhoReplan, "0") & "' height='40' fill='" & CorPreenchimento & "' stroke='black'/>
+			    <line x1='" & FORMAT(PosicaoHoje, "0") & "' y1='0' x2='" & FORMAT(PosicaoHoje, "0") & "' y2='80' stroke='#333333' stroke-width='3' stroke-dasharray='8,4'/>
+			</svg>"
+			
+			RETURN SvgPrefix & SVG
+		lineageTag: 15834141-3599-482c-9892-0face0f9f2cb
+		dataCategory: ImageUrl
+
+	measure 'Avanço Planejado Tarefas' =
+			
+			
+			-- Caso for considerar pesos no calculo do avanço, utilizar a linha de código a seguir
+			--VAR Verificacao_Peso = IF(SUM(PWA_ELEGIBILIDADE_TAREFAS_N1[Peso]) = 0, 0, 1)
+			
+			-- Caso não vá levar em cosideração os pesos no calculo de avanço geral
+			VAR Verificacao_Peso = 0
+			
+			VAR Numerador =
+			--IF(Verificacao_Peso = 0,SUM(PWA_ELEGIBILIDADE_TAREFAS_N1[PorcFisicaPlanejada]),SUM(PWA_ELEGIBILIDADE_TAREFAS_N1[PorcFisicaPlanejada_*_Peso]))
+			SUM(PWA_ELEGIBILIDADE_TAREFAS[PorcFisicaPlanejada])
+			
+			VAR Denominador =
+			DISTINCTCOUNT(PWA_ELEGIBILIDADE_TAREFAS[IddeTarefa])
+			
+			RETURN
+			Numerador/Denominador/100.0
+			--Numerador
+			--Denominador
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 4901ba76-6fc2-4bfb-a955-460f8f5e395a
+
+	measure 'Avanço Realizado Tarefas' =
+			
+			
+			-- Caso for considerar pesos no calculo do avanço, utilizar a linha de código a seguir
+			--VAR Verificacao_Peso = IF(SUM(PWA_ELEGIBILIDADE_TAREFAS_N1[Peso]) = 0, 0, 1)
+			
+			-- Caso não vá levar em cosideração os pesos no calculo de avanço geral
+			VAR Verificacao_Peso = 0
+			
+			VAR Numerador = SUM(PWA_ELEGIBILIDADE_TAREFAS[PorcFisicaRealizada])
+			
+			VAR Denominador = DISTINCTCOUNT(PWA_ELEGIBILIDADE_TAREFAS[IddeTarefa])
+			
+			RETURN
+			Numerador/Denominador/100.0
+			--Numerador
+			--Denominador
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 174e5baa-a834-423e-b9d9-6770f950dcf5
+
+	measure 'Data_Util_PGAS e AIAS' = ```
+			
+			 
+			-- Obtém a data de hoje
+			VAR Hoje = [Data_Inicio_Elegibilidade_N2_Medida] 
+			 
+			-- Obtém a data de hoje ou a próxima disponível no calendário
+			VAR DataInicial =
+			    MINX(
+			        FILTER(
+			            PWA_Calendario_ProMorar,
+			            PWA_Calendario_ProMorar[Date] >= Hoje
+			        ),
+			        PWA_Calendario_ProMorar[Date]
+			    )
+			 
+			-- Quantidade de dias a adicionar
+			VAR DiasAdicionar = 60
+			 
+			-- Filtra apenas as datas disponíveis a partir da data inicial
+			VAR TabelaComDatas =
+			    FILTER(
+			        PWA_Calendario_ProMorar,
+			        PWA_Calendario_ProMorar[Date] >= DataInicial
+			    )
+			 
+			-- Encontra a última data útil considerando o número de dias
+			VAR DataFinal =
+			    MAXX(
+			        TOPN(
+			            -- Considera as N datas úteis (dias úteis calculados + 1 para incluir a data inicial)
+			            DiasAdicionar + 1,
+			            TabelaComDatas,
+			            PWA_Calendario_ProMorar[Date], ASC
+			        ),
+			        PWA_Calendario_ProMorar[Date]
+			    )
+			   
+			RETURN
+			    DataFinal
+			```
+		formatString: Short Date
+		lineageTag: 1f3bcbea-d953-43ca-92a5-0233b2d6b6b1
+
+	measure SVG_Gantt_Bizu = ```
+			
+			VAR MinData =
+			    CALCULATE(
+			        MIN(PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa]),
+			        ALLSELECTED(PWA_ELEGIBILIDADE_TAREFAS)
+			    )
+			VAR MaxData =
+			    CALCULATE(
+			        MAX(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa]),
+			        ALLSELECTED(PWA_ELEGIBILIDADE_TAREFAS)
+			    )
+			VAR Escala = 800
+			VAR DifDatas = DATEDIFF(MinData, MaxData, DAY)
+			
+			-- Filtrar apenas os primeiros dias do mês no intervalo
+			VAR IniciosMes =
+			    FILTER(
+			        Calendario_Gantt,
+			        Calendario_Gantt[InicioMes] = TRUE()
+			            && Calendario_Gantt[Date] >= MinData
+			            && Calendario_Gantt[Date] <= MaxData
+			    )
+			
+			-- Construir texto e linha para cada mês
+			VAR LinhasMeses =
+			    CONCATENATEX(
+			        IniciosMes,
+			        VAR DataRef = Calendario_Gantt[Date]
+			        VAR PosX = Escala * (DATEDIFF(MinData, DataRef, DAY) / DifDatas)
+			        VAR NomeMes = FORMAT(DataRef, "mmm yy", "pt-BR")
+			        RETURN
+			           "<text x='" & FORMAT(PosX, "0") & "' y='30' font-size='35' text-anchor='middle' fill='#333333'>" & LEFT(NomeMes, 3) & "</text>" &
+			            "<text x='" & FORMAT(PosX, "0") & "' y='60' font-size='26' text-anchor='middle' fill='#333333'>" & RIGHT(NomeMes, 2) & "</text>" &
+			            "<line x1='" & FORMAT(PosX, "0") & "' y1='65' x2='" & FORMAT(PosX, "0") & "' y2='80' stroke='#999999' stroke-width='2'/>"
+			
+			    )
+			
+			RETURN
+			    "data:image/svg+xml;utf8,
+			    <svg width='" & FORMAT(Escala + 10, "0") & "' height='80' xmlns='http://www.w3.org/2000/svg'>
+			        " & LinhasMeses & "
+			    </svg>"
+			
+			```
+		lineageTag: e2f5c556-f3b0-4358-a575-ae796a9403d2
+		dataCategory: ImageUrl
+
+	measure SVG_Linhas_SemAnoEMes =
+			
+			VAR MinData =
+			    CALCULATE(
+			        MIN(PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa]),
+			        ALLSELECTED(PWA_ELEGIBILIDADE_TAREFAS)
+			    )
+			
+			VAR MaxData =
+			    CALCULATE(
+			        MAX(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa]),
+			        ALLSELECTED(PWA_ELEGIBILIDADE_TAREFAS)
+			    )
+			
+			VAR Escala = 800
+			VAR DifDatas = DATEDIFF(MinData, MaxData, DAY)
+			
+			VAR IniciosMes =
+			    FILTER(
+			        Calendario_Gantt,
+			        Calendario_Gantt[InicioMes] = TRUE()
+			            && Calendario_Gantt[Date] >= MinData
+			            && Calendario_Gantt[Date] <= MaxData
+			    )
+			
+			VAR LinhasSomente =
+			    CONCATENATEX(
+			        IniciosMes,
+			        VAR PosX = Escala * (DATEDIFF(MinData, Calendario_Gantt[Date], DAY) / DifDatas)
+			        RETURN
+			            "<line x1='" & FORMAT(PosX, "0") & "' y1='0' x2='" & FORMAT(PosX, "0") & "' y2='80' stroke='#E6E6E6' stroke-width='3' />"
+			    )
+			
+			RETURN LinhasSomente
+		lineageTag: c462573f-59ef-4eee-a792-9aa291a0ce5f
+
+	measure 'Tempo Decorrido Medida' =
+			
+			VAR DataInicioTarefa = SELECTEDVALUE( PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa] )
+			VAR Hoje = [Hoje]
+			RETURN
+			IF(
+			    ISBLANK(DataInicioTarefa) || DataInicioTarefa > Hoje,
+			    0,
+			    CALCULATE(
+			        COUNTROWS( PWA_Calendario_ProMorar ),
+			        FILTER(
+			            PWA_Calendario_ProMorar,
+			            PWA_Calendario_ProMorar[Date] >= DataInicioTarefa
+			            && PWA_Calendario_ProMorar[Date] <= Hoje
+			        )
+			    )
+			)
+		formatString: 0
+		lineageTag: 08517268-8e6a-4c85-a9aa-4641e200388a
+
+	measure Intervalo_10_Dias_Uteis =
+			
+			
+			//Data de hoje
+			VAR DataHoje = TODAY()
+			
+			// Obtendo data de término a ser considerada
+			VAR DataTerminoConsiderar = MAX(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa])
+			
+			// Obtenddo a quantidade de dias úteis entre hoje e a data de término considerada
+			VAR QtdDiasUteis = NETWORKDAYS(DataHoje, DataTerminoConsiderar)
+			
+			// Retorna 1 se a data estiver dentro de 10 dias úteis e retorna 0 caso contrário
+			RETURN
+			    IF(QtdDiasUteis >= 0 && QtdDiasUteis <= 10,
+			        1,
+			        0
+			    )
+		formatString: 0
+		lineageTag: 1160ce02-4e07-47d1-b3d3-b4df1a4c9a59
+
+	column IddeProjeto
+		dataType: string
+		lineageTag: 7f2dbe34-5e9a-4fb0-a06d-61dde7f9a256
+		summarizeBy: none
+		sourceColumn: IddeProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedoProjeto
+		dataType: string
+		lineageTag: 5e4cb514-646a-4a1d-bf30-96ceb18d4cdb
+		summarizeBy: none
+		sourceColumn: NomedoProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column IddeTarefa
+		dataType: string
+		lineageTag: 54a039bf-7a53-4330-b6d6-b502c767231d
+		summarizeBy: none
+		sourceColumn: IddeTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedaTarefa
+		dataType: string
+		lineageTag: 34886f2d-93af-4062-a1ac-edb11620aea3
+		summarizeBy: none
+		sourceColumn: NomedaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedeTarefaPai
+		dataType: string
+		lineageTag: 72cd3ed3-39ef-4ef8-8a39-82c97e21da1c
+		summarizeBy: none
+		sourceColumn: NomedeTarefaPai
+
+		annotation SummarizationSetBy = Automatic
+
+	column NúmerodeLinhadeBase
+		dataType: int64
+		formatString: 0
+		lineageTag: c74f7c52-f23a-4c8d-a73a-598445806104
+		summarizeBy: sum
+		sourceColumn: NúmerodeLinhadeBase
+
+		annotation SummarizationSetBy = Automatic
+
+	column ÍndicedaTarefa
+		dataType: int64
+		formatString: 0
+		lineageTag: 567bc736-1c2e-4b1f-ae60-af27394d34d4
+		summarizeBy: sum
+		sourceColumn: ÍndicedaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column TarefaÉResumo
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 063d854a-7592-4314-a7a2-8c00348d01e2
+		summarizeBy: none
+		sourceColumn: TarefaÉResumo
+
+		annotation SummarizationSetBy = Automatic
+
+	column TarefaÉResumodoProjeto
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b8851cf2-5f95-4e85-adc8-d4a59a25b88d
+		summarizeBy: none
+		sourceColumn: TarefaÉResumodoProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column TarefaÉMarco
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2423050a-f898-4fc2-9e9d-4d078e1469ef
+		summarizeBy: none
+		sourceColumn: TarefaÉMarco
+
+		annotation SummarizationSetBy = Automatic
+
+	column TarefaÉExterna
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d656b15e-367e-4788-b8cd-bbbd95006f30
+		summarizeBy: none
+		sourceColumn: TarefaÉExterna
+
+		annotation SummarizationSetBy = Automatic
+
+	column TarefaÉCrítica
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 977fa958-1e80-4b63-bfa4-2a7ed225e52b
+		summarizeBy: none
+		sourceColumn: TarefaÉCrítica
+
+		annotation SummarizationSetBy = Automatic
+
+	column TarefaEstáAtiva
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0bd9d3d6-d247-4bdb-a187-6aa7e6b50300
+		summarizeBy: none
+		sourceColumn: TarefaEstáAtiva
+
+		annotation SummarizationSetBy = Automatic
+
+	column NíveldaEstruturadeTópicosdaTarefa
+		dataType: int64
+		formatString: 0
+		lineageTag: 269e22bc-ab89-421b-8c42-ff4bbc8cd77b
+		summarizeBy: sum
+		sourceColumn: NíveldaEstruturadeTópicosdaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column NúmerodaEstruturadeTópicosdaTarefa
+		dataType: string
+		lineageTag: 3b47f6e7-816a-40c1-a842-11c207c64b55
+		summarizeBy: none
+		sourceColumn: NúmerodaEstruturadeTópicosdaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column WBSdaTarefa
+		dataType: string
+		lineageTag: a183db16-45c4-44a9-8d74-13d54025357f
+		summarizeBy: none
+		sourceColumn: WBSdaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column Peso
+		dataType: double
+		lineageTag: c4c2c933-ce86-40a2-993e-cb8f94b86c8e
+		summarizeBy: sum
+		sourceColumn: Peso
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VariaçãodeDuraçãodaTarefa
+		dataType: double
+		lineageTag: 9e92b576-3e7c-416f-999a-ed87c0e00c82
+		summarizeBy: sum
+		sourceColumn: VariaçãodeDuraçãodaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VariaçãodeTérminodaTarefa
+		dataType: double
+		lineageTag: 3a5969f4-6882-4a0a-9b99-497165e60019
+		summarizeBy: sum
+		sourceColumn: VariaçãodeTérminodaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Valor Contrato'
+		dataType: double
+		lineageTag: e8af9ac6-d0c9-4fc5-900c-f5ec03142a88
+		summarizeBy: sum
+		sourceColumn: Valor Contrato
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Valor Aditivos'
+		dataType: double
+		lineageTag: 03b24bf8-acb4-4db3-aaed-3aac4c5596f5
+		summarizeBy: sum
+		sourceColumn: Valor Aditivos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'PWA_ELEGIBILIDADE.IddeProjeto'
+		dataType: string
+		lineageTag: 9f6a9509-fa16-4e85-b6b2-81002ca9a76e
+		summarizeBy: none
+		sourceColumn: PWA_ELEGIBILIDADE.IddeProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_Proj
+		dataType: string
+		lineageTag: 1375beb6-2d7d-4394-a829-0d22c490cf3d
+		summarizeBy: none
+		sourceColumn: Tipo_Proj
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedoProjeto_Tratado
+		dataType: string
+		lineageTag: 229adee6-1330-4d89-8760-1ccca2cd78cb
+		summarizeBy: none
+		sourceColumn: NomedoProjeto_Tratado
+
+		annotation SummarizationSetBy = Automatic
+
+	column IddeTarefaPai
+		dataType: string
+		lineageTag: f8b7a00b-ad66-4e96-8622-ca5812348b68
+		summarizeBy: none
+		sourceColumn: IddeTarefaPai
+
+		annotation SummarizationSetBy = Automatic
+
+	column Índice
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d3c6a71-6bfe-4ba2-a5a8-3ea479c93600
+		summarizeBy: sum
+		sourceColumn: Índice
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PWA_ELEGIBILIDADE.IdentificadorDoProjeto'
+		dataType: string
+		lineageTag: ac2c2286-3ddd-467b-8508-98dd342127cf
+		summarizeBy: none
+		sourceColumn: PWA_ELEGIBILIDADE.IdentificadorDoProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contrato Obra'
+		dataType: string
+		lineageTag: 83498d73-f9b4-4971-9b35-5357299c8f35
+		summarizeBy: none
+		sourceColumn: Contrato Obra
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Em Dia' =
+			
+			IF(AND(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa] = BLANK(),PWA_ELEGIBILIDADE_TAREFAS[Tipo_Proj] = "Backlog"),"",
+			IF(AND(TODAY()>PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa],PWA_ELEGIBILIDADE_TAREFAS[PorcFisicaRealizada]<100),"Não","Sim"))
+		lineageTag: 6f8bb3d6-27ae-4cc1-ad23-3a5aa4db3b58
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pacote_inicio_Nos_Proximos_15_Dias = ```
+			
+			VAR Hoje = TODAY()
+			VAR Limite = Hoje + 15
+			RETURN 
+			IF(
+			    PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa] >= Hoje && PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa] <= Limite, 
+			    "Sim", 
+			    "Não"
+			)
+			```
+		lineageTag: 2ddee52c-01e1-46c5-bf8f-ae36231b675a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Situação Elegibilidade Tarefas' = ```
+			
+			IF(
+			    AND(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa] = BLANK(),PWA_ELEGIBILIDADE_TAREFAS[Tipo_Proj] = "Backlog"),
+			    "",
+			    SWITCH(
+			        TRUE(),
+			
+			        AND(
+			            TODAY()>PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa],
+			            PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminoRealdaTarefa]=BLANK()),
+			        "Atrasado",
+			
+			        AND(
+			            TODAY()>PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa],
+			            PWA_ELEGIBILIDADE_TAREFAS[DatadeInícioRealdaTarefa]=BLANK()),
+			        "Início Atrasado",
+			
+			        AND(
+			            AND(TODAY()<=PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa],PWA_ELEGIBILIDADE_TAREFAS[DatadeInícioRealdaTarefa]=BLANK()),PWA_ELEGIBILIDADE_TAREFAS[Predecessoras Concluídas V2]),
+			        "A Iniciar (Pred Concl)",
+			
+			        AND(
+			            TODAY()<=PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa],PWA_ELEGIBILIDADE_TAREFAS[DatadeInícioRealdaTarefa]=BLANK()),
+			        "A Iniciar",
+			
+			        --AND(
+			        --    AND(
+			        --        AND(
+			        --            PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa] <= TODAY(), PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa] >= TODAY()),
+			        --        PWA_ELEGIBILIDADE_TAREFAS[DatadeInícioRealdaTarefa]<>BLANK()),
+			        --    PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa]=BLANK()    
+			        --),
+			        AND(
+			            PWA_ELEGIBILIDADE_TAREFAS[DatadeInícioRealdaTarefa]<>BLANK(),
+			            PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminoRealdaTarefa]=BLANK()
+			        ),
+			        "Em Andamento",
+			
+			        PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminoRealdaTarefa]<>BLANK(),
+			        "Concluído",
+			
+			        "X"
+			    )
+			)
+			```
+		lineageTag: 6af5f3c7-2272-4788-a981-3f06808cfa97
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pacote com inicio real atrasado' =
+			
+			
+			//IF(PWA_ELEGIBILIDADE_TAREFAS_N1[DatadeInícioRealdaTarefa]<>Blank(),"Sim","Não")
+			IF(AND(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa] = BLANK(),PWA_ELEGIBILIDADE_TAREFAS[Tipo_Proj] = "Backlog"),"",
+			IF(AND(TODAY()>=PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa],PWA_ELEGIBILIDADE_TAREFAS[DatadeInícioRealdaTarefa]=BLANK()),"Não","Sim"))
+		lineageTag: 31c5a8ea-79f6-4ad6-ac11-e043e185250f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Observação
+		dataType: string
+		lineageTag: c0d5c2e2-52c4-4fe2-82ec-2c5e7435b372
+		summarizeBy: none
+		sourceColumn: Observação
+
+		annotation SummarizationSetBy = Automatic
+
+	column ÚltimaDataDePublicaçãoDoProjeto
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5e16128b-1430-40c6-8274-49b250275e49
+		summarizeBy: none
+		sourceColumn: ÚltimaDataDePublicaçãoDoProjeto
+
+		variation Variation
+			isDefault
+			relationship: 94896c4c-c710-4880-86a0-4e0ef88e331a
+			defaultHierarchy: LocalDateTable_2a69de7f-7c63-4be1-855d-aa1de7276e46.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DatadeModificaçãodaTarefa
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8867b4f6-03ae-4148-9f4d-34b177a108e8
+		summarizeBy: none
+		sourceColumn: DatadeModificaçãodaTarefa
+
+		variation Variation
+			isDefault
+			relationship: 40c13d57-d721-46c3-a7e2-b2f7a30e518d
+			defaultHierarchy: LocalDateTable_59c174fe-734e-4da3-8be0-e0950c98bce3.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'T. Replan Cartão' = ```
+			
+			
+			-- IF(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa] = PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodeLinhadeBasedeTarefa], " - ", FORMAT(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa], "dd/MM/yyyy"))
+			
+			IF(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa] = PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodeLinhadeBasedeTarefa], BLANK(), PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa])
+			
+			```
+		formatString: dd/mm/yyyy
+		lineageTag: f61bc9a7-7d9f-4952-a201-0a0318b90054
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 1ceabb65-1336-431d-b1a0-6f14ffb6c634
+			defaultHierarchy: LocalDateTable_10d7c5c5-da94-4fee-9d4e-f44b6f5c008c.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'T. Real Cartão' =
+			
+			
+			IF(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminoRealdaTarefa] = BLANK(), " - ", FORMAT(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminoRealdaTarefa], "dd/MM/yyyy"))
+		lineageTag: 6521538f-77b4-4fe9-8650-1b3681d7f38b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PorcFisicaPlanejadaObra_V2 =
+			
+			
+			LOOKUPVALUE(PWA_OBRA[PorcFisicaPlanejadaProj_V2],PWA_OBRA[IdentificadorDoProjeto],PWA_ELEGIBILIDADE_TAREFAS[Contrato Obra])
+		lineageTag: cd4646f6-5dbf-48fd-9d23-6468d5dbe483
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PorcFisicaPlanejada_V2 = ```
+			
+			
+			//IF(AND(PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa] = "Execução da Obra", PWA_ELEGIBILIDADE_TAREFAS[Contrato Obra] <> BLANK()),PWA_ELEGIBILIDADE_TAREFAS[PorcFisicaPlanejadaObra_V2],PWA_ELEGIBILIDADE_TAREFAS[PorcFisicaPlanejada])
+			
+			VAR Calculo = 
+			    IFERROR((DATEDIFF(PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa],TODAY(),DAY)/DATEDIFF(PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa],PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa],DAY)*100),IF(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminoRealdaTarefa]=BLANK(),0,100))
+			
+			RETURN
+			IF(
+			    Calculo < 0,
+			    0,
+			    IF(
+			        Calculo > 100,
+			        100,
+			        Calculo)
+			)
+			```
+		formatString: 0.0
+		lineageTag: aa46418e-e2da-4bf4-99e5-c5073c4f1ef0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Início Real' =
+			
+			
+			IF(AND(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa] = BLANK(),PWA_ELEGIBILIDADE_TAREFAS[Tipo_Proj] = "Backlog"),"",
+			IF(AND(TODAY()>=PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa],PWA_ELEGIBILIDADE_TAREFAS[DatadeInícioRealdaTarefa]=BLANK()),"Não","Sim"))
+		lineageTag: 8e3e2fd3-1e1e-4f16-ad4f-fa5d01e1cfb3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tarefa que é predecessora de' = ```
+			
+			
+			--LOOKUPVALUE(PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[NomedaTarefa],PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[PredecessorTaskId],PWA_ELEGIBILIDADE_TAREFAS[IddeTarefa])
+			
+			CALCULATE(
+			    FIRSTNONBLANK(
+			        PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[NomedaTarefa],
+			        1
+			    ),
+			    FILTER(
+			        PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS,
+			        PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[PredecessorTaskId] = PWA_ELEGIBILIDADE_TAREFAS[IddeTarefa]
+			    )
+			)
+			
+			```
+		lineageTag: fd3aea9c-c0f3-4e37-a0a2-1ff6294b1308
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedeTarefaPai_novo
+		dataType: string
+		lineageTag: ee9c3732-59cb-439e-b4e6-41067c5cff01
+		summarizeBy: none
+		sourceColumn: NomedeTarefaPai_novo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tarefa tem alguma predecessora que não está concluida' =
+			
+			CALCULATE(
+			    FIRSTNONBLANK(
+			        PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[Tarefa tem alguma predecessora que não está concluida],
+			        1
+			    ),
+			    FILTER(
+			        PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS,
+			        PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS[IddeTarefa] = PWA_ELEGIBILIDADE_TAREFAS[IddeTarefa]
+			    )
+			)
+		lineageTag: 07b34e94-f9fd-41bc-b07d-f24b70d58ba8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Predecessoras Concluídas' =
+			
+			
+			//IF(PWA_ELEGIBILIDADE_TAREFAS[Tarefa tem alguma predecessora que não está concluida] = "Sim", "Não", IF(PWA_ELEGIBILIDADE_TAREFAS[Tarefa tem alguma predecessora que não está concluida] = "Não", "Sim",BLANK()))
+			
+			IF(PWA_ELEGIBILIDADE_TAREFAS[Tarefa tem alguma predecessora que não está concluida] = "Sim", "Não", IF(PWA_ELEGIBILIDADE_TAREFAS[Tarefa tem alguma predecessora que não está concluida] = "Não", "Sim",""))
+		lineageTag: b9c3607d-b78f-4cbd-bf58-5cb776e5df4a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id da Tarefa e Pacote' =
+			
+			
+			RIGHT("000" & PWA_ELEGIBILIDADE_TAREFAS[ÍndicedaTarefa], 3) & " " & PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa]
+		lineageTag: 1b150bac-ff04-4b2e-a840-05eb92611dd2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'T. Replan Cartão Mostrar' =
+			
+			
+			IF(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa] = PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodeLinhadeBasedeTarefa], " - ", FORMAT(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa], "dd/MM/yyyy"))
+			
+			--IF(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa] = PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodeLinhadeBasedeTarefa], BLANK(), PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa])
+		lineageTag: 966c7f72-1b01-4407-a1ff-3f170d4e426b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Análise, Réplica ou Aprov' =
+			
+			IF(
+			    CONTAINSSTRING(PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa], "Análise") ||
+			    CONTAINSSTRING(PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa], "Réplica") ||
+			    CONTAINSSTRING(PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa], "Aprovação"),
+			    "Sim",
+			    "Não"
+			)
+		lineageTag: 2cf53dcb-9139-4112-9b2e-c1a28df9291e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pacote_termino_Nos_Proximos_7_Dias = ```
+			
+			VAR Hoje = TODAY()
+			VAR Limite = Hoje + 0
+			RETURN 
+			IF(
+			    PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa] >= Hoje && PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa] <= Limite, 
+			    "Sim", 
+			    "Não"
+			)
+			```
+		lineageTag: de0fa55f-c26c-487b-af84-678cc22380b2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'O Dia de hoje passou o início planejado (Analise BID preliminar, Perfil de Projeto e Analise BID)' =
+			
+			IF(AND(Today()>=PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa],PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa] IN {"Análise BID (preliminar)","Perfil de Projeto","Análise BID"}),1,0)
+		formatString: 0
+		lineageTag: 68745294-a3b5-4df9-8937-104e0978ba9d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'O Dia de hoje passou o início planejado (final) (Analise BID preliminar, Perfil de Projeto e Analise BID)' =
+			
+			
+			VAR TemAlgumTrue =
+			    CALCULATE(
+			        MAX(PWA_ELEGIBILIDADE_TAREFAS[O Dia de hoje passou o início planejado (Analise BID preliminar, Perfil de Projeto e Analise BID)]),
+			        ALLEXCEPT(PWA_ELEGIBILIDADE_TAREFAS, PWA_ELEGIBILIDADE_TAREFAS[IddeProjeto])
+			    )
+			RETURN TemAlgumTrue
+		lineageTag: 4d967e7a-2b21-41d6-8423-b841a8750dd9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Avanço do Pacote de Trabalho Aprovação BID é menor que 100' =
+			
+			IF(AND(PWA_ELEGIBILIDADE_TAREFAS[PorcFisicaRealizada]<100,PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa]="Aprovação BID"),1,0)
+		formatString: 0
+		lineageTag: 199bdd32-3ec1-49aa-9103-121c5c67865b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Avanço do Pacote de Trabalho Aprovação BID é menor que 100 (final)' =
+			
+			
+			VAR TemAlgumTrue =
+			    CALCULATE(
+			        MAX(PWA_ELEGIBILIDADE_TAREFAS[Avanço do Pacote de Trabalho Aprovação BID é menor que 100]),
+			        ALLEXCEPT(PWA_ELEGIBILIDADE_TAREFAS, PWA_ELEGIBILIDADE_TAREFAS[IddeProjeto])
+			    )
+			RETURN TemAlgumTrue
+		formatString: 0
+		lineageTag: 26fb646b-05bc-4cca-b646-d88c173d143e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pacote de Trabalho tem termino real (Contrato e provação BID (consulta pública))' =
+			
+			IF(AND(OR(PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa] = "Contrato" ,PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa] = "Aprovação BID (consulta pública)"),PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminoRealdaTarefa]<>BLANK()),1,0)
+		formatString: 0
+		lineageTag: 431add54-9419-445d-805f-935b1d0c71e7
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pacote de Trabalho tem termino real (final) (Contrato e provação BID (consulta pública))' =
+			
+			
+			VAR TemAlgumTrue =
+			    CALCULATE(
+			        MAX(PWA_ELEGIBILIDADE_TAREFAS[Pacote de Trabalho tem termino real (Contrato e provação BID (consulta pública))]),
+			        ALLEXCEPT(PWA_ELEGIBILIDADE_TAREFAS, PWA_ELEGIBILIDADE_TAREFAS[IddeProjeto])
+			    )
+			RETURN TemAlgumTrue
+		formatString: 0
+		lineageTag: 2b2a5612-0689-47c3-ab45-d7a72859c386
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pacote_inicio_Nos_Proximos_7_Dias = ```
+			
+			VAR Hoje = TODAY()
+			VAR Limite = Hoje + 7
+			RETURN 
+			IF(
+			    PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa] >= Hoje && PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa] <= Limite, 
+			    "Sim", 
+			    "Não"
+			)
+			```
+		lineageTag: 10ed6fb0-da01-489b-ae25-cc82ec18dfb1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grau de Prioridade' =
+			
+			LOOKUPVALUE(PWA_ELEGIBILIDADE[Grau de Prioridade],PWA_ELEGIBILIDADE[IddeProjeto],PWA_ELEGIBILIDADE_TAREFAS[IddeProjeto])
+		formatString: 0
+		lineageTag: 234f6ef6-0f2c-4f26-bbb7-52a21c8965e4
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Responsavel (Project)' =
+			
+			LOOKUPVALUE(PWA_ELEGIBILIDADE_RESPONSAVEIS_PACOTES[Responsavel],PWA_ELEGIBILIDADE_RESPONSAVEIS_PACOTES[IdTarefa],PWA_ELEGIBILIDADE_TAREFAS[IddeTarefa])
+		lineageTag: 53989d6a-d342-4bc1-92d3-94b502ac4dc7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Responsavel (Coordenação)' = LOOKUPVALUE(Info_Coordenacoes_ProMorar[Coordenação],Info_Coordenacoes_ProMorar[Responsavel (Project)],PWA_ELEGIBILIDADE_TAREFAS[Responsavel (Project)])
+		lineageTag: 3479f662-4d17-497c-9425-8e019fbe99e3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcomponente = LOOKUPVALUE(PWA_ELEGIBILIDADE[Subcomponente],PWA_ELEGIBILIDADE[IddeProjeto],PWA_ELEGIBILIDADE_TAREFAS[IddeProjeto])
+		lineageTag: 40233508-47a8-407d-ac03-8037030aaa6b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grau de Prioridade_V2' = ```
+			
+			    IF(
+			    ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[Grau de Prioridade]),
+			    100,
+			    PWA_ELEGIBILIDADE_TAREFAS[Grau de Prioridade]
+			)
+			```
+		formatString: 0
+		lineageTag: f4b5ecdc-a33b-4075-8ff0-8df366b1e81a
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Situação_Por_Coordenação = PWA_ELEGIBILIDADE_TAREFAS[Responsavel (Coordenação)] & " " & PWA_ELEGIBILIDADE_TAREFAS[Situação Elegibilidade Tarefas]
+		lineageTag: c38515c7-6564-4696-bbf3-ba0f5dfacd70
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tarefa_Orgao =
+			
+			VAR Texto = PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa]
+			RETURN
+			IF (
+			    CONTAINSSTRING(Texto, "Compesa") ||
+			    CONTAINSSTRING(Texto, "CPRH") ||
+			    CONTAINSSTRING(Texto, "CTTU") ||
+			    CONTAINSSTRING(Texto, "DNIT") ||
+			    CONTAINSSTRING(Texto, "Emlurb") ||
+			    CONTAINSSTRING(Texto, "Neoenergia") ||
+			    CONTAINSSTRING(Texto, "PCI") ||
+			    CONTAINSSTRING(Texto, "CBMPE") ||
+			    CONTAINSSTRING(Texto, "SEDUL") ||
+			    CONTAINSSTRING(Texto, "SEPUL"),
+			    "Sim",
+			    "Não"
+			)
+		lineageTag: 67ab3145-2481-46b5-8443-849d6314b2eb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tempo Decorrido' =
+			
+			
+			//VAR DataInicioTarefa = PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa]
+			//VAR Hoje = [Hoje]
+			
+			VAR DiasCorridos = [Tempo Decorrido Medida]
+			
+			RETURN
+			IF(
+			    OR(
+			        PWA_ELEGIBILIDADE_TAREFAS[Situação Elegibilidade Tarefas] = "Concluído",
+			        PWA_ELEGIBILIDADE_TAREFAS[Situação Elegibilidade Tarefas] = "A Iniciar"),
+			    0,
+			    DiasCorridos
+			)
+		formatString: 0
+		lineageTag: 242e471c-26ef-4e98-90ad-2c8181707620
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Analista
+		dataType: string
+		lineageTag: 5e22902c-4800-40bf-9c16-8c9e804e6858
+		summarizeBy: none
+		sourceColumn: Analista
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_PGAS_AIAS = ```
+			
+			VAR AcaoAtual = 'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto]
+			
+			-- 1. Verifica se existe uma tarefa "PGAS e AIAS" vinculada a este projeto
+			VAR ExistePGAS = 
+			    CALCULATE(
+			        COUNTROWS('PWA_ELEGIBILIDADE_TAREFAS'),
+			        FILTER(
+			            ALL('PWA_ELEGIBILIDADE_TAREFAS'),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto] = AcaoAtual &&
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "PGAS e AIAS"
+			        )
+			    ) > 0
+			
+			-- 2. Busca as datas especificamente da tarefa PGAS e AIAS deste projeto
+			VAR DataFimReal_PGAS = 
+			    CALCULATE(
+			        MAX('PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminoRealdaTarefa]),
+			        FILTER(
+			            ALL('PWA_ELEGIBILIDADE_TAREFAS'),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto] = AcaoAtual &&
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "PGAS e AIAS"
+			        )
+			    )
+			
+			VAR DataInicioReal_PGAS = 
+			    CALCULATE(
+			        MAX('PWA_ELEGIBILIDADE_TAREFAS'[DatadeIníciodaTarefa]),
+			        FILTER(
+			            ALL('PWA_ELEGIBILIDADE_TAREFAS'),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto] = AcaoAtual &&
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "PGAS e AIAS"
+			        )
+			    )
+			
+			VAR DataPlanejada_PGAS = 
+			    CALCULATE(
+			        MAX('PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminodaTarefa]),
+			        FILTER(
+			            ALL('PWA_ELEGIBILIDADE_TAREFAS'),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto] = AcaoAtual &&
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "PGAS e AIAS"
+			        )
+			    )
+			
+			VAR TemTermino = NOT(ISBLANK(DataFimReal_PGAS))
+			VAR TemInicio  = NOT(ISBLANK(DataInicioReal_PGAS))
+			VAR HojeEstourou = TODAY() > DataPlanejada_PGAS
+			
+			RETURN
+			    IF(
+			        NOT(ExistePGAS),
+			        "Não se aplica", -- Se o projeto não tem PGAS, retorna isso
+			        SWITCH(
+			            TRUE(),
+			            TemTermino, "Concluído",
+			            TemInicio && NOT(TemTermino), "Em Andamento",
+			            NOT(TemInicio) && HojeEstourou, "Pendente",
+			            "A Iniciar"
+			        )
+			    )
+			```
+		lineageTag: 453d1f69-3630-4872-84d3-8563eeaa128d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_PER = ```
+			
+			VAR AcaoAtual = 'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto]
+			
+			-- 1. Verifica se existe uma tarefa "PER" vinculada a este projeto
+			VAR ExistePER = 
+			    CALCULATE(
+			        COUNTROWS('PWA_ELEGIBILIDADE_TAREFAS'),
+			        FILTER(
+			            ALL('PWA_ELEGIBILIDADE_TAREFAS'),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto] = AcaoAtual &&
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "PER"
+			        )
+			    ) > 0
+			
+			-- 2. Busca as datas especificamente da tarefa PER deste projeto
+			VAR DataFimReal_PER = 
+			    CALCULATE(
+			        MAX('PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminoRealdaTarefa]),
+			        FILTER(
+			            ALL('PWA_ELEGIBILIDADE_TAREFAS'),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto] = AcaoAtual &&
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "PER"
+			        )
+			    )
+			
+			VAR DataInicioReal_PER = 
+			    CALCULATE(
+			        MAX('PWA_ELEGIBILIDADE_TAREFAS'[DatadeIníciodaTarefa]),
+			        FILTER(
+			            ALL('PWA_ELEGIBILIDADE_TAREFAS'),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto] = AcaoAtual &&
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "PER"
+			        )
+			    )
+			
+			VAR DataPlanejada_PER = 
+			    CALCULATE(
+			        MAX('PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminodaTarefa]),
+			        FILTER(
+			            ALL('PWA_ELEGIBILIDADE_TAREFAS'),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto] = AcaoAtual &&
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "PER"
+			        )
+			    )
+			
+			VAR TemTermino = NOT(ISBLANK(DataFimReal_PER))
+			VAR TemInicio  = NOT(ISBLANK(DataInicioReal_PER))
+			VAR HojeEstourou = TODAY() > DataPlanejada_PER
+			
+			RETURN
+			    IF(
+			        NOT(ExistePER),
+			        "Não se aplica", -- Se o projeto não tem PER, retorna isso
+			        SWITCH(
+			            TRUE(),
+			            TemTermino, "Concluído",
+			            TemInicio && NOT(TemTermino), "Em Andamento",
+			            NOT(TemInicio) && HojeEstourou, "Pendente",
+			            "A Iniciar"
+			        )
+			    )
+			```
+		lineageTag: 931c6d57-c2be-4ec5-9154-ad29ad33bd09
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_Cad_Socio = ```
+			
+			VAR AcaoAtual = 'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto]
+			
+			
+			VAR ExisteCad = 
+			    CALCULATE(
+			        COUNTROWS('PWA_ELEGIBILIDADE_TAREFAS'),
+			        FILTER(
+			            ALL('PWA_ELEGIBILIDADE_TAREFAS'),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto] = AcaoAtual &&
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "Cadastro Socioeconômico"
+			        )
+			    ) > 0
+			
+			-- 2. Busca as datas especificamente da tarefa PGAS e AIAS deste projeto
+			VAR DataFimReal_PGAS = 
+			    CALCULATE(
+			        MAX('PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminoRealdaTarefa]),
+			        FILTER(
+			            ALL('PWA_ELEGIBILIDADE_TAREFAS'),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto] = AcaoAtual &&
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "Cadastro Socioeconômico"
+			        )
+			    )
+			
+			VAR DataInicioReal_PGAS = 
+			    CALCULATE(
+			        MAX('PWA_ELEGIBILIDADE_TAREFAS'[DatadeIníciodaTarefa]),
+			        FILTER(
+			            ALL('PWA_ELEGIBILIDADE_TAREFAS'),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto] = AcaoAtual &&
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "Cadastro Socioeconômico"
+			        )
+			    )
+			
+			VAR DataPlanejada_PGAS = 
+			    CALCULATE(
+			        MAX('PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminodaTarefa]),
+			        FILTER(
+			            ALL('PWA_ELEGIBILIDADE_TAREFAS'),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto] = AcaoAtual &&
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "Cadastro Socioeconômico"
+			        )
+			    )
+			
+			VAR TemTermino = NOT(ISBLANK(DataFimReal_PGAS))
+			VAR TemInicio  = NOT(ISBLANK(DataInicioReal_PGAS))
+			VAR HojeEstourou = TODAY() > DataPlanejada_PGAS
+			
+			RETURN
+			    IF(
+			        NOT(ExisteCad),
+			        "Não se aplica", -- Se o projeto não tem PGAS, retorna isso
+			        SWITCH(
+			            TRUE(),
+			            TemTermino, "Concluído",
+			            TemInicio && NOT(TemTermino), "Em Andamento",
+			            NOT(TemInicio) && HojeEstourou, "Pendente",
+			            "A Iniciar"
+			        )
+			    )
+			```
+		lineageTag: dc36b938-f8a3-4bef-894e-6219086fb13f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_Consulta_Publica = ```
+			
+			VAR AcaoAtual = 'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado]
+			
+			-- 1. Verifica se existe uma tarefa "Consulta Pública" neste projeto
+			VAR ExisteConsulta = 
+			    CALCULATE(
+			        COUNTROWS('PWA_ELEGIBILIDADE_TAREFAS'),
+			        FILTER(
+			            ALL('PWA_ELEGIBILIDADE_TAREFAS'),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado] = AcaoAtual &&
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "Consulta Pública"
+			        )
+			    ) > 0
+			
+			-- 2. Busca as datas dessa tarefa específica
+			VAR DataFimReal = 
+			    CALCULATE(
+			        MAX('PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminoRealdaTarefa]),
+			        FILTER(
+			            ALL('PWA_ELEGIBILIDADE_TAREFAS'),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado] = AcaoAtual &&
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "Consulta Pública"
+			        )
+			    )
+			
+			VAR DataInicioReal = 
+			    CALCULATE(
+			        MAX('PWA_ELEGIBILIDADE_TAREFAS'[DatadeInícioRealdaTarefa]),
+			        FILTER(
+			            ALL('PWA_ELEGIBILIDADE_TAREFAS'),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado] = AcaoAtual &&
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "Consulta Pública"
+			        )
+			    )
+			
+			VAR DataPlanejada = 
+			    CALCULATE(
+			        MAX('PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminodaTarefa]),
+			        FILTER(
+			            ALL('PWA_ELEGIBILIDADE_TAREFAS'),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado] = AcaoAtual &&
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "Consulta Pública"
+			        )
+			    )
+			
+			VAR TemTermino = NOT(ISBLANK(DataFimReal))
+			VAR TemInicio  = NOT(ISBLANK(DataInicioReal))
+			VAR HojeEstourou = TODAY() > DataPlanejada
+			
+			RETURN
+			    IF(
+			        NOT(ExisteConsulta),
+			        "Não se aplica",
+			        SWITCH(
+			            TRUE(),
+			            TemTermino, "Concluído",
+			            TemInicio && NOT(TemTermino), "Em Andamento",
+			            NOT(TemInicio) && HojeEstourou, "Pendente",
+			            "A Iniciar"
+			        )
+			    )
+			```
+		lineageTag: b73b7db0-d5e1-4828-8650-3b2a9327d58b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column OS_Prefeito_Lookup =
+			
+			LOOKUPVALUE(
+			    'PWA_ELEGIBILIDADE'[OS do prefeito],
+			    'PWA_ELEGIBILIDADE'[TítulodoProjeto_Tratado],
+			    'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado]
+			)
+		formatString: Short Date
+		lineageTag: 8967dfcd-8498-4007-9e0e-974252362f79
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 29a0bf5c-28ae-40c9-ba69-0eb2eb64e18b
+			defaultHierarchy: LocalDateTable_97c71bb8-0dbf-40cf-9da5-17a9f549b627.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_Prazo_OS_Coluna =
+			
+			
+			VAR StatusObra = 'PWA_ELEGIBILIDADE_TAREFAS'[Status_Execução_da_Obra]
+			VAR DataOSAtual = 'PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminodaTarefa]
+			VAR DataOSAtualReal = 'PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminoRealdaTarefa]
+			VAR DataOSPrefeito = 'PWA_ELEGIBILIDADE_TAREFAS'[OS_Prefeito_Lookup]
+			VAR Hoje = TODAY()
+			
+			RETURN
+			    IF(
+			        StatusObra = "Obra concluída",
+			        "Obra concluída",
+			        IF(
+			            StatusObra = "Obra em execução",
+			            "Obra em execução",
+			            IF(
+			                DataOSAtualReal <> BLANK(),
+			                "OS emitida",
+			                IF(
+			                    AND(DataOSPrefeito <> BLANK(), DataOSAtual <= DataOSPrefeito),
+			                    "Emissão da OS no prazo",
+			                    IF(
+			                        AND(DataOSPrefeito = BLANK(), Hoje <= DataOSAtual),
+			                        "Emissão da OS no prazo",
+			                        IF(
+			                            AND(DataOSPrefeito <> BLANK(), DataOSAtual <= DATE(2026,3,31)),
+			                            "OS a ser emitida até 31/03",
+			                            IF(
+			                                AND(DataOSPrefeito <> BLANK(), DataOSAtual > DATE(2026,3,31)),
+			                                "Emissão da OS fora do prazo",
+			                                IF(
+			                                    AND(DataOSPrefeito = BLANK(), Hoje > DataOSAtual),
+			                                    "Emissão da OS fora do prazo",
+			                                    "X"
+			                                )
+			                            )
+			                        )
+			                    )
+			                )
+			            )
+			        )
+			    )
+		lineageTag: f744d58b-df71-4790-a80e-3953e838101a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Diferença em Dias Corridos_OS_Coluna' =
+			
+			VAR DataOSPrefeito = 'PWA_ELEGIBILIDADE_TAREFAS'[OS_Prefeito_Lookup]
+			VAR DataOSAtual = 'PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminodaTarefa]
+			VAR DataOSAtualReal = 'PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminoRealdaTarefa]
+			
+			RETURN
+			--    IF(
+			--        ISBLANK(DataOSPrefeito) || ISBLANK(DataOSAtual),
+			--        BLANK(), -- Retorna vazio se faltar alguma data
+			--        DATEDIFF(DataOSAtual,DataOSPrefeito,DAY)
+			--    )
+			    IF(
+			        ISBLANK(DataOSPrefeito),
+			        IF(DataOSAtualReal<>BLANK(),BLANK(),DATEDIFF(TODAY(),DataOSAtual,DAY)),
+			        DATEDIFF(DataOSAtual,DataOSPrefeito,DAY)
+			    )
+		formatString: 0
+		lineageTag: 54e7b235-4a47-4ba3-8b92-866bd3147ab2
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column DuraçãodeLinhadeBasedeTarefa
+		dataType: double
+		lineageTag: e0d9f7c0-6392-4419-b11a-a277de788eef
+		summarizeBy: sum
+		sourceColumn: DuraçãodeLinhadeBasedeTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DatadeIníciodeLinhadeBasedeTarefa
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b97de36a-f40d-4edb-8670-ee1d8854f056
+		summarizeBy: none
+		sourceColumn: DatadeIníciodeLinhadeBasedeTarefa
+
+		variation Variation
+			isDefault
+			relationship: a6dd21d6-3d18-4033-b052-7f535185fe93
+			defaultHierarchy: LocalDateTable_2ea6a0cc-c470-41be-99bd-4bcf0c7dc121.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DatadeTérminodeLinhadeBasedeTarefa
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 07b5fb8b-491b-4fe7-a4ad-449c0d69787f
+		summarizeBy: none
+		sourceColumn: DatadeTérminodeLinhadeBasedeTarefa
+
+		variation Variation
+			isDefault
+			relationship: d17f1051-9427-4b64-a1d0-f1942aff7471
+			defaultHierarchy: LocalDateTable_19a05db2-a426-48c9-8c2d-c40f30514666.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DuraçãodaTarefa
+		dataType: double
+		lineageTag: 645602a5-368d-4424-894d-c762f367d753
+		summarizeBy: sum
+		sourceColumn: DuraçãodaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DatadeIníciodaTarefa
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 05131b3c-6c33-422f-831a-7b6f4f8cea35
+		summarizeBy: none
+		sourceColumn: DatadeIníciodaTarefa
+
+		variation Variation
+			isDefault
+			relationship: 91cc6c2a-2c60-4307-a144-cd9dc8bc8449
+			defaultHierarchy: LocalDateTable_2bd4782c-2841-4cab-aff5-ff7a74d4cd8e.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DatadeTérminodaTarefa
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 4eda7811-371a-4989-a509-249d58571900
+		summarizeBy: none
+		sourceColumn: DatadeTérminodaTarefa
+
+		variation Variation
+			isDefault
+			relationship: 6e43a2f6-894b-41c0-b8e9-97d1adc4fd80
+			defaultHierarchy: LocalDateTable_305fa234-e34d-4bff-87c1-29aa7ef2ffe5.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DatadeInícioRealdaTarefa
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 70cad187-cd61-4c99-b960-ad65c56c0ef7
+		summarizeBy: none
+		sourceColumn: DatadeInícioRealdaTarefa
+
+		variation Variation
+			isDefault
+			relationship: 7d0c4b07-9084-4f05-8aee-b2964f4a25f4
+			defaultHierarchy: LocalDateTable_3723eadc-2544-45f7-8fd6-f01d2556d219.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatadeTérminoRealdaTarefa
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 7549e1d3-1b39-4049-9c19-09c956707351
+		summarizeBy: none
+		sourceColumn: DatadeTérminoRealdaTarefa
+
+		variation Variation
+			isDefault
+			relationship: 12c9f34e-63d6-49a0-90b2-23e569a4ba5a
+			defaultHierarchy: LocalDateTable_6cb397ca-a875-4c66-a9db-298144ab3a64.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column DuraçãoRealdaTarefa
+		dataType: double
+		lineageTag: d7012c65-977f-4cce-9e3b-443a25714452
+		summarizeBy: sum
+		sourceColumn: DuraçãoRealdaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PorcFisicaPlanejada
+		dataType: double
+		lineageTag: 7b50f40d-a8fb-4186-90f3-b09abe4706dd
+		summarizeBy: sum
+		sourceColumn: PorcFisicaPlanejada
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PorcFisicaRealizada
+		dataType: double
+		lineageTag: 28b6621e-c2e2-4433-ae6b-85d8dfc926ce
+		summarizeBy: sum
+		sourceColumn: PorcFisicaRealizada
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Pacotes_precedem_em_preparacao_para_publicar =
+			
+			IF (
+			    CONTAINSSTRING ( 'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa], "TR" ) ||
+			    CONTAINSSTRING ( 'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa], "GAB" ) ||
+			    CONTAINSSTRING ( 'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa], "PGM" ) ||
+			    CONTAINSSTRING ( 'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa], "CPF" ) ||
+			    CONTAINSSTRING ( 'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa], "Edital" ) ||
+			    CONTAINSSTRING ( 'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa], "edital" ),
+			    "Sim",
+			    "Não"
+			)
+		lineageTag: 8991036f-7549-4f3a-b603-cc9301d911e1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Intervalo_10_Dias_Uteis - Coluna Calculada' =
+			
+			
+			//Data de hoje
+			VAR DataHoje = TODAY()
+			
+			// Obtendo data de término a ser considerada
+			VAR DataTerminoConsiderar = PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa]
+			
+			// Obtenddo a quantidade de dias úteis entre hoje e a data de término considerada
+			VAR QtdDiasUteis = NETWORKDAYS(DataHoje, DataTerminoConsiderar)
+			
+			// Retorna 1 se a data estiver dentro de 10 dias úteis e retorna 0 caso contrário
+			RETURN
+			    IF(QtdDiasUteis >= 0 && QtdDiasUteis <= 10,
+			        1,
+			        0
+			    )
+		formatString: 0
+		lineageTag: 2b0ac45e-4b80-4128-bd16-1e61c85889f9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rua/Travessa = ```
+			
+			
+			VAR Tarefa = PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa]
+			VAR ContemRuaOuTravessa = CONTAINSSTRING(Tarefa, "Rua") || CONTAINSSTRING(Tarefa, "Travessa") || CONTAINSSTRING(Tarefa, "Córrego")
+			
+			RETURN
+			IF(
+			    NOT(ContemRuaOuTravessa),
+			    BLANK(),
+			    
+			    VAR ContemTraco = CONTAINSSTRING(Tarefa, " - ")
+			    RETURN
+			    IF(
+			        NOT(ContemTraco),
+			        "-",
+			        
+			        // Abordagem: loop manual para achar a última ocorrência
+			        VAR MaxLen = LEN(Tarefa)
+			        VAR UltimaPosicao = 
+			            MAXX(
+			                FILTER(
+			                    GENERATESERIES(1, MaxLen - 2),  // -2 porque " - " tem 3 chars
+			                    MID(Tarefa, [Value], 3) = " - "
+			                ),
+			                [Value]
+			            )
+			        
+			        RETURN
+			            IF(
+			                NOT(ISBLANK(UltimaPosicao)),
+			                TRIM(RIGHT(Tarefa, MaxLen - UltimaPosicao - 2)),  // -2 para pular o " - "
+			                Tarefa
+			            )
+			    )
+			)
+			
+			```
+		lineageTag: 8615f91c-78a3-462e-b716-6d880e8701c8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_Execução_da_Obra = ```
+			
+			VAR AcaoAtual = 'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado]
+			
+			-- 1. Verifica se existe uma tarefa "Consulta Pública" neste projeto
+			VAR ExisteConsulta = 
+			    CALCULATE(
+			        COUNTROWS('PWA_ELEGIBILIDADE_TAREFAS'),
+			        FILTER(
+			            ALL('PWA_ELEGIBILIDADE_TAREFAS'),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado] = AcaoAtual &&
+			            CONTAINSSTRING('PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa],"Execução da Obra")
+			        )
+			    ) > 0
+			
+			-- 2. Busca as datas dessa tarefa específica
+			VAR DataFimReal = 
+			    CALCULATE(
+			        MAX('PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminoRealdaTarefa]),
+			        FILTER(
+			            ALL('PWA_ELEGIBILIDADE_TAREFAS'),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado] = AcaoAtual &&
+			            CONTAINSSTRING('PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa],"Execução da Obra")
+			        )
+			    )
+			
+			VAR DataInicioReal = 
+			    CALCULATE(
+			        MAX('PWA_ELEGIBILIDADE_TAREFAS'[DatadeInícioRealdaTarefa]),
+			        FILTER(
+			            ALL('PWA_ELEGIBILIDADE_TAREFAS'),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado] = AcaoAtual &&
+			            CONTAINSSTRING('PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa],"Execução da Obra")
+			        )
+			    )
+			
+			VAR DataPlanejada = 
+			    CALCULATE(
+			        MAX('PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminodaTarefa]),
+			        FILTER(
+			            ALL('PWA_ELEGIBILIDADE_TAREFAS'),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado] = AcaoAtual &&
+			            CONTAINSSTRING('PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa],"Execução da Obra")
+			        )
+			    )
+			
+			VAR TemTermino = NOT(ISBLANK(DataFimReal))
+			VAR TemInicio  = NOT(ISBLANK(DataInicioReal))
+			VAR HojeEstourou = TODAY() > DataPlanejada
+			
+			RETURN
+			    IF(
+			        NOT(ExisteConsulta),
+			        "Não se aplica",
+			        SWITCH(
+			            TRUE(),
+			            TemTermino, "Obra concluída",
+			            TemInicio && NOT(TemTermino), "Obra em execução",
+			            --NOT(TemInicio) && HojeEstourou, "Pendente",
+			            "Obra a iniciar"
+			        )
+			    )
+			```
+		lineageTag: f19ca573-8288-4280-8c21-26d442e39bb2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ação + Rua/Travessa' = ```
+			
+			IF(
+			    PWA_ELEGIBILIDADE_TAREFAS[Rua/Travessa] <> BLANK(),
+			    PWA_ELEGIBILIDADE_TAREFAS[NomedoProjeto_Tratado] & " - " & PWA_ELEGIBILIDADE_TAREFAS[Rua/Travessa],
+			    IF(
+			        PWA_ELEGIBILIDADE_TAREFAS[Rua/Travessa] = BLANK(),
+			        PWA_ELEGIBILIDADE_TAREFAS[NomedoProjeto_Tratado],
+			        "x"
+			    )
+			)
+			
+			```
+		lineageTag: 52fd4a01-a1a9-400b-a191-274560e49c0d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_Relatorio = ```
+			
+			
+			VAR AcaoAtual = 'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado]
+			VAR TarefaPaiAtual = 'PWA_ELEGIBILIDADE_TAREFAS'[NomedeTarefaPai_novo]
+			
+			VAR AnaliseNaoIniciada = 
+			    COUNTROWS(
+			        FILTER(
+			            'PWA_ELEGIBILIDADE_TAREFAS',
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado] = AcaoAtual &&
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedeTarefaPai_novo] = TarefaPaiAtual &&
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "Análise das Propostas" &&
+			            ISBLANK('PWA_ELEGIBILIDADE_TAREFAS'[DatadeInícioRealdaTarefa])
+			        )
+			    ) > 0
+			
+			VAR AnaliseNaoFinalizada = 
+			    COUNTROWS(
+			        FILTER(
+			            'PWA_ELEGIBILIDADE_TAREFAS',
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado] = AcaoAtual &&
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedeTarefaPai_novo] = TarefaPaiAtual &&
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "Análise das Propostas" &&
+			            ISBLANK('PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminoRealdaTarefa])
+			        )
+			    ) > 0
+			
+			VAR ContratoNaoAssinado = 
+			    COUNTROWS(
+			        FILTER(
+			            'PWA_ELEGIBILIDADE_TAREFAS',
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado] = AcaoAtual &&
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedeTarefaPai_novo] = TarefaPaiAtual &&
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "Contrato" &&
+			            ISBLANK('PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminoRealdaTarefa])
+			        )
+			    ) > 0
+			
+			RETURN
+			
+			    SWITCH( TRUE(),
+			
+			        // "Contrato Assinado" com data de término
+			        'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "Contrato" &&
+			        NOT(ISBLANK('PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminoRealdaTarefa])),
+			        "Contrato Assinado",
+			
+			        // "Análise das Propostas" com data de término
+			        'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "Análise das Propostas" &&
+			        NOT(ISBLANK('PWA_ELEGIBILIDADE_TAREFAS'[DatadeInícioRealdaTarefa])) &&
+			        NOT(ISBLANK('PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminoRealdaTarefa])) &&
+			        ContratoNaoAssinado,
+			        "Análise das Propostas Finalizada",
+			
+			        // "Análise das Propostas" sem data de término
+			        'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "Análise das Propostas" &&
+			        NOT(ISBLANK('PWA_ELEGIBILIDADE_TAREFAS'[DatadeInícioRealdaTarefa])) &&
+			        (ISBLANK('PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminoRealdaTarefa])) &&
+			        ContratoNaoAssinado,
+			        "Propostas em Análise",
+			
+			        // "Publicação do Edital de Licitação" com data de término
+			        'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "Publicação do Edital de Licitação" &&
+			        NOT(ISBLANK('PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminoRealdaTarefa])) &&
+			        (AnaliseNaoIniciada && AnaliseNaoFinalizada) &&
+			        ContratoNaoAssinado,
+			        "Editais Publicados",
+			
+			        // "Publicação do Edital de Licitação" sem data de término
+			        'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = "Publicação do Edital de Licitação" &&
+			        ISBLANK('PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminoRealdaTarefa]) &&
+			        (AnaliseNaoIniciada && AnaliseNaoFinalizada) &&
+			        ContratoNaoAssinado,
+			        "Em Preparação para Publicar",
+			
+			        // Caso não caia em nenhuma regra, fica em branco
+			        BLANK()
+			    )
+			```
+		lineageTag: 2831ed4d-291c-45ac-8cbc-9bde28fb2d0b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tarefa_Em_Andamento = ```
+			
+			
+			// Ação e Etapas atuais
+			VAR Acao_Atual = PWA_ELEGIBILIDADE_TAREFAS[NomedoProjeto_Tratado]
+			VAR TarefaPaiAtual = PWA_ELEGIBILIDADE_TAREFAS[NomedeTarefaPai_novo]
+			
+			
+			
+			//-------------------------------------------------------------------------------------
+			// CALCULO PARA AS TAREFAS EM ANDAMENTO -----------------------------------------------
+			//-------------------------------------------------------------------------------------
+			
+			// Tarefas que estão em andamento
+			VAR TarefasEmAndamento = 
+			    FILTER(
+			        PWA_ELEGIBILIDADE_TAREFAS,
+			        PWA_ELEGIBILIDADE_TAREFAS[NomedoProjeto_Tratado] = Acao_Atual &&
+			        PWA_ELEGIBILIDADE_TAREFAS[NomedeTarefaPai_novo] = TarefaPaiAtual &&
+			        NOT(ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[DatadeInícioRealdaTarefa])) &&
+			        ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminoRealdaTarefa])
+			    )
+			
+			// Quantidade de tarefas em andamento
+			VAR QuantidadeTarefasEmAndamento = COUNTROWS(TarefasEmAndamento)
+			
+			//Obtendo o maior índice das tarefas que estão em andamento
+			VAR TarefaEmAndamentoComMaiorIndice = 
+			    MAXX(
+			        TarefasEmAndamento,
+			        PWA_ELEGIBILIDADE_TAREFAS[ÍndicedaTarefa]
+			    )
+			
+			// Obtendo o nome da tarefa em andamento selecionada
+			VAR NomeTarefaEmAndamentoSelecionada = 
+			    MAXX(
+			        FILTER(
+			            TarefasEmAndamento,
+			            PWA_ELEGIBILIDADE_TAREFAS[ÍndicedaTarefa] = TarefaEmAndamentoComMaiorIndice
+			        ),
+			        PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa]
+			    )
+			
+			//-------------------------------------------------------------------------------------
+			
+			
+			
+			//-------------------------------------------------------------------------------------
+			// CALCULO PARA AS TAREFAS NÃO INICIADAS ----------------------------------------------
+			//-------------------------------------------------------------------------------------
+			
+			// Tarefas que não iniciaram
+			VAR TarefasNaoIniciadas = 
+			    FILTER(
+			        PWA_ELEGIBILIDADE_TAREFAS,
+			        PWA_ELEGIBILIDADE_TAREFAS[NomedoProjeto_Tratado] = Acao_Atual &&
+			        PWA_ELEGIBILIDADE_TAREFAS[NomedeTarefaPai_novo] = TarefaPaiAtual &&
+			        ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[DatadeInícioRealdaTarefa])
+			    )
+			
+			// Menor índice das tarefas que não iniciaram
+			VAR TarefaNaoIniciadaComMenorIndice = 
+			    MINX(
+			        TarefasNaoIniciadas,
+			        PWA_ELEGIBILIDADE_TAREFAS[ÍndicedaTarefa]
+			    )
+			
+			// Obtendo o nome da tarefa não iniciada selecionada
+			VAR NomeTarefaNaoIniciadaSelecionada = 
+			    MAXX(
+			        FILTER(
+			            TarefasNaoIniciadas,
+			            PWA_ELEGIBILIDADE_TAREFAS[ÍndicedaTarefa] = TarefaNaoIniciadaComMenorIndice
+			        ),
+			        PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa]
+			    )
+			
+			//-------------------------------------------------------------------------------------
+			
+			
+			
+			RETURN
+			    IF(
+			        QuantidadeTarefasEmAndamento > 0,
+			        NomeTarefaEmAndamentoSelecionada,
+			        NomeTarefaNaoIniciadaSelecionada
+			    )
+			```
+		lineageTag: a892c043-203b-4220-a1e6-7a6c57604b89
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlanodeAção
+		dataType: string
+		lineageTag: fe9b61c3-2cab-461e-b363-c371fbe1260f
+		summarizeBy: none
+		sourceColumn: PlanodeAção
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrazodeAtendimento
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: dd22f547-9b1f-4358-99c2-9b67d84f5559
+		summarizeBy: none
+		sourceColumn: PrazodeAtendimento
+
+		variation Variation
+			isDefault
+			relationship: a31a6450-652c-48a5-a3a7-9ef5a3b019a4
+			defaultHierarchy: LocalDateTable_aacb7148-b13b-464d-9b91-3ff794393cde.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column PontodeAtenção
+		dataType: string
+		lineageTag: aa7791e9-6ff0-40d4-80e2-c09ff2ae7c16
+		summarizeBy: none
+		sourceColumn: PontodeAtenção
+
+		annotation SummarizationSetBy = Automatic
+
+	column CoordenaçãoGeral
+		dataType: string
+		lineageTag: 1ca67b94-ad24-42af-b461-30c988ae6de7
+		summarizeBy: none
+		sourceColumn: CoordenaçãoGeral
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrdemdeServiço
+		dataType: string
+		lineageTag: 52f7b436-44d3-4947-873b-e62cb2a0ea27
+		summarizeBy: none
+		sourceColumn: OrdemdeServiço
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tarefa_Em_Andamento_AvancoRealizado = ```
+			
+			
+			// Ação e Etapas atuais
+			VAR Acao_Atual = PWA_ELEGIBILIDADE_TAREFAS[NomedoProjeto_Tratado]
+			VAR TarefaPaiAtual = PWA_ELEGIBILIDADE_TAREFAS[NomedeTarefaPai_novo]
+			
+			
+			
+			//-------------------------------------------------------------------------------------
+			// CALCULO PARA AS TAREFAS EM ANDAMENTO -----------------------------------------------
+			//-------------------------------------------------------------------------------------
+			
+			// Tarefas que estão em andamento
+			VAR TarefasEmAndamento = 
+			    FILTER(
+			        PWA_ELEGIBILIDADE_TAREFAS,
+			        PWA_ELEGIBILIDADE_TAREFAS[NomedoProjeto_Tratado] = Acao_Atual &&
+			        PWA_ELEGIBILIDADE_TAREFAS[NomedeTarefaPai_novo] = TarefaPaiAtual &&
+			        NOT(ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[DatadeInícioRealdaTarefa])) &&
+			        ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminoRealdaTarefa])
+			    )
+			
+			// Quantidade de tarefas em andamento
+			VAR QuantidadeTarefasEmAndamento = COUNTROWS(TarefasEmAndamento)
+			
+			//Obtendo o maior índice das tarefas que estão em andamento
+			VAR TarefaEmAndamentoComMaiorIndice = 
+			    MAXX(
+			        TarefasEmAndamento,
+			        PWA_ELEGIBILIDADE_TAREFAS[ÍndicedaTarefa]
+			    )
+			
+			// Obtendo o avanço realizado da tarefa em andamento selecionada
+			VAR AvancoRealizadoTarefaEmAndamentoSelecionada = 
+			    MAXX(
+			        FILTER(
+			            TarefasEmAndamento,
+			            PWA_ELEGIBILIDADE_TAREFAS[ÍndicedaTarefa] = TarefaEmAndamentoComMaiorIndice
+			        ),
+			        PWA_ELEGIBILIDADE_TAREFAS[PorcFisicaRealizada]
+			    )
+			
+			//-------------------------------------------------------------------------------------
+			
+			
+			
+			//-------------------------------------------------------------------------------------
+			// CALCULO PARA AS TAREFAS NÃO INICIADAS ----------------------------------------------
+			//-------------------------------------------------------------------------------------
+			
+			// Tarefas que não iniciaram
+			VAR TarefasNaoIniciadas = 
+			    FILTER(
+			        PWA_ELEGIBILIDADE_TAREFAS,
+			        PWA_ELEGIBILIDADE_TAREFAS[NomedoProjeto_Tratado] = Acao_Atual &&
+			        PWA_ELEGIBILIDADE_TAREFAS[NomedeTarefaPai_novo] = TarefaPaiAtual &&
+			        ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[DatadeInícioRealdaTarefa])
+			    )
+			
+			// Menor índice das tarefas que não iniciaram
+			VAR TarefaNaoIniciadaComMenorIndice = 
+			    MINX(
+			        TarefasNaoIniciadas,
+			        PWA_ELEGIBILIDADE_TAREFAS[ÍndicedaTarefa]
+			    )
+			
+			// Obtendo o avanço realizado da tarefa não iniciada selecionada
+			VAR AvancoRealizadoTarefaNaoIniciadaSelecionada = 
+			    MAXX(
+			        FILTER(
+			            TarefasNaoIniciadas,
+			            PWA_ELEGIBILIDADE_TAREFAS[ÍndicedaTarefa] = TarefaNaoIniciadaComMenorIndice
+			        ),
+			        PWA_ELEGIBILIDADE_TAREFAS[PorcFisicaRealizada]
+			    )
+			
+			//-------------------------------------------------------------------------------------
+			
+			
+			
+			RETURN
+			    IF(
+			        QuantidadeTarefasEmAndamento > 0,
+			        AvancoRealizadoTarefaEmAndamentoSelecionada,
+			        AvancoRealizadoTarefaNaoIniciadaSelecionada
+			    )
+			```
+		lineageTag: 2fdac948-be58-477f-bccc-f98a6db5b622
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Tarefa_Em_Andamento_InicioReplanejado = ```
+			
+			
+			// Ação e Etapas atuais
+			VAR Acao_Atual = PWA_ELEGIBILIDADE_TAREFAS[NomedoProjeto_Tratado]
+			VAR TarefaPaiAtual = PWA_ELEGIBILIDADE_TAREFAS[NomedeTarefaPai_novo]
+			
+			
+			
+			//-------------------------------------------------------------------------------------
+			// CALCULO PARA AS TAREFAS EM ANDAMENTO -----------------------------------------------
+			//-------------------------------------------------------------------------------------
+			
+			// Tarefas que estão em andamento
+			VAR TarefasEmAndamento = 
+			    FILTER(
+			        PWA_ELEGIBILIDADE_TAREFAS,
+			        PWA_ELEGIBILIDADE_TAREFAS[NomedoProjeto_Tratado] = Acao_Atual &&
+			        PWA_ELEGIBILIDADE_TAREFAS[NomedeTarefaPai_novo] = TarefaPaiAtual &&
+			        NOT(ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[DatadeInícioRealdaTarefa])) &&
+			        ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminoRealdaTarefa])
+			    )
+			
+			// Quantidade de tarefas em andamento
+			VAR QuantidadeTarefasEmAndamento = COUNTROWS(TarefasEmAndamento)
+			
+			//Obtendo o maior índice das tarefas que estão em andamento
+			VAR TarefaEmAndamentoComMaiorIndice = 
+			    MAXX(
+			        TarefasEmAndamento,
+			        PWA_ELEGIBILIDADE_TAREFAS[ÍndicedaTarefa]
+			    )
+			
+			// Obtendo o início replanejado da tarefa em andamento selecionada
+			VAR InicioReplanejadoTarefaEmAndamentoSelecionada = 
+			    MAXX(
+			        FILTER(
+			            TarefasEmAndamento,
+			            PWA_ELEGIBILIDADE_TAREFAS[ÍndicedaTarefa] = TarefaEmAndamentoComMaiorIndice
+			        ),
+			        PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa]
+			    )
+			
+			//-------------------------------------------------------------------------------------
+			
+			
+			
+			//-------------------------------------------------------------------------------------
+			// CALCULO PARA AS TAREFAS NÃO INICIADAS ----------------------------------------------
+			//-------------------------------------------------------------------------------------
+			
+			// Tarefas que não iniciaram
+			VAR TarefasNaoIniciadas = 
+			    FILTER(
+			        PWA_ELEGIBILIDADE_TAREFAS,
+			        PWA_ELEGIBILIDADE_TAREFAS[NomedoProjeto_Tratado] = Acao_Atual &&
+			        PWA_ELEGIBILIDADE_TAREFAS[NomedeTarefaPai_novo] = TarefaPaiAtual &&
+			        ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[DatadeInícioRealdaTarefa])
+			    )
+			
+			// Menor índice das tarefas que não iniciaram
+			VAR TarefaNaoIniciadaComMenorIndice = 
+			    MINX(
+			        TarefasNaoIniciadas,
+			        PWA_ELEGIBILIDADE_TAREFAS[ÍndicedaTarefa]
+			    )
+			
+			// Obtendo o início replanejado da tarefa não iniciada selecionada
+			VAR InicioReplanejadoTarefaNaoIniciadaSelecionada = 
+			    MAXX(
+			        FILTER(
+			            TarefasNaoIniciadas,
+			            PWA_ELEGIBILIDADE_TAREFAS[ÍndicedaTarefa] = TarefaNaoIniciadaComMenorIndice
+			        ),
+			        PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa]
+			    )
+			
+			//-------------------------------------------------------------------------------------
+			
+			
+			
+			RETURN
+			    IF(
+			        QuantidadeTarefasEmAndamento > 0,
+			        InicioReplanejadoTarefaEmAndamentoSelecionada,
+			        InicioReplanejadoTarefaNaoIniciadaSelecionada
+			    )
+			```
+		formatString: Short Date
+		lineageTag: 7078795b-d16f-40f2-a4bc-318f354d3a88
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: bf9f40a9-b8af-45f7-b4e2-dcbe48cea474
+			defaultHierarchy: LocalDateTable_5e05756a-18b2-4f09-a5b3-df790b182742.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tarefa_Em_Andamento_TerminoReplanejado = ```
+			
+			
+			// Ação e Etapas atuais
+			VAR Acao_Atual = PWA_ELEGIBILIDADE_TAREFAS[NomedoProjeto_Tratado]
+			VAR TarefaPaiAtual = PWA_ELEGIBILIDADE_TAREFAS[NomedeTarefaPai_novo]
+			
+			
+			
+			//-------------------------------------------------------------------------------------
+			// CALCULO PARA AS TAREFAS EM ANDAMENTO -----------------------------------------------
+			//-------------------------------------------------------------------------------------
+			
+			// Tarefas que estão em andamento
+			VAR TarefasEmAndamento = 
+			    FILTER(
+			        PWA_ELEGIBILIDADE_TAREFAS,
+			        PWA_ELEGIBILIDADE_TAREFAS[NomedoProjeto_Tratado] = Acao_Atual &&
+			        PWA_ELEGIBILIDADE_TAREFAS[NomedeTarefaPai_novo] = TarefaPaiAtual &&
+			        NOT(ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[DatadeInícioRealdaTarefa])) &&
+			        ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminoRealdaTarefa])
+			    )
+			
+			// Quantidade de tarefas em andamento
+			VAR QuantidadeTarefasEmAndamento = COUNTROWS(TarefasEmAndamento)
+			
+			//Obtendo o maior índice das tarefas que estão em andamento
+			VAR TarefaEmAndamentoComMaiorIndice = 
+			    MAXX(
+			        TarefasEmAndamento,
+			        PWA_ELEGIBILIDADE_TAREFAS[ÍndicedaTarefa]
+			    )
+			
+			// Obtendo o término replanejado da tarefa em andamento selecionada
+			VAR TerminoReplanejadoTarefaEmAndamentoSelecionada = 
+			    MAXX(
+			        FILTER(
+			            TarefasEmAndamento,
+			            PWA_ELEGIBILIDADE_TAREFAS[ÍndicedaTarefa] = TarefaEmAndamentoComMaiorIndice
+			        ),
+			        PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa]
+			    )
+			
+			//-------------------------------------------------------------------------------------
+			
+			
+			
+			//-------------------------------------------------------------------------------------
+			// CALCULO PARA AS TAREFAS NÃO INICIADAS ----------------------------------------------
+			//-------------------------------------------------------------------------------------
+			
+			// Tarefas que não iniciaram
+			VAR TarefasNaoIniciadas = 
+			    FILTER(
+			        PWA_ELEGIBILIDADE_TAREFAS,
+			        PWA_ELEGIBILIDADE_TAREFAS[NomedoProjeto_Tratado] = Acao_Atual &&
+			        PWA_ELEGIBILIDADE_TAREFAS[NomedeTarefaPai_novo] = TarefaPaiAtual &&
+			        ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[DatadeInícioRealdaTarefa])
+			    )
+			
+			// Menor índice das tarefas que não iniciaram
+			VAR TarefaNaoIniciadaComMenorIndice = 
+			    MINX(
+			        TarefasNaoIniciadas,
+			        PWA_ELEGIBILIDADE_TAREFAS[ÍndicedaTarefa]
+			    )
+			
+			// Obtendo o término replanejado da tarefa não iniciada selecionada
+			VAR TerminoReplanejadoTarefaNaoIniciadaSelecionada = 
+			    MAXX(
+			        FILTER(
+			            TarefasNaoIniciadas,
+			            PWA_ELEGIBILIDADE_TAREFAS[ÍndicedaTarefa] = TarefaNaoIniciadaComMenorIndice
+			        ),
+			        PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa]
+			    )
+			
+			//-------------------------------------------------------------------------------------
+			
+			
+			
+			RETURN
+			    IF(
+			        QuantidadeTarefasEmAndamento > 0,
+			        TerminoReplanejadoTarefaEmAndamentoSelecionada,
+			        terminoReplanejadoTarefaNaoIniciadaSelecionada
+			    )
+			```
+		formatString: Short Date
+		lineageTag: 9fe51454-5383-4640-8b98-cb71f85e8e61
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 0fe1a62d-fa00-42f1-89a3-d4dce8e3058e
+			defaultHierarchy: LocalDateTable_f150eb51-97e0-419e-8743-b3cfeabb7a56.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Término - Hoje' =
+			
+			
+			DATEDIFF( TODAY(), PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa], DAY)
+		formatString: 0
+		lineageTag: d379d411-b6fb-4f9b-8f8e-b40e12015618
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_Pacote_PANORAMA_PROMORAR =
+			
+			
+			IF(
+			    PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminoRealdaTarefa]<>BLANK(),
+			    "Concluído",
+			    IF(
+			        PWA_ELEGIBILIDADE_TAREFAS[Data de Término - Hoje] > 15,
+			        "OK",
+			        IF(
+			            AND(PWA_ELEGIBILIDADE_TAREFAS[Data de Término - Hoje]<=15,PWA_ELEGIBILIDADE_TAREFAS[Data de Término - Hoje]>7),
+			            "15 dias",
+			            IF(
+			                AND(PWA_ELEGIBILIDADE_TAREFAS[Data de Término - Hoje]<=7,PWA_ELEGIBILIDADE_TAREFAS[Data de Término - Hoje]>=0),
+			                "7 dias",
+			                IF(
+			                    PWA_ELEGIBILIDADE_TAREFAS[Data de Término - Hoje] < 0,
+			                    "Atrasado",
+			                    "X"
+			                )
+			            )
+			        )
+			    )
+			)
+		lineageTag: 0d69fc4c-fafa-4bbe-b204-b1edb60f7efa
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Etapa_2
+		dataType: string
+		lineageTag: 1cfe7a74-1f35-4b41-8471-89fc4ff8910f
+		summarizeBy: none
+		sourceColumn: Etapa_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Término_Execução_da_Obra = ```
+			
+			
+			VAR AcaoAtual = 'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado]
+			VAR RuaTravessaAtual = 'PWA_ELEGIBILIDADE_TAREFAS'[Rua/Travessa]
+			
+			-- Determina o nome da tarefa a buscar
+			VAR NomeTarefaBuscar = 
+			    IF(
+			        ISBLANK(RuaTravessaAtual),
+			        "Execução da Obra",  // Busca genérica
+			        "Execução da Obra - " & RuaTravessaAtual  // Busca específica
+			    )
+			
+			-- Verifica se existe a tarefa
+			VAR ExisteConsulta = 
+			    CALCULATE(
+			        COUNTROWS('PWA_ELEGIBILIDADE_TAREFAS'),
+			        FILTER(
+			            ALL('PWA_ELEGIBILIDADE_TAREFAS'),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado] = AcaoAtual &&
+			            IF(
+			                ISBLANK(RuaTravessaAtual),
+			                -- Se não tem Rua/Travessa, busca qualquer "Execução da Obra"
+			                CONTAINSSTRING('PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa], "Execução da Obra"),
+			                -- Se tem Rua/Travessa, busca exatamente "Execução da Obra - [Rua]"
+			                'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = NomeTarefaBuscar
+			            )
+			        )
+			    ) > 0
+			
+			-- Busca a data específica
+			VAR DataTerminoPlanejada = 
+			    CALCULATE(
+			        MAX('PWA_ELEGIBILIDADE_TAREFAS'[DatadeTérminodaTarefa]),
+			        FILTER(
+			            ALL('PWA_ELEGIBILIDADE_TAREFAS'),
+			            'PWA_ELEGIBILIDADE_TAREFAS'[NomedoProjeto_Tratado] = AcaoAtual &&
+			            IF(
+			                ISBLANK(RuaTravessaAtual),
+			                -- Se não tem Rua/Travessa, busca qualquer "Execução da Obra"
+			                CONTAINSSTRING('PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa], "Execução da Obra"),
+			                -- Se tem Rua/Travessa, busca exatamente "Execução da Obra - [Rua]"
+			                'PWA_ELEGIBILIDADE_TAREFAS'[NomedaTarefa] = NomeTarefaBuscar
+			            )
+			        )
+			    )
+			
+			RETURN
+			    DataTerminoPlanejada
+			```
+		formatString: Short Date
+		lineageTag: 08760163-af63-4675-b899-448a22144742
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 1faa21de-06c2-4c71-afc8-7ccb9b51b127
+			defaultHierarchy: LocalDateTable_cd3dd904-e724-4e4d-93eb-e3fbf5795ab9.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sob Responsabilidade do GGP' = ```
+			
+			
+			SWITCH(
+			    TRUE,
+			    CONTAINSSTRING(PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa],"GGP") || 
+			    CONTAINSSTRING(PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa],"/GAB") || 
+			    CONTAINSSTRING(PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa],"Especificações Técnicas") || 
+			    CONTAINSSTRING(PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa],"Estimativa de Custos") ||
+			    CONTAINSSTRING(PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa],"Termo de Referência"),"Sim",
+			    PWA_ELEGIBILIDADE_TAREFAS[NomedeTarefaPai_novo] = "6. NO para OS", "Sim",
+			    "Não"
+			)
+			```
+		lineageTag: afc87479-427e-4adc-89be-fce8c114f2dd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedaTarefa_CAIXA_ALTA =
+			
+			
+			UPPER(PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa])
+		lineageTag: 16fb480e-318d-46b7-a573-a4aa07581a89
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grupo Encostas - NO para OS' = ```
+			
+			
+			VAR Tarefa = PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa_CAIXA_ALTA]
+			
+			VAR Plano_de_Prospeccao = {"PLANO","PROSPECÇÃO"}
+			VAR Elaboracao_das_Sondagens = {"ELABORAÇÃO","SONDAGENS"}
+			VAR Verificacao_da_Solucao_CQP = {"VERIFICAÇÃO","SOLUÇÃO","CQP"}
+			VAR Revisao_do_Projeto_conforme_CQP = {"REVISÃO","PROJETO","CQP"}
+			VAR Analise_e_validacao_do_Projeto_pelo_CQP = {"ANÁLISE","VALIDAÇÃO","PROJETO","CQP"}
+			VAR Analise_e_validacao_do_Projeto_pelo_CQP_2 = {"ANALISE","VALIDAÇÃO","PROJETO","CQP"}
+			VAR Aprovacao_BID_CQP = {"APROVAÇÃO","BID","CQP"}
+			VAR Analise_e_validacao_do_CQP_para_reenvio = {"ANÁLISE","VALIDAÇÃO","CQP","REENVIO","BID"}
+			VAR Ajuste_de_Projeto = {"AJUSTE","PROJETO"}
+			VAR Revisao_do_CQP_para_reenvio_ao_BID = {"REVISÃO","CQP","REENVIO","BID"}
+			
+			
+			VAR Relatorio_de_Consulta_Publica = {"RELATÓRIO","CONSULTA","PÚBLICA"}
+			
+			VAR Consulta_Publica = {"CONSULTA","PÚBLICA"}
+			
+			
+			VAR Autorizacao_de_Supressao_Vegetal = {"AUTORIZAÇÃO","SUPRESSÃO","VEGETAL"}
+			VAR Aprovacao_BID_2_NO_para_OS = {"APROVAÇÃO","BID","2","NO","OS"}
+			
+			RETURN
+			
+			    SWITCH(
+			        TRUE(),
+			        COUNTROWS(FILTER(Plano_de_Prospeccao, CONTAINSSTRING(Tarefa, [Value]))) = COUNTROWS(Plano_de_Prospeccao),
+			        "Plano de Prospecção",
+			
+			        COUNTROWS(FILTER(Elaboracao_das_Sondagens, CONTAINSSTRING(Tarefa, [Value]))) = COUNTROWS(Elaboracao_das_Sondagens),
+			        "Elaboração das Sondagens",
+			
+			        COUNTROWS(FILTER(Verificacao_da_Solucao_CQP, CONTAINSSTRING(Tarefa, [Value]))) = COUNTROWS(Verificacao_da_Solucao_CQP),
+			        "Verificação da Solução CQP",
+			
+			        COUNTROWS(FILTER(Revisao_do_Projeto_conforme_CQP, CONTAINSSTRING(Tarefa, [Value]))) = COUNTROWS(Revisao_do_Projeto_conforme_CQP),
+			        "Revisão do Projeto - conforme CQP",
+			
+			        COUNTROWS(FILTER(Analise_e_validacao_do_Projeto_pelo_CQP, CONTAINSSTRING(Tarefa, [Value]))) = COUNTROWS(Analise_e_validacao_do_Projeto_pelo_CQP),
+			        "Analise e validação do Projeto pelo CQP",
+			
+			        COUNTROWS(FILTER(Analise_e_validacao_do_Projeto_pelo_CQP_2, CONTAINSSTRING(Tarefa, [Value]))) = COUNTROWS(Analise_e_validacao_do_Projeto_pelo_CQP_2),
+			        "Analise e validação do Projeto pelo CQP",
+			
+			        COUNTROWS(FILTER(Aprovacao_BID_CQP, CONTAINSSTRING(Tarefa, [Value]))) = COUNTROWS(Aprovacao_BID_CQP),
+			        "Aprovação BID CQP",
+			
+			        COUNTROWS(FILTER(Relatorio_de_Consulta_Publica, CONTAINSSTRING(Tarefa, [Value]))) = COUNTROWS(Relatorio_de_Consulta_Publica),
+			        "Relatório de Consulta Pública",
+			
+			        COUNTROWS(FILTER(Consulta_Publica, CONTAINSSTRING(Tarefa, [Value]))) = COUNTROWS(Consulta_Publica),
+			        "Consulta Pública",
+			
+			        COUNTROWS(FILTER(Autorizacao_de_Supressao_Vegetal, CONTAINSSTRING(Tarefa, [Value]))) = COUNTROWS(Autorizacao_de_Supressao_Vegetal),
+			        "Autorização de Supressão Vegetal",
+			
+			        COUNTROWS(FILTER(Aprovacao_BID_2_NO_para_OS, CONTAINSSTRING(Tarefa, [Value]))) = COUNTROWS(Aprovacao_BID_2_NO_para_OS),
+			        "Aprovação BID - 2ª NO para OS",
+			        
+			        COUNTROWS(FILTER(Analise_e_validacao_do_CQP_para_reenvio, CONTAINSSTRING(Tarefa, [Value]))) = COUNTROWS(Analise_e_validacao_do_CQP_para_reenvio),
+			        "Análise e validação do CQP para reenvio ao BID",
+			
+			        COUNTROWS(FILTER(Ajuste_de_Projeto, CONTAINSSTRING(Tarefa, [Value]))) = COUNTROWS(Ajuste_de_Projeto),
+			        "Ajuste de Projeto",
+			
+			        COUNTROWS(FILTER(Revisao_do_CQP_para_reenvio_ao_BID, CONTAINSSTRING(Tarefa, [Value]))) = COUNTROWS(Revisao_do_CQP_para_reenvio_ao_BID),
+			        "Revisão do CQP para reenvio ao BID",
+			
+			        "X"
+			    )
+			
+			```
+		lineageTag: c243f04d-a5c0-4e11-a1ee-a8dc8049a3ab
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tarefa Encosta' = ```
+			
+			 
+			VAR Tarefa = PWA_ELEGIBILIDADE_TAREFAS[NomedaTarefa]
+			VAR ContemRuaOuTravessa = CONTAINSSTRING(Tarefa, "Rua") || CONTAINSSTRING(Tarefa, "Travessa") || CONTAINSSTRING(Tarefa, "Córrego")
+			 
+			VAR ContemCQP = CONTAINSSTRING(Tarefa, "CQP") // CRIAÇÃO DE VARIÁVEL (NOVO)
+			 
+			VAR Contem2NOOS = CONTAINSSTRING(Tarefa, "2ª NO para OS")
+			 
+			RETURN
+			 
+			IF( ContemRuaOuTravessa && Contem2NOOS, "Aprovação BID - 2ª NO para OS",
+			 
+			    IF(
+			        NOT(ContemRuaOuTravessa) || NOT(ContemCQP),
+			        BLANK(),
+			       
+			        VAR ContemTraco = CONTAINSSTRING(Tarefa, " - ")
+			        RETURN
+			        IF(
+			            NOT(ContemTraco),
+			            BLANK(),  // Se não tem " - ", não há "antes"
+			           
+			            VAR MaxLen = LEN(Tarefa)
+			            VAR UltimaPosicao =
+			                MAXX(
+			                    FILTER(
+			                        GENERATESERIES(1, MaxLen - 2),
+			                        MID(Tarefa, [Value], 3) = " - "
+			                    ),
+			                    [Value]
+			                )
+			           
+			            RETURN
+			                IF(
+			                    NOT(ISBLANK(UltimaPosicao)),
+			                    TRIM(LEFT(Tarefa, UltimaPosicao - 1)),  // Apenas o que vem antes
+			                    BLANK()
+			                )
+			        )
+			    )
+			 
+			)
+			
+			```
+		lineageTag: d5629763-ed1d-47d4-b701-8fabe1cfadb0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tarefa_Crítica =
+			
+			
+			IF(PWA_ELEGIBILIDADE_TAREFAS[TarefaÉCrítica], 1, 0)
+		formatString: 0
+		lineageTag: ece00c4f-6491-4d7c-8459-bd96b98754e6
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Predecessoras Concluídas V2' = ```
+			
+			
+			LOOKUPVALUE(
+			    PWA_ELEGIBILIDADE_PREDECESSORAS_Concluidas[PredecessorasConcluidas],
+			    PWA_ELEGIBILIDADE_PREDECESSORAS_Concluidas[IddeTarefa],
+			    PWA_ELEGIBILIDADE_TAREFAS[IddeTarefa]
+			)
+			
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1e6f8602-6e8c-4e30-9011-c41587ee8cbd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Início nos próximos X dias' = ```
+			
+			VAR DiasAteInicio = 
+			    IF(
+			        NOT(ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa])),
+			        PWA_ELEGIBILIDADE_TAREFAS[DatadeIníciodaTarefa] - TODAY(),
+			        BLANK()
+			    )
+			RETURN
+			    IF(
+			        DiasAteInicio > 0 && DiasAteInicio <= 7, 
+			        "7 dias",
+			        IF(
+			            DiasAteInicio > 7 && DiasAteInicio <= 15, 
+			            "15 dias", 
+			            BLANK()
+			        )
+			    )
+			```
+		lineageTag: a8a17e29-3ea3-4437-9912-5fec946e9cf4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Término nos próximos X dias' = ```
+			
+			VAR DiasAteTermino = 
+			    IF(
+			        NOT(ISBLANK(PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa])),
+			        PWA_ELEGIBILIDADE_TAREFAS[DatadeTérminodaTarefa] - TODAY(),
+			        BLANK()
+			    )
+			RETURN
+			    IF(
+			        DiasAteTermino > 0 && DiasAteTermino <= 7, 
+			        "7 dias",
+			        IF(
+			            DiasAteTermino > 7 && DiasAteTermino <= 15, 
+			            "15 dias", 
+			            BLANK()
+			        )
+			    )
+			```
+		lineageTag: 8a521000-ed52-4891-b8b4-5e806e545385
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PWA_ELEGIBILIDADE_TAREFAS = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+		source =
+				let
+				    Fonte = PWA_ELEGIBILIDADE_TAREFAS_BASE,
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([NíveldaEstruturadeTópicosdaTarefa] <> 0 or [NíveldaEstruturadeTópicosdaTarefa] <> 1)),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Linhas Filtradas", each [NíveldaEstruturadeTópicosdaTarefa] <> 0 and [NíveldaEstruturadeTópicosdaTarefa] <> 1),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Linhas Filtradas1", "IddeTarefaPai_", each if [NíveldaEstruturadeTópicosdaTarefa] > 2 then null else [IddeTarefaPai]),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Personalização Adicionada", "NomedeTarefaPai_novo", each if [NíveldaEstruturadeTópicosdaTarefa] > 2 then null else [NomedeTarefaPai]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Personalização Adicionada1",{{"IddeTarefaPai_", type text}, {"NomedeTarefaPai_novo", type text}}),
+				    #"Preenchido Abaixo" = Table.FillDown(#"Tipo Alterado",{"IddeTarefaPai_","NomedeTarefaPai_novo"}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Preenchido Abaixo",{"IddeProjeto", "NomedoProjeto", "IddeTarefa", "NomedaTarefa", "IddeTarefaPai","IddeTarefaPai_","NomedeTarefaPai", "NúmerodeLinhadeBase", "DuraçãodeLinhadeBasedeTarefa", "DatadeIníciodeLinhadeBasedeTarefa", "DatadeTérminodeLinhadeBasedeTarefa", "DuraçãodaTarefa", "DatadeIníciodaTarefa", "DatadeTérminodaTarefa", "ÍndicedaTarefa", "TarefaÉResumo", "TarefaÉResumodoProjeto", "DatadeInícioRealdaTarefa", "DatadeTérminoRealdaTarefa", "DuraçãoRealdaTarefa", "TarefaÉMarco", "TarefaÉExterna", "TarefaÉCrítica", "TarefaEstáAtiva", "NíveldaEstruturadeTópicosdaTarefa", "NúmerodaEstruturadeTópicosdaTarefa", "WBSdaTarefa", "Peso", "PorcFisicaPlanejada", "PorcFisicaRealizada", "VariaçãodeDuraçãodaTarefa", "VariaçãodeTérminodaTarefa", "Valor Contrato", "Valor Aditivos", "PWA_ELEGIBILIDADE.IddeProjeto", "Tipo_Proj", "NomedoProjeto_Tratado"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Colunas Reordenadas",{"IddeTarefaPai"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas",{{"IddeTarefaPai_", "IddeTarefaPai"}}),
+				    #"Índice Adicionado" = Table.AddIndexColumn(#"Colunas Renomeadas", "Índice", 1, 1, Int64.Type),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Índice Adicionado",null,0,Replacer.ReplaceValue,{"PorcFisicaRealizada"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído",null,0,Replacer.ReplaceValue,{"PorcFisicaPlanejada"}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Valor Substituído1", {"IddeProjeto"}, PWA_ELEGIBILIDADE, {"IddeProjeto"}, "PWA_ELEGIBILIDADE", JoinKind.LeftOuter),
+				    #"PWA_ELEGIBILIDADE Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "PWA_ELEGIBILIDADE", {"ÚltimaDataDePublicaçãoDoProjeto", "IdentificadorDoProjeto"}, {"PWA_ELEGIBILIDADE.ÚltimaDataDePublicaçãoDoProjeto", "PWA_ELEGIBILIDADE.IdentificadorDoProjeto"}),
+				    #"Personalização Adicionada2" = Table.AddColumn(#"PWA_ELEGIBILIDADE Expandido", "Contrato Obra", each if Text.Length([PWA_ELEGIBILIDADE.IdentificadorDoProjeto]) > 6 then [PWA_ELEGIBILIDADE.IdentificadorDoProjeto] else null),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada2",{{"Contrato Obra", type text}}),
+				    #"Colunas Renomeadas3" = Table.RenameColumns(#"Tipo Alterado1",{{"PWA_ELEGIBILIDADE.ÚltimaDataDePublicaçãoDoProjeto", "ÚltimaDataDePublicaçãoDoProjeto"}}),
+				    #"Coluna Duplicada" = Table.DuplicateColumn(#"Colunas Renomeadas3", "NomedeTarefaPai_novo", "NomedeTarefaPai_novo - Copiar"),
+				    #"Dividir Coluna por Delimitador" = Table.SplitColumn(#"Coluna Duplicada", "NomedeTarefaPai_novo - Copiar", Splitter.SplitTextByEachDelimiter({" "}, QuoteStyle.Csv, false), {"NomedeTarefaPai_novo - Copiar.1", "NomedeTarefaPai_novo - Copiar.2"}),
+				    #"Personalização Adicionada3" = Table.AddColumn(#"Dividir Coluna por Delimitador", "Etapa_2", each if
+				    List.Contains(
+				        {"Licitação","NO para OS","Emissão OS"},[#"NomedeTarefaPai_novo - Copiar.2"])
+				then
+				    "Licitação e  OS"
+				else
+				    [#"NomedeTarefaPai_novo - Copiar.2"]),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Personalização Adicionada3",{{"Etapa_2", type text}}),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Tipo Alterado2",{"NomedeTarefaPai_novo - Copiar.1", "NomedeTarefaPai_novo - Copiar.2"})
+				in
+				    #"Colunas Removidas1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

@@ -1,0 +1,77 @@
+table Gestao_de_licencas
+	lineageTag: cc63c52a-e964-4b29-b31d-4b67fc687bd9
+
+	column Id
+		dataType: int64
+		formatString: 0
+		lineageTag: 422e070d-c872-4d43-83eb-952ae02b5ddc
+		summarizeBy: count
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Ajustado'
+		dataType: string
+		lineageTag: fa38bbb7-b129-4ca5-aeab-39bb609470b0
+		summarizeBy: none
+		sourceColumn: Nome Ajustado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Situacao
+		dataType: string
+		lineageTag: a0455406-623a-4408-aa43-dcea2d26fb8e
+		summarizeBy: none
+		sourceColumn: Situacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Criacao
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ea7cbece-abce-4314-9e0a-1c4263a35d38
+		summarizeBy: none
+		sourceColumn: Data_Criacao
+
+		variation Variation
+			isDefault
+			relationship: af914760-5c16-4d06-8e97-cbd4bf964149
+			defaultHierarchy: LocalDateTable_56f9b90b-9f3a-467b-b417-87e74460ea22.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome
+		dataType: string
+		lineageTag: 1abe6d5f-101d-4b10-85dc-c969ac2b1fd4
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Gestao_de_licencas = m
+		mode: import
+		queryGroup: AMBIENTAL
+		source =
+				let
+				    Fonte = DB_PLUG,
+				    dbo_Gestao_de_licencas = Fonte{[Schema="dbo",Item="Gestao_de_licencas"]}[Data],
+				    #"Colunas Removidas" = Table.RemoveColumns(dbo_Gestao_de_licencas,{"Versao"}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Colunas Removidas", "Personalizar", each Table.AddColumn(
+				    #"Colunas Removidas",
+				    "Nome Ajustado",
+				    each
+				        if [Nome] <> null
+				            and (try Number.FromText(Text.Start([Nome], 1)) otherwise null) <> null
+				        then Text.Middle([Nome], 17)
+				        else [Nome],
+				    type text
+				)),
+				    Personalizar = #"Personalização Adicionada"{0}[Personalizar],
+				    #"Texto Aparado" = Table.TransformColumns(Personalizar,{{"Nome Ajustado", Text.Trim, type text}})
+				in
+				    #"Texto Aparado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,162 @@
+table Tabela_1
+	lineageTag: 4868aa06-9090-479a-8984-a4494c8944c7
+
+	column COMPONENTE
+		dataType: string
+		lineageTag: 1ca08e59-6385-44fa-9365-64523d4399d0
+		summarizeBy: none
+		sourceColumn: COMPONENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NÚMERO DO SEI'
+		dataType: string
+		lineageTag: 2fd31004-aeee-4061-a181-654855ab5ecf
+		summarizeBy: none
+		sourceColumn: NÚMERO DO SEI
+
+		annotation SummarizationSetBy = Automatic
+
+	column AÇÃO
+		dataType: string
+		lineageTag: 0f724456-3274-4d5d-b49d-85d90f99f3c1
+		summarizeBy: none
+		sourceColumn: AÇÃO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ETAPA ATUAL'
+		dataType: string
+		lineageTag: cb92b934-7dfd-4ede-873e-d50e3c5277e4
+		summarizeBy: none
+		sourceColumn: ETAPA ATUAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SOLICITAÇÃO DE ELEGIBILIDADE'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3b77f9a6-c5f7-4f26-bb85-e677f72818f0
+		summarizeBy: none
+		sourceColumn: SOLICITAÇÃO DE ELEGIBILIDADE
+
+		variation Variation
+			isDefault
+			relationship: f18786e5-0eb9-4529-a3f9-a434d58568c4
+			defaultHierarchy: LocalDateTable_50b5494d-a854-4e54-836f-e047fff4480c.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'NO PARA LICITAR'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5a4f963e-f701-41ac-8dea-55c241b3bd31
+		summarizeBy: none
+		sourceColumn: NO PARA LICITAR
+
+		variation Variation
+			isDefault
+			relationship: ef1f6208-1558-49d9-a2e5-40b663e60152
+			defaultHierarchy: LocalDateTable_e7649319-e662-4b74-8391-1baed659833a.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'PUBLICAÇÃO DE LICITAÇÃO'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1e2e89c7-1d9e-4c97-b95d-e57578695262
+		summarizeBy: none
+		sourceColumn: PUBLICAÇÃO DE LICITAÇÃO
+
+		variation Variation
+			isDefault
+			relationship: e9d50ff5-f0a2-4c4c-9a7e-f72e3e0c4df3
+			defaultHierarchy: LocalDateTable_3f375435-a3dd-401d-ba61-5341a9404514.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'ABERTURA LICITAÇÃO'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3321cab5-1c33-4e50-8f53-e587bb9f01e8
+		summarizeBy: none
+		sourceColumn: ABERTURA LICITAÇÃO
+
+		variation Variation
+			isDefault
+			relationship: cd7de93d-01e8-4050-a8df-69e734b119a5
+			defaultHierarchy: LocalDateTable_bb816c27-6f68-4569-84ea-8f445c53251b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'SOLICITAÇÃO NO PARA OS'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a74f5db7-d2e3-46c8-bb4c-4331206a546b
+		summarizeBy: none
+		sourceColumn: SOLICITAÇÃO NO PARA OS
+
+		variation Variation
+			isDefault
+			relationship: 9bfecc13-1223-4b75-9937-8c97d6b26305
+			defaultHierarchy: LocalDateTable_b345170d-62ab-4676-b9ac-a818291c3af6.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'NO PARA OS'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b4312020-ac3d-4dc8-9a07-18e61ab52aa1
+		summarizeBy: none
+		sourceColumn: NO PARA OS
+
+		variation Variation
+			isDefault
+			relationship: 253b30c7-2f53-4f3e-8a6b-25d8ce5dd09a
+			defaultHierarchy: LocalDateTable_e6fd06ff-e376-41bb-a5f7-63d7e2d0fb23.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'INÍCIO DE OBRA'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ccdaffe3-b2cd-47af-b97f-bf84067485ca
+		summarizeBy: none
+		sourceColumn: INÍCIO DE OBRA
+
+		variation Variation
+			isDefault
+			relationship: 122857a0-6779-4ebc-97cb-3d47e0dd57bc
+			defaultHierarchy: LocalDateTable_509aa44f-2ac6-43d3-8441-0d44a8c93c22.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Tabela_1 = m
+		mode: import
+		queryGroup: 'Fluxo BID'
+		source =
+				let
+				    Fonte = FONTE_FLUXO_BID,
+				    Tabela_1_Table = Fonte{[Item="Tabela_1",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Tabela_1_Table,{{"COMPONENTE", type text}, {"NÚMERO DO SEI", type text}, {"AÇÃO", type text}, {"ETAPA ATUAL", type text}, {"SOLICITAÇÃO DE ELEGIBILIDADE", type date}, {"NO PARA LICITAR", type date}, {"PUBLICAÇÃO DE LICITAÇÃO", type date}, {"ABERTURA LICITAÇÃO", type date}, {"SOLICITAÇÃO NO PARA OS", type date}, {"NO PARA OS", type date}, {"INÍCIO DE OBRA", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

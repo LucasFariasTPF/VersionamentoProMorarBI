@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "e852cb060475bd1dea56",
+  "position": {
+    "x": 1156.3972080674823,
+    "y": 592.87527313167038,
+    "z": 17000,
+    "height": 104.24493000628085,
+    "width": 728.44094737590922,
+    "tabOrder": 21000
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PWA_FLUXO_BID"
+                    }
+                  },
+                  "Property": "Codigo HTML Tabela Licitacao PWA"
+                }
+              },
+              "queryRef": "PWA_FLUXO_BID.Codigo HTML Tabela Licitacao PWA",
+              "nativeQueryRef": "Codigo HTML Tabela Licitacao PWA"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,217 @@
+table 'Panorama de Projetos'
+	lineageTag: b02c9220-462a-49c0-b2d9-485c480d1bb5
+
+	column Componente
+		dataType: int64
+		formatString: 0
+		lineageTag: 33e7c15b-10e8-498e-9552-c7a02d1fa3c8
+		summarizeBy: sum
+		sourceColumn: Componente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comunidade/Área
+		dataType: string
+		lineageTag: c236a657-4e3f-4c8f-9ee3-4f84a144203b
+		summarizeBy: none
+		sourceColumn: Comunidade/Área
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: 400bd4f3-05a4-4a02-b8a1-fb55ffba1c64
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ação/Projeto
+		dataType: string
+		lineageTag: c94aab03-646c-4796-bd78-cd9db2762fd6
+		summarizeBy: none
+		sourceColumn: Ação/Projeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Disciplina
+		dataType: string
+		lineageTag: 306c5014-3c9b-450f-a68e-45f6a5f3ceb6
+		summarizeBy: none
+		sourceColumn: Disciplina
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revisão
+		dataType: string
+		lineageTag: e72a722e-32ac-4261-bc3a-edd093d7a31d
+		summarizeBy: none
+		sourceColumn: Revisão
+
+		annotation SummarizationSetBy = Automatic
+
+	column Projetista
+		dataType: string
+		lineageTag: e0e6af7e-34f8-4b63-a142-52849296dba9
+		summarizeBy: none
+		sourceColumn: Projetista
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 193613cd-1c38-42e4-a264-2a4cac411976
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Analista Responsável'
+		dataType: string
+		lineageTag: 9b6879fc-ff16-4050-8ae6-cadb8f512f51
+		summarizeBy: none
+		sourceColumn: Analista Responsável
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comentários
+		dataType: string
+		lineageTag: 3f76bc00-4eec-4a59-934a-470aaae0a16e
+		summarizeBy: none
+		sourceColumn: Comentários
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Orçamento'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 937a9674-a5f8-4e18-8396-69edff762fc0
+		summarizeBy: sum
+		sourceColumn: Valor Orçamento
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Ação (PEP)'
+		dataType: string
+		lineageTag: 68fbf919-a15e-47f5-a393-1c6ce99ae4ed
+		summarizeBy: none
+		sourceColumn: Ação (PEP)
+
+		annotation SummarizationSetBy = Automatic
+
+	column Link
+		dataType: string
+		lineageTag: 24f2b0bc-1187-4f9b-affe-89648c7b0d41
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Link
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data entrega ultima revisão'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 0fc4d0fe-6417-4376-9149-52cc3ff4473f
+		summarizeBy: none
+		sourceColumn: Data entrega ultima revisão
+
+		variation Variation
+			isDefault
+			relationship: 86417f9f-ec79-4d2f-85b7-843c385ed9ce
+			defaultHierarchy: LocalDateTable_105e04cd-c353-4743-bd28-64cae25b0ae7.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Data Devolutiva'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 0350fc21-fa93-482e-9665-430a1bf37734
+		summarizeBy: none
+		sourceColumn: Data Devolutiva
+
+		variation Variation
+			isDefault
+			relationship: f420abd2-654f-46b1-aa69-f275e9c64b6b
+			defaultHierarchy: LocalDateTable_2bd6926c-ef2b-4551-b79d-c5cf2178cced.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Data prevista entrega'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 387508c9-5c7a-43f6-8d44-71f55634d75b
+		summarizeBy: none
+		sourceColumn: Data prevista entrega
+
+		variation Variation
+			isDefault
+			relationship: d8853a7e-82c3-4f64-8b56-2aba978cee31
+			defaultHierarchy: LocalDateTable_22c92a15-c958-4f0e-80e6-7c8c1c22cf9a.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DicaStatusPanoramaProjetos = ```
+			
+			
+			SWITCH(
+			    'Panorama de Projetos'[Status],
+			    "Em análise","Em análise (Pelo GGP)",
+			    "Finalizado","Finalizado",
+			    "Em andamento","Em andamento",
+			    "Aprovado","Aprovado",
+			    "Cancelado","Cancelado",
+			    "Em revisão","Em revisão (Pelo Projetista)",
+			    "Em definições","Em definições (Paralisado)",
+			    "Em anuência","Em anuência (Órgãos externos como EMLURB, COMPESA, NEOENERGIA)",
+			    "X"
+			)
+			
+			
+			```
+		lineageTag: cfea0976-5509-4018-b0f7-6efd591bcd55
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Panorama de Projetos' = m
+		mode: import
+		queryGroup: PROJETOS_PROMORAR
+		source =
+				let
+				    // Etapa 1: Acessa o arquivo no SharePoint
+				    Fonte = Web.Contents("https://tpfecombr.sharepoint.com/sites/PMRecife-GerenciamnetoPROMORAR/Shared%20Documents/General/Em%20Elabora%C3%A7%C3%A3o%20Colaborativa/Plug/Panorama%20de%20Projetos/Planilha%20Base/RelatorioPanorama.csv"),
+				    Personalizar1 = Csv.Document(Fonte),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Personalizar1, [PromoteAllScalars=true]),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Cabeçalhos Promovidos",{"Componente", "Comunidade/Área", "Tipo", "Ação/Projeto", "Disciplina", "Ação (PEP)", "Revisão", "Data entrega ultima revisão", "Projetista", "Status", "Data Devolutiva", "Data prevista entrega", "Analista Responsável", "Comentários", "Valor Orçamento", "Link"}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Outras Colunas Removidas",".",",",Replacer.ReplaceText,{"Valor Orçamento"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Valor Substituído",{{"Componente", Int64.Type}, {"Comunidade/Área", type text}, {"Data entrega ultima revisão", Int64.Type}, {"Valor Orçamento", Currency.Type}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Tipo Alterado", "Data entrega ultima revisão_", each ExcelSerialToDate([Data entrega ultima revisão])),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Personalização Adicionada",{"Componente", "Comunidade/Área", "Tipo", "Ação/Projeto", "Disciplina", "Ação (PEP)", "Revisão", "Data entrega ultima revisão", "Data entrega ultima revisão_", "Projetista", "Status", "Data Devolutiva", "Data prevista entrega", "Analista Responsável", "Comentários", "Valor Orçamento", "Link"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Colunas Reordenadas",{"Data entrega ultima revisão"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas",{{"Data entrega ultima revisão_", "Data entrega ultima revisão"}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"Data entrega ultima revisão", type date}}),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Tipo Alterado1", "Data Devolutiva_", each ExcelSerialToDate([Data Devolutiva])),
+				    #"Colunas Reordenadas1" = Table.ReorderColumns(#"Personalização Adicionada1",{"Componente", "Comunidade/Área", "Tipo", "Ação/Projeto", "Disciplina", "Ação (PEP)", "Revisão", "Data entrega ultima revisão", "Projetista", "Status", "Data Devolutiva", "Data Devolutiva_", "Data prevista entrega", "Analista Responsável", "Comentários", "Valor Orçamento", "Link"}),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Colunas Reordenadas1",{"Data Devolutiva"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Colunas Removidas1",{{"Data Devolutiva_", "Data Devolutiva"}}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Colunas Renomeadas1",{{"Data Devolutiva", type date}}),
+				    #"Personalização Adicionada2" = Table.AddColumn(#"Tipo Alterado2", "Data prevista entrega_", each ExcelSerialToDate([Data prevista entrega])),
+				    #"Colunas Reordenadas2" = Table.ReorderColumns(#"Personalização Adicionada2",{"Componente", "Comunidade/Área", "Tipo", "Ação/Projeto", "Disciplina", "Ação (PEP)", "Revisão", "Data entrega ultima revisão", "Projetista", "Status", "Data Devolutiva", "Data prevista entrega", "Data prevista entrega_", "Analista Responsável", "Comentários", "Valor Orçamento", "Link"}),
+				    #"Colunas Removidas2" = Table.RemoveColumns(#"Colunas Reordenadas2",{"Data prevista entrega"}),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Colunas Removidas2",{{"Data prevista entrega_", "Data prevista entrega"}}),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Colunas Renomeadas2",{{"Data prevista entrega", type date}})
+				in
+				    #"Tipo Alterado3"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

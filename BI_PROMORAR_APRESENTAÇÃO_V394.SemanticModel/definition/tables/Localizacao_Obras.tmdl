@@ -1,0 +1,192 @@
+table Localizacao_Obras
+	lineageTag: 52de3109-612f-415a-acee-cbecef87f352
+
+	column WKT
+		dataType: string
+		lineageTag: 447e7ef6-a445-43ab-bdc5-7375cef1520f
+		summarizeBy: none
+		sourceColumn: WKT
+		sortByColumn: N_contrato
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Codigo_WBS
+		dataType: string
+		lineageTag: cb55f406-f4b3-45bb-9a0c-3f35d4706077
+		summarizeBy: none
+		sourceColumn: Codigo_WBS
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedaObra
+		dataType: string
+		lineageTag: 375d1ad3-e170-4ff9-a7fc-65b6c234f01f
+		summarizeBy: none
+		sourceColumn: NomedaObra
+
+		annotation SummarizationSetBy = Automatic
+
+	column DadaConclu
+		dataType: string
+		lineageTag: 6d183e84-29d3-42b3-b30f-3b8175990476
+		summarizeBy: none
+		sourceColumn: DadaConclu
+
+		annotation SummarizationSetBy = Automatic
+
+	column Negociacao
+		dataType: string
+		lineageTag: 0ff37cb8-b1f8-4bb1-99a0-4dbd2e451702
+		summarizeBy: none
+		sourceColumn: Negociacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column MudancaFam
+		dataType: string
+		lineageTag: b5c56600-5c61-468c-8a81-b479a38e1e47
+		summarizeBy: none
+		sourceColumn: MudancaFam
+
+		annotation SummarizationSetBy = Automatic
+
+	column Demoliçã
+		dataType: string
+		lineageTag: d0b15b31-1abb-41ce-bdad-4eda65319f24
+		summarizeBy: none
+		sourceColumn: Demoliçã
+
+		annotation SummarizationSetBy = Automatic
+
+	column Shape__Len
+		dataType: string
+		lineageTag: 2e3846ce-3eb5-4c3f-ba9b-ad3b1be21385
+		summarizeBy: none
+		sourceColumn: Shape__Len
+
+		annotation SummarizationSetBy = Automatic
+
+	column Shape__Are
+		dataType: string
+		lineageTag: 9edd647f-71f4-4177-942e-80efea16bb3d
+		summarizeBy: none
+		sourceColumn: Shape__Are
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValorObra
+		dataType: string
+		lineageTag: 52e0e3bc-a3a9-40b5-b721-425f8ad5a245
+		summarizeBy: none
+		sourceColumn: ValorObra
+
+		annotation SummarizationSetBy = Automatic
+
+	column Laudo_SAS_
+		dataType: string
+		lineageTag: c138c412-cb80-4443-a4e8-42eb201a50bb
+		summarizeBy: none
+		sourceColumn: Laudo_SAS_
+
+		annotation SummarizationSetBy = Automatic
+
+	column Laudo_SAS1
+		dataType: string
+		lineageTag: 4e5ba1a9-31c3-4636-9971-48191d7bd7ba
+		summarizeBy: none
+		sourceColumn: Laudo_SAS1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Laudo_SA_1
+		dataType: string
+		lineageTag: a665777e-fc08-487a-a5be-b56bdbb965b3
+		summarizeBy: none
+		sourceColumn: Laudo_SA_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Laudo_SA_2
+		dataType: string
+		lineageTag: 3a4013b0-b6d2-4c56-a4ef-23c9b48776e3
+		summarizeBy: none
+		sourceColumn: Laudo_SA_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column StatusObra
+		dataType: string
+		lineageTag: 20fc5c4b-5459-45ff-b17f-c9feba86f8ff
+		summarizeBy: none
+		sourceColumn: StatusObra
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantidade
+		dataType: string
+		lineageTag: ae9e9b77-ae2a-4184-8676-10dfd625b0a0
+		summarizeBy: none
+		sourceColumn: Quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column LigacoesIn
+		dataType: string
+		lineageTag: 690940a8-963c-4a0b-b6ca-01c62913c80d
+		summarizeBy: none
+		sourceColumn: LigacoesIn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Objeto_Red
+		dataType: string
+		lineageTag: 23d79606-f348-49a0-9c9b-e2cf45625c4c
+		summarizeBy: none
+		sourceColumn: Objeto_Red
+
+		annotation SummarizationSetBy = Automatic
+
+	column N_contrato
+		dataType: string
+		lineageTag: e4a3ddd7-c467-4439-950a-d08f4d9de5ee
+		summarizeBy: none
+		sourceColumn: N_contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column TítulodoProjeto_Tratado
+		dataType: string
+		lineageTag: 9e944335-77a5-449f-aa01-80665b18ea14
+		summarizeBy: none
+		sourceColumn: TítulodoProjeto_Tratado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Índice
+		dataType: int64
+		formatString: 0
+		lineageTag: 62cbd730-df15-45cf-9edc-f47c0b9eaf5a
+		summarizeBy: sum
+		sourceColumn: Índice
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Localizacao_Obras = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\OBRA\GEOMETRIA
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://tpfecombr.sharepoint.com/sites/DesenvolvimentodeSistemas/Documentos%20Compartilhados/General/06%20PLUG%20Flex/Memoria/Produtos/PROMORAR/02_M%C3%B3dulos/04_BI/Geometria/Shape%20Obras/WKT/Localiza%C3%A7%C3%A3o_Obras.csv"),[Delimiter=",", Columns=19, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Cabeçalhos Promovidos", {"N_contrato"}, PWA_OBRA, {"IdentificadorDoProjeto"}, "PWA_OBRA", JoinKind.LeftOuter),
+				    #"Índice Adicionado" = Table.AddIndexColumn(#"Consultas Mescladas", "Índice", 1, 1, Int64.Type),
+				    #"PWA_OBRA Expandido" = Table.ExpandTableColumn(#"Índice Adicionado", "PWA_OBRA", {"TítulodoProjeto_Tratado"}, {"TítulodoProjeto_Tratado"})
+				in
+				    #"PWA_OBRA Expandido"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

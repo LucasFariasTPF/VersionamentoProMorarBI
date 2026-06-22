@@ -1,0 +1,123 @@
+table PWA_FLUXO_BID_ANEXOS
+	lineageTag: 065883d0-2bf0-4573-a233-8a35c17b57c6
+
+	measure '% Anexos Atendidos' = ```
+			
+			VAR ColunaSelecionada = SELECTEDVALUE(PWA_FLUXO_BID_ANEXOS[Coluna])
+			
+			VAR Total = COUNTROWS(PWA_FLUXO_BID)
+			
+			VAR Aprovados = 
+			    CALCULATE(
+			        COUNTROWS(PWA_FLUXO_BID),
+			        SWITCH(
+			            ColunaSelecionada,
+			            "ELEGIBILIDADE - ANEXO 01 - PERFIL DE PROJETO", PWA_FLUXO_BID[ELEGIBILIDADE - ANEXO 01 - PERFIL DE PROJETO] IN {"ATENDIDO", "APROVADO EM REV ANTERIOR"},
+			            "ELEGIBILIDADE - ANEXO 02 - NARRATIVA DE RISCOS", PWA_FLUXO_BID[ELEGIBILIDADE - ANEXO 02 - NARRATIVA DE RISCOS] IN {"ATENDIDO", "APROVADO EM REV ANTERIOR"},
+			            "ELEGIBILIDADE - ANEXO 03 - CATEGORIZAÇÃO AMB.", PWA_FLUXO_BID[ELEGIBILIDADE - ANEXO 03 - CATEGORIZAÇÃO AMB.] IN {"ATENDIDO", "APROVADO EM REV ANTERIOR"},
+			            "ELEGIBILIDADE - ANEXO 04 - RTA", PWA_FLUXO_BID[ELEGIBILIDADE - ANEXO 04 - RTA] IN {"ATENDIDO", "APROVADO EM REV ANTERIOR"},
+			            "ELEGIBILIDADE - ANEXO 05 - LICENÇA PRÉVIA", PWA_FLUXO_BID[ELEGIBILIDADE - ANEXO 05 - LICENÇA PRÉVIA] IN {"ATENDIDO", "APROVADO EM REV ANTERIOR"},
+			            "ELEGIBILIDADE - ANEXO 06 - ESPECIFICAÇÕES TÉCNICAS", PWA_FLUXO_BID[ELEGIBILIDADE - ANEXO 06 - ESPECIFICAÇÕES TÉCNICAS] IN {"ATENDIDO", "APROVADO EM REV ANTERIOR"},
+			            "ELEGIBILIDADE - ANEXO 07 - ESTIMATIVA DE CUSTOS", PWA_FLUXO_BID[ELEGIBILIDADE - ANEXO 07 - ESTIMATIVA DE CUSTOS] IN {"ATENDIDO", "APROVADO EM REV ANTERIOR"},
+			            "OS - ANEXO 01 - PERFIL DE PROJETO", PWA_FLUXO_BID[OS - ANEXO 01 - PERFIL DE PROJETO] IN {"ATENDIDO", "APROVADO EM REV ANTERIOR"},
+			            "OS - ANEXO 02 - NARRATIVA DE RISCOS", PWA_FLUXO_BID[OS - ANEXO 02 - NARRATIVA DE RISCOS] IN {"ATENDIDO", "APROVADO EM REV ANTERIOR"},
+			            "OS - ANEXO 03 - CATEGORIZAÇÃO AMB.", PWA_FLUXO_BID[OS - ANEXO 03 - CATEGORIZAÇÃO AMB.] IN {"ATENDIDO", "APROVADO EM REV ANTERIOR"},
+			            "OS - ANEXO 04 - PGAS E ANEXO", PWA_FLUXO_BID[OS - ANEXO 04 - PGAS E ANEXO] IN {"ATENDIDO", "APROVADO EM REV ANTERIOR"},
+			            "OS - ANEXO 05 - PLANO EXECUTIVO DE REASSENTAMENTO", PWA_FLUXO_BID[OS - ANEXO 05 - PLANO EXECUTIVO DE REASSENTAMENTO] IN {"ATENDIDO", "APROVADO EM REV ANTERIOR"},
+			            "OS - ANEXO 06 - RELATÓRIO DE CONSULTA PÚBLICA", PWA_FLUXO_BID[OS - ANEXO 06 - RELATÓRIO DE CONSULTA PÚBLICA] IN {"ATENDIDO", "APROVADO EM REV ANTERIOR"},
+			            "OS - ANEXO 07 - ESPECIFICAÇÕES TÉCNICAS", PWA_FLUXO_BID[OS - ANEXO 07 - ESPECIFICAÇÕES TÉCNICAS] IN {"ATENDIDO", "APROVADO EM REV ANTERIOR"},
+			            "OS - ANEXO 08 - ESTIMATIVA DE CUSTOS", PWA_FLUXO_BID[OS - ANEXO 08 - ESTIMATIVA DE CUSTOS] IN {"ATENDIDO", "APROVADO EM REV ANTERIOR"},
+			            "OS - ANEXO 09 - AUTORIZAÇÃO AMBIENTAL", PWA_FLUXO_BID[OS - ANEXO 09 - AUTORIZAÇÃO AMBIENTAL] IN {"ATENDIDO", "APROVADO EM REV ANTERIOR"},
+			            "OS - ANEXO 10 - EDITAL", PWA_FLUXO_BID[OS - ANEXO 10 - EDITAL] IN {"ATENDIDO", "APROVADO EM REV ANTERIOR"},
+			            "OS - ANEXO 11 - RELATÓRIO DE AVALIAÇÃO DE PROPOSTA", PWA_FLUXO_BID[OS - ANEXO 11 - RELATÓRIO DE AVALIAÇÃO DE PROPOSTA] IN {"ATENDIDO", "APROVADO EM REV ANTERIOR"},
+			            "OS - ANEXO 12 - FICHA SÍNTESE", PWA_FLUXO_BID[OS - ANEXO 12 - FICHA SÍNTESE] IN {"ATENDIDO", "APROVADO EM REV ANTERIOR"},
+			            "OS - ANEXO 13 - CONTRATO", PWA_FLUXO_BID[OS - ANEXO 13 - CONTRATO] IN {"ATENDIDO", "APROVADO EM REV ANTERIOR"},
+			            "OS - ANEXO 14 - TERMO DE DESIGNAÇÃO DE GESTOR E FISCAL", PWA_FLUXO_BID[OS - ANEXO 14 - TERMO DE DESIGNAÇÃO DE GESTOR E FISCAL] IN {"ATENDIDO", "APROVADO EM REV ANTERIOR"},
+			            FALSE()
+			        )
+			    )
+			
+			RETURN DIVIDE(Aprovados, Total, 0)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e233c906-4fee-4d21-be9f-a68016c520cc
+
+	column Etapa
+		lineageTag: 01251233-8cf0-4908-90e4-91e047f340ad
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Etapa]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Anexo
+		lineageTag: 50360e06-e6d9-4fb0-8c8f-2ab362563539
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Anexo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Anexo'
+		lineageTag: ee1468b0-7512-4c04-b27c-aea963b1367d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Nome do Anexo]
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Coluna
+		lineageTag: d6db5205-8df4-455c-bd97-9b3be17c2b97
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Coluna]
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		lineageTag: 720fdd91-5ecd-454c-8f94-bbfcd783cb9a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PWA_FLUXO_BID_ANEXOS = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Etapa", STRING,
+				    "Anexo", STRING,
+				    "Nome do Anexo", STRING,
+				    "Coluna", STRING,
+				    "Ordem", STRING,
+				    {
+				        {"Elegibilidade BID", "Anexo 1", "Perfil de Projeto (Elegibilidade BID)", "ELEGIBILIDADE - ANEXO 01 - PERFIL DE PROJETO", "01"},
+				        {"Elegibilidade BID", "Anexo 2", "Narrativa de Riscos (Elegibilidade BID)", "ELEGIBILIDADE - ANEXO 02 - NARRATIVA DE RISCOS", "02"},
+				        {"Elegibilidade BID", "Anexo 3", "Categorização Ambiental (Elegibilidade BID)", "ELEGIBILIDADE - ANEXO 03 - CATEGORIZAÇÃO AMB.", "03"},
+				        {"Elegibilidade BID", "Anexo 4", "RTA", "ELEGIBILIDADE - ANEXO 04 - RTA", "04"},
+				        {"Elegibilidade BID", "Anexo 5", "Licença Prévia", "ELEGIBILIDADE - ANEXO 05 - LICENÇA PRÉVIA", "05"},
+				        {"Elegibilidade BID", "Anexo 6", "Especificações Técnicas (Elegibilidade BID)", "ELEGIBILIDADE - ANEXO 06 - ESPECIFICAÇÕES TÉCNICAS", "06"},
+				        {"Elegibilidade BID", "Anexo 7", "Estimativa de Custos (Elegibilidade BID)", "ELEGIBILIDADE - ANEXO 07 - ESTIMATIVA DE CUSTOS", "07"},
+				        {"Elegibilidade OS", "Anexo 1", "Perfil de Projeto (Elegibilidade OS)", "OS - ANEXO 01 - PERFIL DE PROJETO", "08"},
+				        {"Elegibilidade OS", "Anexo 2", "Narrativa de Riscos (Elegibilidade OS)", "OS - ANEXO 02 - NARRATIVA DE RISCOS", "09"},
+				        {"Elegibilidade OS", "Anexo 3", "Categorização Ambiental (Elegibilidade OS)", "OS - ANEXO 03 - CATEGORIZAÇÃO AMB.", "10"},
+				        {"Elegibilidade OS", "Anexo 4", "PGAS e AIAS", "OS - ANEXO 04 - PGAS E ANEXO", "11"},
+				        {"Elegibilidade OS", "Anexo 5", "Plano Executivo de Reassentamento", "OS - ANEXO 05 - PLANO EXECUTIVO DE REASSENTAMENTO", "12"},
+				        {"Elegibilidade OS", "Anexo 6", "Relatório de Consulta Pública", "OS - ANEXO 06 - RELATÓRIO DE CONSULTA PÚBLICA", "13"},
+				        {"Elegibilidade OS", "Anexo 7", "Especificações Técnicas (Elegibilidade OS)", "OS - ANEXO 07 - ESPECIFICAÇÕES TÉCNICAS", "14"},
+				        {"Elegibilidade OS", "Anexo 8", "Estimativa de Custos (Elegibilidade OS)", "OS - ANEXO 08 - ESTIMATIVA DE CUSTOS", "15"},
+				        {"Elegibilidade OS", "Anexo 9", "Autorização Ambiental", "OS - ANEXO 09 - AUTORIZAÇÃO AMBIENTAL", "16"},
+				        {"Elegibilidade OS", "Anexo 10", "Edital", "OS - ANEXO 10 - EDITAL", "17"},
+				        {"Elegibilidade OS", "Anexo 11", "Relatório de Avaliação de Proposta", "OS - ANEXO 11 - RELATÓRIO DE AVALIAÇÃO DE PROPOSTA", "18"},
+				        {"Elegibilidade OS", "Anexo 12", "Ficha Síntese", "OS - ANEXO 12 - FICHA SÍNTESE", "19"},
+				        {"Elegibilidade OS", "Anexo 13", "Contrato", "OS - ANEXO 13 - CONTRATO", "20"},
+				        {"Elegibilidade OS", "Anexo 14", "Termo de Designação de Gestor e Fiscal", "OS - ANEXO 14 - TERMO DE DESIGNAÇÃO DE GESTOR E FISCAL", "21"}
+				    }
+				)
+
+	annotation PBI_Id = a362e4ac39e546719614f738dd3758f6
+

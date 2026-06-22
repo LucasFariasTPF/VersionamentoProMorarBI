@@ -1,0 +1,1237 @@
+table NO_PARA_OS
+	lineageTag: ccdc18aa-1292-4dce-96d1-59584c72544f
+
+	measure 'Código HTML Tabela Anexos teste' = ```
+			
+			// MEDIDA - Painel de Anexos Dinâmico Completo (FINAL)
+			VAR AcaoSelecionada = SELECTEDVALUE(RESUMO[AÇÃO])
+			
+			// Verificar o status atual da ação
+			VAR StatusAtual = SELECTEDVALUE(RESUMO[ETAPA GERAL])
+			
+			// Lógica condicional baseada no status
+			VAR ResultadoHTML = 
+			SWITCH(
+			    StatusAtual,
+			    "ELEGIBILIDADE", 
+			    // ============== PAINEL ELEGIBILIDADE (8 ANEXOS) ==============
+			    VAR Anexo01Elaboracao = LOOKUPVALUE(ELEGIBILIDADE[ANEXO 01PERFIL DE PROJETO], ELEGIBILIDADE[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR Anexo01Status = LOOKUPVALUE(ELEGIBILIDADE[STATUS ARQUIVOANEXO 01], ELEGIBILIDADE[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR Anexo01CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], Anexo01Elaboracao, "#FFC107")
+			    VAR Anexo01IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], Anexo01Elaboracao, "○")
+			    VAR Anexo01CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], Anexo01Status, "#DC3545")
+			    VAR Anexo01IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], Anexo01Status, "❌")
+			
+			    VAR Anexo1Elaboracao = LOOKUPVALUE(ELEGIBILIDADE[ANEXO 1.1POSSE DE TERRENO (REGUL. FUNDIÁRIA)], ELEGIBILIDADE[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR Anexo1Status = LOOKUPVALUE(ELEGIBILIDADE[STATUS ARQUIVOANEXO 1.1], ELEGIBILIDADE[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR Anexo1CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], Anexo1Elaboracao, "#FFC107")
+			    VAR Anexo1IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], Anexo1Elaboracao, "○")
+			    VAR Anexo1CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], Anexo1Status, "#DC3545")
+			    VAR Anexo1IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], Anexo1Status, "❌")
+			
+			    VAR Anexo2Elaboracao = LOOKUPVALUE(ELEGIBILIDADE[ANEXO 02NARRATIVA DE RISCOS], ELEGIBILIDADE[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR Anexo2Status = LOOKUPVALUE(ELEGIBILIDADE[STATUS ARQUIVOANEXO 02], ELEGIBILIDADE[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR Anexo2CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], Anexo2Elaboracao, "#FFC107")
+			    VAR Anexo2IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], Anexo2Elaboracao, "○")
+			    VAR Anexo2CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], Anexo2Status, "#DC3545")
+			    VAR Anexo2IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], Anexo2Status, "❌")
+			
+			    VAR Anexo3Elaboracao = LOOKUPVALUE(ELEGIBILIDADE[ANEXO 03CATEGORIZAÇÃO AMB.], ELEGIBILIDADE[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR Anexo3Status = LOOKUPVALUE(ELEGIBILIDADE[STATUS ARQUIVOANEXO 03], ELEGIBILIDADE[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR Anexo3CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], Anexo3Elaboracao, "#FFC107")
+			    VAR Anexo3IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], Anexo3Elaboracao, "○")
+			    VAR Anexo3CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], Anexo3Status, "#DC3545")
+			    VAR Anexo3IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], Anexo3Status, "❌")
+			
+			    VAR Anexo4Elaboracao = LOOKUPVALUE(ELEGIBILIDADE[ANEXO 04RTA], ELEGIBILIDADE[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR Anexo4Status = LOOKUPVALUE(ELEGIBILIDADE[STATUS ARQUIVOANEXO 04], ELEGIBILIDADE[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR Anexo4CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], Anexo4Elaboracao, "#FFC107")
+			    VAR Anexo4IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], Anexo4Elaboracao, "○")
+			    VAR Anexo4CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], Anexo4Status, "#DC3545")
+			    VAR Anexo4IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], Anexo4Status, "❌")
+			
+			    VAR Anexo5Elaboracao = LOOKUPVALUE(ELEGIBILIDADE[ANEXO 05LICENÇA PRÉVIASMAS], ELEGIBILIDADE[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR Anexo5Status = LOOKUPVALUE(ELEGIBILIDADE[STATUS ARQUIVOANEXO 05], ELEGIBILIDADE[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR Anexo5CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], Anexo5Elaboracao, "#FFC107")
+			    VAR Anexo5IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], Anexo5Elaboracao, "○")
+			    VAR Anexo5CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], Anexo5Status, "#DC3545")
+			    VAR Anexo5IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], Anexo5Status, "❌")
+			
+			    VAR Anexo6Elaboracao = LOOKUPVALUE(ELEGIBILIDADE[ANEXO 06ESPECIFICAÇÕES TÉCNICAS / ASB], ELEGIBILIDADE[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR Anexo6Status = LOOKUPVALUE(ELEGIBILIDADE[STATUS ARQUIVOANEXO 06], ELEGIBILIDADE[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR Anexo6CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], Anexo6Elaboracao, "#FFC107")
+			    VAR Anexo6IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], Anexo6Elaboracao, "○")
+			    VAR Anexo6CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], Anexo6Status, "#DC3545")
+			    VAR Anexo6IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], Anexo6Status, "❌")
+			
+			    VAR Anexo7Elaboracao = LOOKUPVALUE(ELEGIBILIDADE[ANEXO 07ESTIMATIVADE CUSTOS], ELEGIBILIDADE[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR Anexo7Status = LOOKUPVALUE(ELEGIBILIDADE[STATUS ARQUIVOANEXO 07], ELEGIBILIDADE[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR Anexo7CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], Anexo7Elaboracao, "#FFC107")
+			    VAR Anexo7IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], Anexo7Elaboracao, "○")
+			    VAR Anexo7CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], Anexo7Status, "#DC3545")
+			    VAR Anexo7IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], Anexo7Status, "❌")
+			
+			    VAR Anexo8Elaboracao = LOOKUPVALUE(ELEGIBILIDADE[ANEXO 08RESPOSTA AO OFÍCIO], ELEGIBILIDADE[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR Anexo8Status = LOOKUPVALUE(ELEGIBILIDADE[STATUS ARQUIVOANEXO 08], ELEGIBILIDADE[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR Anexo8CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], Anexo8Elaboracao, "#FFC107")
+			    VAR Anexo8IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], Anexo8Elaboracao, "○")
+			    VAR Anexo8CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], Anexo8Status, "#DC3545")
+			    VAR Anexo8IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], Anexo8Status, "❌")
+			
+			    RETURN
+			    "<div style='font-family: SEGOE UI semibold, sans-serif; font-size: 14px; background-color: #f8f9fa; padding: 8px; border-radius: 8px;'>  
+			      <table style='width: 100%; border-collapse: collapse; background-color: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1);'>
+			        <thead>
+			          <tr style='background-color: #4472C4; color: white;'>
+			            <th style='padding: 5px; text-align: center; font-weight: bold;'>Anexo - ELEGIBILIDADE</th>
+			            <th style='padding: 5px; text-align: center; font-weight: bold;'>Status de Elaboração</th>
+			            <th style='padding: 5px; text-align: center; font-weight: bold;'>Status do Arquivo</th>
+			          </tr>
+			        </thead>
+			        <tbody>
+			          <tr style='border-bottom: 1px solid #eee;'>
+			            <td style='padding: 5px; text-align: left; font-weight: bold; color: #333;'>Anexo 1 - Perfil de Projeto</td>
+			            <td style='padding: 5px; text-align: center;'>
+			              <span style='background-color: " & Anexo01CorElab & "; color: white; padding: 3px 6px; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 14px;'>
+			                " & Anexo01IconeElab & " " & Anexo01Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 5px; text-align: center;'>
+			              <span style='background-color: " & Anexo01CorStatus & "; color: white; padding: 3px 6px; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 14px;'>
+			                " & Anexo01IconeStatus & " " & Anexo01Status & "
+			              </span>
+			            </td>
+			          </tr>
+			           <tr style='border-bottom: 1px solid #eee;'>
+			            <td style='padding: 5px; text-align: left; font-weight: bold; color: #333;'>Anexo 1.1 - Posse de Terreno (Reg. Fund.)</td>
+			            <td style='padding: 5px; text-align: center;'>
+			              <span style='background-color: " & Anexo1CorElab & "; color: white; padding: 3px 6px; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 14px;'>
+			                " & Anexo1IconeElab & " " & Anexo1Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 5px; text-align: center;'>
+			              <span style='background-color: " & Anexo1CorStatus & "; color: white; padding: 3px 6px; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 14px;'>
+			                " & Anexo1IconeStatus & " " & Anexo1Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee; background-color: #f9f9f9;'>
+			            <td style='padding: 5px; text-align: left; font-weight: bold; color: #333;'>Anexo 2 - Narrativa de Riscos</td>
+			            <td style='padding: 5px; text-align: center;'>
+			              <span style='background-color: " & Anexo2CorElab & "; color: white; padding: 3px 6px; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 14px;'>
+			                " & Anexo2IconeElab & " " & Anexo2Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 5px; text-align: center;'>
+			              <span style='background-color: " & Anexo2CorStatus & "; color: white; padding: 3px 6px; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 14px;'>
+			                " & Anexo2IconeStatus & " " & Anexo2Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee;'>
+			            <td style='padding: 5px; text-align: left; font-weight: bold; color: #333;'>Anexo 3 - Categorização Ambiental</td>
+			            <td style='padding: 5px; text-align: center;'>
+			              <span style='background-color: " & Anexo3CorElab & "; color: white; padding: 3px 6px; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 14px;'>
+			                " & Anexo3IconeElab & " " & Anexo3Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 5px; text-align: center;'>
+			              <span style='background-color: " & Anexo3CorStatus & "; color: white; padding: 3px 6px; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 14px;'>
+			                " & Anexo3IconeStatus & " " & Anexo3Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee; background-color: #f9f9f9;'>
+			            <td style='padding: 5px; text-align: left; font-weight: bold; color: #333;'>Anexo 4 - RTA</td>
+			            <td style='padding: 5px; text-align: center;'>
+			              <span style='background-color: " & Anexo4CorElab & "; color: white; padding: 3px 6px; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 14px;'>
+			                " & Anexo4IconeElab & " " & Anexo4Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 5px; text-align: center;'>
+			              <span style='background-color: " & Anexo4CorStatus & "; color: white; padding: 3px 6px; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 14px;'>
+			                " & Anexo4IconeStatus & " " & Anexo4Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee;'>
+			            <td style='padding: 5px; text-align: left; font-weight: bold; color: #333;'>Anexo 5 - Licença Prévia Ambiental</td>
+			            <td style='padding: 5px; text-align: center;'>
+			              <span style='background-color: " & Anexo5CorElab & "; color: white; padding: 3px 6px; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 14px;'>
+			                " & Anexo5IconeElab & " " & Anexo5Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 5px; text-align: center;'>
+			              <span style='background-color: " & Anexo5CorStatus & "; color: white; padding: 3px 6px; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 14px;'>
+			                " & Anexo5IconeStatus & " " & Anexo5Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee; background-color: #f9f9f9;'>
+			            <td style='padding: 5px; text-align: left; font-weight: bold; color: #333;'>Anexo 6 - Especificações Técnicas</td>
+			            <td style='padding: 5px; text-align: center;'>
+			              <span style='background-color: " & Anexo6CorElab & "; color: white; padding: 3px 6px; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 14px;'>
+			                " & Anexo6IconeElab & " " & Anexo6Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 5px; text-align: center;'>
+			              <span style='background-color: " & Anexo6CorStatus & "; color: white; padding: 3px 6px; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 14px;'>
+			                " & Anexo6IconeStatus & " " & Anexo6Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee;'>
+			            <td style='padding: 5px; text-align: left; font-weight: bold; color: #333;'>Anexo 7 - Estimativa de Custos</td>
+			            <td style='padding: 5px; text-align: center;'>
+			              <span style='background-color: " & Anexo7CorElab & "; color: white; padding: 3px 6px; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 14px;'>
+			                " & Anexo7IconeElab & " " & Anexo7Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 5px; text-align: center;'>
+			              <span style='background-color: " & Anexo7CorStatus & "; color: white; padding: 3px 6px; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 14px;'>
+			                " & Anexo7IconeStatus & " " & Anexo7Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='background-color: #f9f9f9;'>
+			            <td style='padding: 5px; text-align: left; font-weight: bold; color: #333;'>Anexo 8 - Resposta Ofício</td>
+			            <td style='padding: 5px; text-align: center;'>
+			              <span style='background-color: " & Anexo8CorElab & "; color: white; padding: 3px 6px; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 14px;'>
+			                " & Anexo8IconeElab & " " & Anexo8Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 5px; text-align: center;'>
+			              <span style='background-color: " & Anexo8CorStatus & "; color: white; padding: 3px 6px; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 14px;'>
+			                " & Anexo8IconeStatus & " " & Anexo8Status & "
+			              </span>
+			            </td>
+			          </tr>
+			        </tbody>
+			      </table>
+			    </div>",
+			    
+			    "NO PARA OS",
+			    // ============== PAINEL NO PARA OS (14 ANEXOS + RESPOSTA AO OFÍCIO) ==============
+			    VAR NP01Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 01PERFIL DE PROJETO], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP01Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 01], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP01CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP01Elaboracao, "#FFC107")
+			    VAR NP01IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP01Elaboracao, "○")
+			    VAR NP01CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP01Status, "#DC3545")
+			    VAR NP01IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP01Status, "❌")
+			
+			    VAR NP1Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 1.1POSSE DE TERRENO (REGUL. FUNDIÁRIA)], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP1Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 1.1], ELEGIBILIDADE[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP1CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP1Elaboracao, "#FFC107")
+			    VAR NP1IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP1Elaboracao, "○")
+			    VAR NP1CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP1Status, "#DC3545")
+			    VAR NP1IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP1Status, "❌")
+			    
+			    VAR NP2Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 02NARRATIVA DE RISCOS], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP2Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 02], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP2CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP2Elaboracao, "#FFC107")
+			    VAR NP2IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP2Elaboracao, "○")
+			    VAR NP2CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP2Status, "#DC3545")
+			    VAR NP2IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP2Status, "❌")
+			
+			    VAR NP3Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 03CATEGORIZAÇÃO AMB.], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP3Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 03], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP3CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP3Elaboracao, "#FFC107")
+			    VAR NP3IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP3Elaboracao, "○")
+			    VAR NP3CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP3Status, "#DC3545")
+			    VAR NP3IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP3Status, "❌")
+			
+			    VAR NP4Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 04PGAS E ANEXO], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP4Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 04], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP4CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP4Elaboracao, "#FFC107")
+			    VAR NP4IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP4Elaboracao, "○")
+			    VAR NP4CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP4Status, "#DC3545")
+			    VAR NP4IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP4Status, "❌")
+			
+			    VAR NP5Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 05PLANO EXECUTIVO DE REASSENTAMENTO], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP5Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 05], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP5CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP5Elaboracao, "#FFC107")
+			    VAR NP5IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP5Elaboracao, "○")
+			    VAR NP5CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP5Status, "#DC3545")
+			    VAR NP5IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP5Status, "❌")
+			
+			    VAR NP6Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 06RELATÓRIO DE CONSULTA PÚBLICA], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP6Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 06], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP6CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP6Elaboracao, "#FFC107")
+			    VAR NP6IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP6Elaboracao, "○")
+			    VAR NP6CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP6Status, "#DC3545")
+			    VAR NP6IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP6Status, "❌")
+			
+			    VAR NP7Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 07ESPECIFICAÇÕES TÉCNICAS / ASB], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP7Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 07], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP7CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP7Elaboracao, "#FFC107")
+			    VAR NP7IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP7Elaboracao, "○")
+			    VAR NP7CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP7Status, "#DC3545")
+			    VAR NP7IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP7Status, "❌")
+			
+			    VAR NP8Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 08ESTIMATIVADE CUSTOS], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP8Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 08], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP8CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP8Elaboracao, "#FFC107")
+			    VAR NP8IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP8Elaboracao, "○")
+			    VAR NP8CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP8Status, "#DC3545")
+			    VAR NP8IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP8Status, "❌")
+			
+			    VAR NP9Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 09LICENÇA AMBIENTAL], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP9Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 09], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP9CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP9Elaboracao, "#FFC107")
+			    VAR NP9IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP9Elaboracao, "○")
+			    VAR NP9CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP9Status, "#DC3545")
+			    VAR NP9IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP9Status, "❌")
+			
+			    VAR NP10Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 10EDITAL], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP10Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 10], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP10CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP10Elaboracao, "#FFC107")
+			    VAR NP10IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP10Elaboracao, "○")
+			    VAR NP10CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP10Status, "#DC3545")
+			    VAR NP10IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP10Status, "❌")
+			
+			    VAR NP11Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 11RELATÓRIO DE AVALIAÇÃO DE PROPOSTA], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP11Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 11], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP11CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP11Elaboracao, "#FFC107")
+			    VAR NP11IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP11Elaboracao, "○")
+			    VAR NP11CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP11Status, "#DC3545")
+			    VAR NP11IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP11Status, "❌")
+			
+			    VAR NP12Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 12FICHA SÍNTESE], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP12Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 12], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP12CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP12Elaboracao, "#FFC107")
+			    VAR NP12IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP12Elaboracao, "○")
+			    VAR NP12CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP12Status, "#DC3545")
+			    VAR NP12IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP12Status, "❌")
+			
+			    VAR NP13Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 13CONTRATO], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP13Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 13], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP13CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP13Elaboracao, "#FFC107")
+			    VAR NP13IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP13Elaboracao, "○")
+			    VAR NP13CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP13Status, "#DC3545")
+			    VAR NP13IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP13Status, "❌")
+			
+			    VAR NP14Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 14TERMO DE DESIGNAÇÃO DE GESTOR E FISCAL], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP14Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 14], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP14CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP14Elaboracao, "#FFC107")
+			    VAR NP14IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP14Elaboracao, "○")
+			    VAR NP14CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP14Status, "#DC3545")
+			    VAR NP14IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP14Status, "❌")
+			
+			    VAR NPRespElaboracao = LOOKUPVALUE(NO_PARA_OS[Resposta ao Ofício], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NPRespStatus = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOResposta ao Ofício], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NPRespCorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NPRespElaboracao, "#FFC107")
+			    VAR NPRespIconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NPRespElaboracao, "○")
+			    VAR NPRespCorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NPRespStatus, "#DC3545")
+			    VAR NPRespIconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NPRespStatus, "❌")
+			
+			    RETURN
+			    "<div style='font-family: SEGOE UI semibold, sans-serif; background-color: #f8f9fa; padding: 8px; border-radius: 8px;'>  
+			      <table style='width: 100%; border-collapse: collapse; background-color: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1);'>
+			        <thead>
+			          <tr style='background-color: #28A745; color: white;'>
+			            <th style='padding: 5px; text-align: center; font-weight: bold;'>Anexo - NO PARA OS</th>
+			            <th style='padding: 5px; text-align: center; font-weight: bold;'>Status de Elaboração</th>
+			            <th style='padding: 5px; text-align: center; font-weight: bold;'>Status do Arquivo</th>
+			          </tr>
+			        </thead>
+			        <tbody>
+			          <tr style='border-bottom: 1px solid #eee;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 1 - Perfil de Projeto</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP01CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP01IconeElab & " " & NP01Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP01CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP01IconeStatus & " " & NP01Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 1.1 - Posse de Terreno (Reg. Fund)</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP1CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP1IconeElab & " " & NP1Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP1CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP1IconeStatus & " " & NP1Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee; background-color: #f9f9f9;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 2 - Narrativa de Riscos</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP2CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP2IconeElab & " " & NP2Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP2CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP2IconeStatus & " " & NP2Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 3 - Categorização Ambiental</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP3CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP3IconeElab & " " & NP3Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP3CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP3IconeStatus & " " & NP3Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee; background-color: #f9f9f9;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 4 - PGAS e Anexo</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP4CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP4IconeElab & " " & NP4Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP4CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP4IconeStatus & " " & NP4Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 5 - PER</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP5CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP5IconeElab & " " & NP5Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP5CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP5IconeStatus & " " & NP5Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee; background-color: #f9f9f9;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 6 - Relatório de Consulta Pública</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP6CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP6IconeElab & " " & NP6Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP6CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP6IconeStatus & " " & NP6Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 7 - Especificações Técnicas</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP7CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP7IconeElab & " " & NP7Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP7CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP7IconeStatus & " " & NP7Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee; background-color: #f9f9f9;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 8 - Estimativa de Custos</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP8CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP8IconeElab & " " & NP8Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP8CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP8IconeStatus & " " & NP8Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 9 - Licença de Instalação</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP9CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP9IconeElab & " " & NP9Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP9CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP9IconeStatus & " " & NP9Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee; background-color: #f9f9f9;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 10 - Edital</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP10CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP10IconeElab & " " & NP10Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP10CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP10IconeStatus & " " & NP10Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 11 - Relatório de Avaliação de Proposta</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP11CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP11IconeElab & " " & NP11Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP11CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP11IconeStatus & " " & NP11Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee; background-color: #f9f9f9;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 12 - Ficha Síntese</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP12CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP12IconeElab & " " & NP12Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP12CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP12IconeStatus & " " & NP12Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 13 - Contrato</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP13CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP13IconeElab & " " & NP13Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP13CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP13IconeStatus & " " & NP13Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee; background-color: #f9f9f9;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 14 - Termo de Desig. Gestor Fiscal</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP14CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP14IconeElab & " " & NP14Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP14CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP14IconeStatus & " " & NP14Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='background-color: #f9f9f9;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Resposta ao Ofício</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NPRespCorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NPRespIconeElab & " " & NPRespElaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NPRespCorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NPRespIconeStatus & " " & NPRespStatus & "
+			              </span>
+			            </td>
+			          </tr>
+			        </tbody>
+			      </table>
+			    </div>",
+			
+			    "LICITAÇÃO",
+			    // ============== PAINEL NO PARA OS (14 ANEXOS + RESPOSTA AO OFÍCIO) ==============
+			    VAR NP01Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 01PERFIL DE PROJETO], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP01Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 01], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP01CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP01Elaboracao, "#FFC107")
+			    VAR NP01IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP01Elaboracao, "○")
+			    VAR NP01CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP01Status, "#DC3545")
+			    VAR NP01IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP01Status, "❌")
+			
+			    VAR NP1Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 1.1POSSE DE TERRENO (REGUL. FUNDIÁRIA)], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP1Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 1.1], ELEGIBILIDADE[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP1CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP1Elaboracao, "#FFC107")
+			    VAR NP1IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP1Elaboracao, "○")
+			    VAR NP1CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP1Status, "#DC3545")
+			    VAR NP1IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP1Status, "❌")
+			    
+			    VAR NP2Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 02NARRATIVA DE RISCOS], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP2Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 02], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP2CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP2Elaboracao, "#FFC107")
+			    VAR NP2IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP2Elaboracao, "○")
+			    VAR NP2CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP2Status, "#DC3545")
+			    VAR NP2IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP2Status, "❌")
+			
+			    VAR NP3Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 03CATEGORIZAÇÃO AMB.], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP3Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 03], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP3CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP3Elaboracao, "#FFC107")
+			    VAR NP3IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP3Elaboracao, "○")
+			    VAR NP3CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP3Status, "#DC3545")
+			    VAR NP3IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP3Status, "❌")
+			
+			    VAR NP4Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 04PGAS E ANEXO], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP4Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 04], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP4CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP4Elaboracao, "#FFC107")
+			    VAR NP4IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP4Elaboracao, "○")
+			    VAR NP4CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP4Status, "#DC3545")
+			    VAR NP4IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP4Status, "❌")
+			
+			    VAR NP5Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 05PLANO EXECUTIVO DE REASSENTAMENTO], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP5Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 05], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP5CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP5Elaboracao, "#FFC107")
+			    VAR NP5IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP5Elaboracao, "○")
+			    VAR NP5CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP5Status, "#DC3545")
+			    VAR NP5IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP5Status, "❌")
+			
+			    VAR NP6Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 06RELATÓRIO DE CONSULTA PÚBLICA], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP6Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 06], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP6CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP6Elaboracao, "#FFC107")
+			    VAR NP6IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP6Elaboracao, "○")
+			    VAR NP6CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP6Status, "#DC3545")
+			    VAR NP6IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP6Status, "❌")
+			
+			    VAR NP7Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 07ESPECIFICAÇÕES TÉCNICAS / ASB], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP7Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 07], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP7CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP7Elaboracao, "#FFC107")
+			    VAR NP7IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP7Elaboracao, "○")
+			    VAR NP7CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP7Status, "#DC3545")
+			    VAR NP7IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP7Status, "❌")
+			
+			    VAR NP8Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 08ESTIMATIVADE CUSTOS], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP8Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 08], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP8CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP8Elaboracao, "#FFC107")
+			    VAR NP8IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP8Elaboracao, "○")
+			    VAR NP8CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP8Status, "#DC3545")
+			    VAR NP8IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP8Status, "❌")
+			
+			    VAR NP9Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 09LICENÇA AMBIENTAL], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP9Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 09], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP9CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP9Elaboracao, "#FFC107")
+			    VAR NP9IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP9Elaboracao, "○")
+			    VAR NP9CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP9Status, "#DC3545")
+			    VAR NP9IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP9Status, "❌")
+			
+			    VAR NP10Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 10EDITAL], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP10Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 10], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP10CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP10Elaboracao, "#FFC107")
+			    VAR NP10IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP10Elaboracao, "○")
+			    VAR NP10CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP10Status, "#DC3545")
+			    VAR NP10IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP10Status, "❌")
+			
+			    VAR NP11Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 11RELATÓRIO DE AVALIAÇÃO DE PROPOSTA], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP11Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 11], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP11CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP11Elaboracao, "#FFC107")
+			    VAR NP11IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP11Elaboracao, "○")
+			    VAR NP11CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP11Status, "#DC3545")
+			    VAR NP11IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP11Status, "❌")
+			
+			    VAR NP12Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 12FICHA SÍNTESE], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP12Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 12], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP12CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP12Elaboracao, "#FFC107")
+			    VAR NP12IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP12Elaboracao, "○")
+			    VAR NP12CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP12Status, "#DC3545")
+			    VAR NP12IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP12Status, "❌")
+			
+			    VAR NP13Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 13CONTRATO], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP13Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 13], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP13CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP13Elaboracao, "#FFC107")
+			    VAR NP13IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP13Elaboracao, "○")
+			    VAR NP13CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP13Status, "#DC3545")
+			    VAR NP13IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP13Status, "❌")
+			
+			    VAR NP14Elaboracao = LOOKUPVALUE(NO_PARA_OS[ANEXO 14TERMO DE DESIGNAÇÃO DE GESTOR E FISCAL], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NP14Status = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOANEXO 14], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NP14CorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NP14Elaboracao, "#FFC107")
+			    VAR NP14IconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NP14Elaboracao, "○")
+			    VAR NP14CorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NP14Status, "#DC3545")
+			    VAR NP14IconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NP14Status, "❌")
+			
+			    VAR NPRespElaboracao = LOOKUPVALUE(NO_PARA_OS[Resposta ao Ofício], NO_PARA_OS[AÇÃO], AcaoSelecionada, "PENDENTE")
+			    VAR NPRespStatus = LOOKUPVALUE(NO_PARA_OS[STATUS ARQUIVOResposta ao Ofício], NO_PARA_OS[AÇÃO], AcaoSelecionada, "EM FALTA")
+			    VAR NPRespCorElab = LOOKUPVALUE(StatusAnexoElaboracao[Cor], StatusAnexoElaboracao[Status], NPRespElaboracao, "#FFC107")
+			    VAR NPRespIconeElab = LOOKUPVALUE(StatusAnexoElaboracao[Icone], StatusAnexoElaboracao[Status], NPRespElaboracao, "○")
+			    VAR NPRespCorStatus = LOOKUPVALUE(StatusAnexoArquivo[Cor], StatusAnexoArquivo[Status], NPRespStatus, "#DC3545")
+			    VAR NPRespIconeStatus = LOOKUPVALUE(StatusAnexoArquivo[Icone], StatusAnexoArquivo[Status], NPRespStatus, "❌")
+			
+			    RETURN
+			    "<div style='font-family: SEGOE UI semibold, sans-serif; background-color: #f8f9fa; padding: 8px; border-radius: 8px;'>  
+			      <table style='width: 100%; border-collapse: collapse; background-color: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1);'>
+			        <thead>
+			          <tr style='background-color: #28A745; color: white;'>
+			            <th style='padding: 5px; text-align: center; font-weight: bold;'>Anexo - NO PARA OS</th>
+			            <th style='padding: 5px; text-align: center; font-weight: bold;'>Status de Elaboração</th>
+			            <th style='padding: 5px; text-align: center; font-weight: bold;'>Status do Arquivo</th>
+			          </tr>
+			        </thead>
+			        <tbody>
+			          <tr style='border-bottom: 1px solid #eee;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 1 - Perfil de Projeto</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP01CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP01IconeElab & " " & NP01Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP01CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP01IconeStatus & " " & NP01Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 1.1 - Posse de Terreno (Reg. Fund)</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP1CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP1IconeElab & " " & NP1Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP1CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP1IconeStatus & " " & NP1Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee; background-color: #f9f9f9;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 2 - Narrativa de Riscos</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP2CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP2IconeElab & " " & NP2Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP2CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP2IconeStatus & " " & NP2Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 3 - Categorização Ambiental</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP3CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP3IconeElab & " " & NP3Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP3CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP3IconeStatus & " " & NP3Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee; background-color: #f9f9f9;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 4 - PGAS e Anexo</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP4CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP4IconeElab & " " & NP4Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP4CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP4IconeStatus & " " & NP4Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 5 - PER</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP5CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP5IconeElab & " " & NP5Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP5CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP5IconeStatus & " " & NP5Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee; background-color: #f9f9f9;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 6 - Relatório de Consulta Pública</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP6CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP6IconeElab & " " & NP6Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP6CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP6IconeStatus & " " & NP6Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 7 - Especificações Técnicas</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP7CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP7IconeElab & " " & NP7Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP7CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP7IconeStatus & " " & NP7Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee; background-color: #f9f9f9;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 8 - Estimativa de Custos</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP8CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP8IconeElab & " " & NP8Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP8CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP8IconeStatus & " " & NP8Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 9 - Licença de Instalação</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP9CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP9IconeElab & " " & NP9Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP9CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP9IconeStatus & " " & NP9Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee; background-color: #f9f9f9;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 10 - Edital</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP10CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP10IconeElab & " " & NP10Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP10CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP10IconeStatus & " " & NP10Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 11 - Relatório de Avaliação de Proposta</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP11CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP11IconeElab & " " & NP11Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP11CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP11IconeStatus & " " & NP11Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee; background-color: #f9f9f9;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 12 - Ficha Síntese</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP12CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP12IconeElab & " " & NP12Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP12CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP12IconeStatus & " " & NP12Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 13 - Contrato</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP13CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP13IconeElab & " " & NP13Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP13CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP13IconeStatus & " " & NP13Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='border-bottom: 1px solid #eee; background-color: #f9f9f9;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Anexo 14 - Termo de Desig. Gestor Fiscal</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP14CorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP14IconeElab & " " & NP14Elaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NP14CorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NP14IconeStatus & " " & NP14Status & "
+			              </span>
+			            </td>
+			          </tr>
+			          <tr style='background-color: #f9f9f9;'>
+			            <td style='padding: 4px; text-align: left; font-weight: bold; color: #333; font-size: 14px;'>Resposta ao Ofício</td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NPRespCorElab & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NPRespIconeElab & " " & NPRespElaboracao & "
+			              </span>
+			            </td>
+			            <td style='padding: 4px; text-align: center;'>
+			              <span style='background-color: " & NPRespCorStatus & "; color: white; padding: 2px 4px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 12px;'>
+			                " & NPRespIconeStatus & " " & NPRespStatus & "
+			              </span>
+			            </td>
+			          </tr>
+			        </tbody>
+			      </table>
+			    </div>",
+			    
+			    // ============== PAINEL PADRÃO (SEM ETAPA ESPECÍFICA) ==============
+			    "<div style='font-family: DIN, sans-serif; background-color: #f8f9fa; padding: 8px; border-radius: 8px; text-align: center;'>  
+			      <span style='color: #666; font-style: italic;'>
+			        Selecione uma ação em etapa ELEGIBILIDADE, LICITAÇÃO ou NO PARA OS para ver os anexos
+			      </span>
+			    </div>"
+			)
+			
+			RETURN ResultadoHTML
+			```
+		lineageTag: fa908f1e-6dc9-4d4b-96e8-b73a039195b6
+
+	column AÇÃO
+		dataType: string
+		lineageTag: 69776b23-dbfa-430c-ad9b-75a35a7b0c88
+		summarizeBy: none
+		sourceColumn: AÇÃO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ETAPA FLUXO'
+		dataType: string
+		lineageTag: 2f0fe9d2-aed8-4834-a5a7-59c60dfbcf8b
+		summarizeBy: none
+		sourceColumn: ETAPA FLUXO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 01'
+		dataType: string
+		lineageTag: d79f318a-28af-42c5-b8c9-c515140d16a5
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 01
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 01PERFIL DE PROJETO'
+		dataType: string
+		lineageTag: c298dba2-e23c-43e5-8e95-fb0affabd20b
+		summarizeBy: none
+		sourceColumn: ANEXO 01PERFIL DE PROJETO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 1.1'
+		dataType: string
+		lineageTag: cc1cd609-5688-4a5b-9526-99008c8059cf
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 1.1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 1.1POSSE DE TERRENO (REGUL. FUNDIÁRIA)'
+		dataType: string
+		lineageTag: 2e6f0faf-1a53-4a60-babb-5d07ded06bde
+		summarizeBy: none
+		sourceColumn: ANEXO 1.1POSSE DE TERRENO (REGUL. FUNDIÁRIA)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 02'
+		dataType: string
+		lineageTag: cecb5083-8305-4a4f-9981-d2fbb073ed38
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 02
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 02NARRATIVA DE RISCOS'
+		dataType: string
+		lineageTag: cba16ec0-a89e-45fb-b378-45e2f483a884
+		summarizeBy: none
+		sourceColumn: ANEXO 02NARRATIVA DE RISCOS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 03'
+		dataType: string
+		lineageTag: 996f0024-1ff8-4ea2-a3fa-a8855283c00f
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 03
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 03CATEGORIZAÇÃO AMB.'
+		dataType: string
+		lineageTag: bcbd8c83-d84d-4010-9514-fc9b739833b9
+		summarizeBy: none
+		sourceColumn: ANEXO 03CATEGORIZAÇÃO AMB.
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 04'
+		dataType: string
+		lineageTag: e38a8587-1f5f-4ff8-b92f-031739617d99
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 04
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 04PGAS E ANEXO'
+		dataType: string
+		lineageTag: 49090cd8-95e7-47f4-8d45-9a74b20c5bb4
+		summarizeBy: none
+		sourceColumn: ANEXO 04PGAS E ANEXO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 05'
+		dataType: string
+		lineageTag: 9561f35e-1dab-4a4f-9c5e-550e9744ee04
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 05
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 05PLANO EXECUTIVO DE REASSENTAMENTO'
+		dataType: string
+		lineageTag: 5aa4fc8d-654a-4d19-b32b-b0b6581af7e8
+		summarizeBy: none
+		sourceColumn: ANEXO 05PLANO EXECUTIVO DE REASSENTAMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 06'
+		dataType: string
+		lineageTag: 6de25267-e000-4d53-ae2b-d7177a41de50
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 06
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 06RELATÓRIO DE CONSULTA PÚBLICA'
+		dataType: string
+		lineageTag: c8933665-ce5a-4e0e-a0d6-6f229a2d4795
+		summarizeBy: none
+		sourceColumn: ANEXO 06RELATÓRIO DE CONSULTA PÚBLICA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 07'
+		dataType: string
+		lineageTag: f6901730-00e8-48c3-8f6d-9c27c092d9ae
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 07
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 07ESPECIFICAÇÕES TÉCNICAS / ASB'
+		dataType: string
+		lineageTag: 3abc5b15-d91d-4a2f-8954-c90993ad46e9
+		summarizeBy: none
+		sourceColumn: ANEXO 07ESPECIFICAÇÕES TÉCNICAS / ASB
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 08'
+		dataType: string
+		lineageTag: e5ddb452-17d6-4ae9-942e-fb0968482d85
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 08
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 08ESTIMATIVADE CUSTOS'
+		dataType: string
+		lineageTag: 6b825a08-b5e9-4e26-9872-43183be05021
+		summarizeBy: none
+		sourceColumn: ANEXO 08ESTIMATIVADE CUSTOS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 09'
+		dataType: string
+		lineageTag: 389dd187-a757-4224-8fea-1f1b50c7a334
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 09
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 09LICENÇA AMBIENTAL'
+		dataType: string
+		lineageTag: 6763bdfd-98fc-4689-af03-8ee6d45d3fc3
+		summarizeBy: none
+		sourceColumn: ANEXO 09LICENÇA AMBIENTAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 10'
+		dataType: string
+		lineageTag: fe98b28a-abf7-4c20-ae4f-9caac91902af
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 10
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 10EDITAL'
+		dataType: string
+		lineageTag: 8e3e3c30-5935-45bf-83ea-747c3391e63c
+		summarizeBy: none
+		sourceColumn: ANEXO 10EDITAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 11'
+		dataType: string
+		lineageTag: 4a1b561c-d3c6-40a2-8cf1-0cb96a33f552
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 11
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 11RELATÓRIO DE AVALIAÇÃO DE PROPOSTA'
+		dataType: string
+		lineageTag: 99301649-658b-4b3a-8d00-e189a90676f4
+		summarizeBy: none
+		sourceColumn: ANEXO 11RELATÓRIO DE AVALIAÇÃO DE PROPOSTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 12'
+		dataType: string
+		lineageTag: 9a48c706-2ac0-4f22-8457-0b7549e9932f
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 12
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 12FICHA SÍNTESE'
+		dataType: string
+		lineageTag: 2eeff6e4-3438-4237-a7b7-8e55a9040c05
+		summarizeBy: none
+		sourceColumn: ANEXO 12FICHA SÍNTESE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 13'
+		dataType: string
+		lineageTag: d8347662-ada0-4626-847a-9eb40bc5fc7f
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 13
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 13CONTRATO'
+		dataType: string
+		lineageTag: 082fa0a5-0136-4307-a100-1cbe1322450c
+		summarizeBy: none
+		sourceColumn: ANEXO 13CONTRATO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVOANEXO 14'
+		dataType: string
+		lineageTag: bb32e0f1-8de6-4a17-bbda-4c724c88ead8
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVOANEXO 14
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ANEXO 14TERMO DE DESIGNAÇÃO DE GESTOR E FISCAL'
+		dataType: string
+		lineageTag: dcbf0361-5c8d-44de-834c-72a18bc301dc
+		summarizeBy: none
+		sourceColumn: ANEXO 14TERMO DE DESIGNAÇÃO DE GESTOR E FISCAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STATUS ARQUIVORESPOSTA AO OFÍCIO'
+		dataType: string
+		lineageTag: 48f1e479-f3ab-48f6-afe8-79a616940742
+		summarizeBy: none
+		sourceColumn: STATUS ARQUIVORESPOSTA AO OFÍCIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RESPOSTA AO OFÍCIO'
+		dataType: string
+		lineageTag: 5bf33f5f-e035-4c86-a480-6c5313639f36
+		summarizeBy: none
+		sourceColumn: RESPOSTA AO OFÍCIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ÚLTIMA ATUALIZAÇÃO'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3efb5ca7-aebe-446a-a7c2-4dc600e38f67
+		summarizeBy: none
+		sourceColumn: ÚLTIMA ATUALIZAÇÃO
+
+		variation Variation
+			isDefault
+			relationship: 9df73f19-32a1-44c3-b2d5-e0901c7aef16
+			defaultHierarchy: LocalDateTable_b27d1022-fa14-4c33-b262-b986ad15e920.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'PREVISÃO ENVIO'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f77ff817-5659-44c3-9e3f-a893de5d8182
+		summarizeBy: none
+		sourceColumn: PREVISÃO ENVIO
+
+		variation Variation
+			isDefault
+			relationship: 10c21c92-94bf-421c-87be-d5bd8b149cec
+			defaultHierarchy: LocalDateTable_56bc350f-5410-481c-9e8b-fe73be037053.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column OBS
+		dataType: string
+		lineageTag: 0f224d68-8f5b-4e90-b5f8-90fd39054b4c
+		summarizeBy: none
+		sourceColumn: OBS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ACESSO ÀS PASTAS'
+		dataType: string
+		lineageTag: 7bd2611d-ef6e-4e70-b5a4-0ccf3487423c
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: ACESSO ÀS PASTAS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition NO_PARA_OS = m
+		mode: import
+		queryGroup: 'Fluxo BID'
+		source =
+				let
+				    Fonte = FONTE_FLUXO_BID,
+				    #"NO PARA OS_Sheet" = Fonte{[Item="NO PARA OS",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"NO PARA OS_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"COMPONENTE", type text}, {"AÇÃO", type text}, {"ETAPA FLUXO", type text}, {"STATUS ARQUIVO#(lf)ANEXO 01", type text}, {"ANEXO 01#(lf)PERFIL DE PROJETO", type text}, {"STATUS ARQUIVO#(lf)ANEXO 1.1", type text}, {"ANEXO 1.1#(lf)POSSE DE TERRENO (REGUL. FUNDIÁRIA)", type text}, {"STATUS ARQUIVO#(lf)ANEXO 02", type text}, {"ANEXO 02#(lf)NARRATIVA DE RISCOS", type text}, {"STATUS ARQUIVO#(lf)ANEXO 03", type text}, {"ANEXO 03#(lf)CATEGORIZAÇÃO AMB.", type text}, {"STATUS ARQUIVO#(lf)ANEXO 04", type text}, {"ANEXO 04#(lf)PGAS E ANEXO", type text}, {"STATUS ARQUIVO#(lf)ANEXO 05", type text}, {"ANEXO 05#(lf)PLANO EXECUTIVO DE REASSENTAMENTO", type text}, {"STATUS ARQUIVO#(lf)ANEXO 06", type text}, {"ANEXO 06#(lf)RELATÓRIO DE CONSULTA PÚBLICA", type text}, {"STATUS ARQUIVO#(lf)ANEXO 07", type text}, {"ANEXO 07#(lf)ESPECIFICAÇÕES TÉCNICAS / ASB", type text}, {"STATUS ARQUIVO#(lf)ANEXO 08", type text}, {"ANEXO 08#(lf)ESTIMATIVA#(lf)DE CUSTOS", type text}, {"STATUS ARQUIVO#(lf)ANEXO 09", type text}, {"ANEXO 09#(lf)LICENÇA AMBIENTAL", type text}, {"STATUS ARQUIVO#(lf)ANEXO 10", type text}, {"ANEXO 10#(lf)EDITAL", type text}, {"STATUS ARQUIVO#(lf)ANEXO 11", type text}, {"ANEXO 11#(lf)RELATÓRIO DE AVALIAÇÃO DE PROPOSTA", type text}, {"STATUS ARQUIVO#(lf)ANEXO 12", type text}, {"ANEXO 12#(lf)FICHA SÍNTESE", type text}, {"STATUS ARQUIVO#(lf)ANEXO 13", type text}, {"ANEXO 13#(lf)CONTRATO", type text}, {"STATUS ARQUIVO#(lf)ANEXO 14", type text}, {"ANEXO 14#(lf)TERMO DE DESIGNAÇÃO DE GESTOR E FISCAL", type text}, {"STATUS ARQUIVO#(lf)RESPOSTA AO OFÍCIO", type text}, {"RESPOSTA AO OFÍCIO", type text}, {"ÚLTIMA ATUALIZAÇÃO", type date}, {"PREVISÃO ENVIO", type date}, {"OBS", type text}, {"ACESSO ÀS PASTAS", type text}}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado",{"AÇÃO", "ETAPA FLUXO", "STATUS ARQUIVO#(lf)ANEXO 01", "ANEXO 01#(lf)PERFIL DE PROJETO", "STATUS ARQUIVO#(lf)ANEXO 1.1", "ANEXO 1.1#(lf)POSSE DE TERRENO (REGUL. FUNDIÁRIA)", "STATUS ARQUIVO#(lf)ANEXO 02", "ANEXO 02#(lf)NARRATIVA DE RISCOS", "STATUS ARQUIVO#(lf)ANEXO 03", "ANEXO 03#(lf)CATEGORIZAÇÃO AMB.", "STATUS ARQUIVO#(lf)ANEXO 04", "ANEXO 04#(lf)PGAS E ANEXO", "STATUS ARQUIVO#(lf)ANEXO 05", "ANEXO 05#(lf)PLANO EXECUTIVO DE REASSENTAMENTO", "STATUS ARQUIVO#(lf)ANEXO 06", "ANEXO 06#(lf)RELATÓRIO DE CONSULTA PÚBLICA", "STATUS ARQUIVO#(lf)ANEXO 07", "ANEXO 07#(lf)ESPECIFICAÇÕES TÉCNICAS / ASB", "STATUS ARQUIVO#(lf)ANEXO 08", "ANEXO 08#(lf)ESTIMATIVA#(lf)DE CUSTOS", "STATUS ARQUIVO#(lf)ANEXO 09", "ANEXO 09#(lf)LICENÇA AMBIENTAL", "STATUS ARQUIVO#(lf)ANEXO 10", "ANEXO 10#(lf)EDITAL", "STATUS ARQUIVO#(lf)ANEXO 11", "ANEXO 11#(lf)RELATÓRIO DE AVALIAÇÃO DE PROPOSTA", "STATUS ARQUIVO#(lf)ANEXO 12", "ANEXO 12#(lf)FICHA SÍNTESE", "STATUS ARQUIVO#(lf)ANEXO 13", "ANEXO 13#(lf)CONTRATO", "STATUS ARQUIVO#(lf)ANEXO 14", "ANEXO 14#(lf)TERMO DE DESIGNAÇÃO DE GESTOR E FISCAL", "STATUS ARQUIVO#(lf)RESPOSTA AO OFÍCIO", "RESPOSTA AO OFÍCIO", "ÚLTIMA ATUALIZAÇÃO", "PREVISÃO ENVIO", "OBS", "ACESSO ÀS PASTAS"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Outras Colunas Removidas", each ([AÇÃO] <> null))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

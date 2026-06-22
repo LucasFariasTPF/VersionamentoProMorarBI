@@ -1,0 +1,499 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'RDO''s'
+
+	annotation PBI_QueryGroupOrder = 6
+
+queryGroup 'Dados Contratuais'
+
+	annotation PBI_QueryGroupOrder = 7
+
+queryGroup BD_
+
+	annotation PBI_QueryGroupOrder = 8
+
+queryGroup PWA_PROMORAR
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup VARIAVEIS
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup PWA_PROMORAR\MODELO_PWA\OBRA\GEOMETRIA
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup FUNCOES
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup PWA_PROMORAR\FONTE_PWA
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup PWA_PROMORAR\MODELO_PWA
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'PWA_PROMORAR\MODELO_PWA\OBRA\CONSULTAS AUXILIARES'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup PWA_PROMORAR\MODELO_PWA\OBRA
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'PWA_PROMORAR\MODELO_PWA\OBRA\CONSULTAS AUXILIARES\Transformar Arquivo de PWA_Planejado_Financeiro'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'PWA_PROMORAR\MODELO_PWA\OBRA\CONSULTAS AUXILIARES\Transformar Arquivo de PWA_Planejado_Financeiro\Consultas Auxiliares'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup PROJETOS_PROMORAR
+
+	annotation PBI_QueryGroupOrder = 5
+
+queryGroup 'Fluxo BID'
+
+	annotation PBI_QueryGroupOrder = 10
+
+queryGroup FONTE_DB_PLUG
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup 'PEP\Transformar Arquivo de Fonte_PEP'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'PEP\Transformar Arquivo de Fonte_PEP\Consultas Auxiliares'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup PEP
+
+	annotation PBI_QueryGroupOrder = 21
+
+queryGroup PEP\FONTE_PEP
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup CHECKLIST
+
+	annotation PBI_QueryGroupOrder = 9
+
+queryGroup AMBIENTAL
+
+	annotation PBI_QueryGroupOrder = 11
+
+queryGroup PEP\TABELAS_PEP
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup 'Matriz de Resultados'
+
+	annotation PBI_QueryGroupOrder = 29
+
+queryGroup PWA_ELEGIBILIDADE_TAREFAS_PROJETOS
+
+	annotation PBI_QueryGroupOrder = 26
+
+queryGroup 'Avanço Físico das Obras'
+
+	annotation PBI_QueryGroupOrder = 31
+
+annotation PBI_QueryOrder = ["RDO_Obras","RDO_Condicao_Climatica","RDO_Relatorio_Anexos","RDO_Relatorio_Atividades","RDO_Relatorio_Equipamentos","RDO_Relatorio_Comentarios","RDO_Relatorio_Mao_de_Obra","RDO_Relatorio_Mao_de_Obra_Agrupado","RDO_Relatorio_Ocorrencias","RDO_Relatorios","Dados_Contratuais","BD_PAG","BD_MI","BD_CFIN","BD_CFIN_MESES","BD_POBM","BD_WBSBM","Panorama de Projetos","Panorama_Projetos_Data_Modificacao","Medidas","ChecklistFacil_Anexos","ChecklistFacil_ChecklistsAplicados","ChecklistFacil_PlanosDeAcao","ChecklistFacil_PlanosDeAcao_CamposPersonalizados","ADD_VINCULO","Vinculo_ChecklistFacil","ChecklistFacil_Unidades","Tipo Checklist","Fonte_PEP","DB_PWA","PWA_PROJETOS","Projetos_Desconsiderar","PWA_LB_PROJETO","PWA_LB_TAREFA","PWA_ELEGIBILIDADE","PWA_ELEGIBILIDADE_RESPONSAVEIS_PACOTES","PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS","PWA_ELEGIBILIDADE_PREDECESSORAS_Concluidas","PWA_BACKLOG_TAREFAS","PWA_ELEGIBILIDADE_TAREFAS_BASE","PWA_ELEGIBILIDADE_TAREFAS_N0","PWA_ELEGIBILIDADE_TAREFAS_N0_aux_Panorama","PWA_BACKLOG_TAREFAS_N1","PWA_ELEGIBILIDADE_TAREFAS_N1","PWA_ELEGIBILIDADE_TAREFAS_N1_etapa_obra","PWA_OBRA","PWA_OBRA_TAREFAS","PWA_OBRA_TAREFAS_N1","Localizacao_Obras","De_Para_Geometria_PWA","Info_Extras_Obras","Info_Extras_Obras_Definitivo_aux","Info_Extras_Obras_Definitivo","Localizacao_Obras (2)","Licenças Ambientais - PROMORAR","Classificação Ambiental","PWA_ELEGIBILIDADE_TAREFAS","PWA_ELEGIBILIDADE_TAREFAS_PROJETOS","PWA_ELEGIBILIDADE_TAREFAS_PROJETOS_APROVAÇÃO","PWA_ELEGIBILIDADE_TAREFAS_PROJETOS baseCompleta","PWA_ELEGIBILIDADE_TAREFAS_PROJETOS_PROJ_","PWA_ELEGIBILIDADE_TAREFAS_CS_Plan_Replan_BASE","PWA_ELEGIBILIDADE_TAREFAS_CS_Real_BASE","PWA_ELEGIBILIDADE_TAREFAS_CS_Plan_Replan_Ação","PWA_ELEGIBILIDADE_TAREFAS_CS_Plan_Replan_Programa","PWA_ELEGIBILIDADE_TAREFAS_CS_Real_Ação","PWA_ELEGIBILIDADE_TAREFAS_CS_Real_Programa","Avanco_Real_Hoje_Ação","Info_Extras_Ações","Info_Extras_Ações_EL_OS","Parâmetro1","Transformar o Arquivo de Exemplo","PWA_Planejado_Financeiro_","PWA_Planejado_Financeiro_Totais","PWA_Planejado_Financeiro","PWA_Planejado_Financeiro_OBRAS_TAREFAS","Arquivo de Amostra","Transformar Arquivo","PWA_Planejado_Financeiro_OBRAS_TAREFAS_N1","PWA_Planejado_Financeiro_OBRAS","Status Obras","Gestao_de_licencas","Info_Coordenacoes_ProMorar","DataHoje","ExcelSerialToDate","Contratos","PWA_PROBLEMAS","FONTE_FLUXO_BID","Tabela_1","CONDICIONANTES_OBSOLETO","CONTROLE DE DATAS","ELEGIBILIDADE","LICITAÇÃO","NO_PARA_OS","RESPONSÁVEIS","RESUMO","base01","SESAN","FONTE_Tabela_CadastroComponente","FONTE_Tabela_CadastroSubcomponente","FONTE_Tabela_CadastroProduto","FONTE_Tabela_Explicacao_Status_Etapa","DB_PLUG","Parâmetro - Fonte PEP","Transformar o Arquivo de Exemplo - Fonte_PEP","Arquivo de Amostra - Fonte PEP","Transformar Arquivo - Fonte_PEP","PWA_FLUXO_BID","Tabela_CadastroComponente","Tabela_CadastroSubcomponente","Tabela_CadastroProduto","Tabela_Explicacao_Status_Etapa","Tabela_PANORAMA_PROMORAR","Atualização_BI","TabelaCadastroStatusAquisicoes","Fonte_MdR","MdR_Impactos","MdR_Resultados","MdR_Produtos_Fisico","MdR_Produtos_Fin","MdR_Produtos_Fin_Custo_Total","Tabela_Grupo Encostas - NO para OS","MdR_Produtos_Fisico_Cadastro","MdR_Produtos_Fin_Cadastro","Tabela_Grupo Encostas - NO para OS_N0","PWA_PROJETOS_ELEGIBILIDADE","Divisao_Texto_Em_Linhas","Dim_Etapa_2","SEPE_Planejamento_Entregaveis","LINHA_DO_TEMPO","Calendario_LINHA_DO_TEMPO","CadastroMes_Calendario_LINHA_DO_TEMPO","CadastroSemana_Calendario_LINHA_DO_TEMPO","Linha_do_tempo_2","Cadastro_Intervalo_Semana","Licenças Ambientais_Regra_Quantidade Licenças","Condicionantes","Grafico_Barras_Visao_Geral_Acoes","Cad_Status_Grafico_Visao_Geral_Acoes","Filtro_Etapa_Autal_Gantt","Cad_Filtro_Etapa_Atual_Gantt","PWA_ELEGIBILIDADE_TAREFAS_PROJETOS_GGP","PWA_ELEGIBILIDADE_TAREFAS_PROJETOS_ORGAO","Avanço_Calendário_Mês_Ordem","Fonte_Avanços","Avanço_Produtividade_Urbanização","Avanço_Evolução_Urbanização","AUX_MARCOS","Avanço_Evolução_Reassentamento","Avanço_Evolução_Total_Reassentamento","Avanço_Produtividade_Reassentamento"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table DateTableTemplate_479e41e0-f807-4ba8-ab84-e2126c50f18a
+ref table RDO_Condicao_Climatica
+ref table RDO_Relatorio_Anexos
+ref table RDO_Relatorio_Atividades
+ref table RDO_Relatorio_Equipamentos
+ref table RDO_Relatorio_Comentarios
+ref table RDO_Relatorio_Mao_de_Obra
+ref table RDO_Relatorio_Ocorrencias
+ref table RDO_Relatorios
+ref table Dados_Contratuais
+ref table LocalDateTable_8d2850f2-5284-49a8-b122-7dfcaf0c6b11
+ref table LocalDateTable_4165bd5c-2e51-4bf4-84d1-b9ccbc2b536c
+ref table LocalDateTable_22b0b426-60da-4524-8e88-aedcbae12afd
+ref table LocalDateTable_ed3826f9-1e7b-48e3-9a50-499cc169b01f
+ref table LocalDateTable_dbe4627f-1da2-473d-a910-d474b1ca38bc
+ref table LocalDateTable_ec56c76d-8800-4eff-9433-3f7758594023
+ref table LocalDateTable_f892e597-d486-4b94-b567-c97c506453cd
+ref table LocalDateTable_4d9abd85-f53b-4924-a6a3-9ec4b86a3f38
+ref table LocalDateTable_4843c2d2-59c4-449f-817b-81779546550b
+ref table LocalDateTable_c0967cd6-9223-46cc-be52-496295d378a1
+ref table LocalDateTable_ad198876-e063-4468-90a8-c8409d8c6d39
+ref table LocalDateTable_d82ad4cd-e568-4a7f-8725-54f72a5be4db
+ref table LocalDateTable_f34d75db-0853-44ed-8145-f7d71ef1c5c8
+ref table LocalDateTable_1300b077-f21b-4067-b66e-8978ecb9114a
+ref table BD_PAG
+ref table LocalDateTable_a42df409-468f-49e0-adc7-c98fe2888e0e
+ref table LocalDateTable_e8a4e901-e654-4726-80eb-ef53c5b326fa
+ref table BD_MI
+ref table LocalDateTable_e294b057-8350-48a0-aa8c-2631e204f4b3
+ref table BD_CFIN
+ref table BD_CFIN_MESES
+ref table BD_POBM
+ref table LocalDateTable_9badc493-9e4e-4fbd-9243-dfe9296c22af
+ref table LocalDateTable_a9fffd42-a8a9-4d5e-bed7-3c034d693732
+ref table BD_WBSBM
+ref table LocalDateTable_f148b7fb-9277-416b-b9eb-6e3eaf589b6e
+ref table ChecklistFacil_Anexos
+ref table ChecklistFacil_ChecklistsAplicados
+ref table LocalDateTable_33ca8be6-1f56-4c54-b01d-c494afeca9e6
+ref table LocalDateTable_15b679c1-c58c-4673-b2db-3c90913e5923
+ref table LocalDateTable_41c593c6-7d1d-434e-af64-cb3f7582a234
+ref table LocalDateTable_a5df15fe-8281-4c62-93e2-0424f7f8fa81
+ref table LocalDateTable_5fc9783e-725a-479d-8d7e-7ae6d57c5d6d
+ref table LocalDateTable_5f35aff7-5767-4b3a-b6c1-44cf6d874be8
+ref table ChecklistFacil_PlanosDeAcao
+ref table LocalDateTable_14eab374-5901-4960-879e-b934c1ffa944
+ref table LocalDateTable_424a7ed0-7d28-4ec1-a90e-58feaba3fd97
+ref table LocalDateTable_7f163b8e-1e7b-4a69-a30a-02145e894fd9
+ref table LocalDateTable_35d9b21f-24d0-4f69-8861-c556d3a00b75
+ref table LocalDateTable_748400fd-8c4e-4717-8b9f-3087f1d4a106
+ref table LocalDateTable_4d8599b5-38eb-4303-8ad3-d30a91f0371d
+ref table LocalDateTable_4af0ddb2-5eeb-4797-80c4-d0a4b57c6385
+ref table LocalDateTable_a5e37a74-12dd-43a8-9937-c101eac86451
+ref table ChecklistFacil_PlanosDeAcao_CamposPersonalizados
+ref table ChecklistFacil_Unidades
+ref table dimdate
+ref table LocalDateTable_763c1976-de8f-4ee3-b55b-8141e3ea1ca3
+ref table Medidas
+ref table LocalDateTable_c493fa19-81ff-4161-9792-f3880e7e184e
+ref table Vinculo_ChecklistFacil
+ref table PWA_ELEGIBILIDADE
+ref table LocalDateTable_f72f5caf-84ec-497e-be17-c16443a87fb3
+ref table LocalDateTable_13db448f-7741-4440-bd97-d84bf974f1dc
+ref table LocalDateTable_a31b396b-1305-42fe-8dd9-01e7280b1f2c
+ref table PWA_ELEGIBILIDADE_TAREFAS_BASE
+ref table LocalDateTable_114b5ff2-ae87-4097-9afc-a0fdce5583dd
+ref table LocalDateTable_6af435d3-6f87-4541-96ed-0e8d962d3009
+ref table LocalDateTable_f15f512a-b70d-4b30-818b-1e918a58ea48
+ref table LocalDateTable_6fd50520-37df-4c62-ba80-e2841b293feb
+ref table PWA_ELEGIBILIDADE_TAREFAS_N1
+ref table LocalDateTable_54c96408-306a-469c-8d20-75e93e0c1186
+ref table LocalDateTable_3f2a2894-58f2-48f0-83de-ddc6aae938af
+ref table LocalDateTable_f42b310c-84e0-40bc-80fd-f9b0a570c8f7
+ref table LocalDateTable_1d4124fb-a7ac-4593-b07d-ed26b3699af9
+ref table PWA_OBRA
+ref table LocalDateTable_f99b4c17-36f9-4ab7-8d71-cf95bcbc7296
+ref table LocalDateTable_9ada72ca-3483-4d83-9f87-91cb920f762e
+ref table LocalDateTable_4ad6f4ca-2141-4643-979b-4d0d637ebe3b
+ref table LocalDateTable_bd5ccd6f-e245-4117-93e0-d069de50d7fa
+ref table PWA_OBRA_TAREFAS
+ref table LocalDateTable_df42671f-d035-48b9-9a49-496ab7f07c1b
+ref table LocalDateTable_04c236b2-01de-4084-beb6-26b76b30a33e
+ref table LocalDateTable_2352fa8e-c036-4b1d-99f5-24a730d29f01
+ref table LocalDateTable_eba08bec-cfda-4ff4-bea5-b0b1d409592b
+ref table LocalDateTable_31bcbff8-c316-421e-bb11-39061557646c
+ref table LocalDateTable_f857242f-7590-41d0-a7ed-117e98c428de
+ref table PWA_OBRA_TAREFAS_N1
+ref table LocalDateTable_7a6854e6-a6e0-4e58-8adc-9405e100868f
+ref table LocalDateTable_ec1d664b-ef25-47ae-9742-54a19b37d222
+ref table LocalDateTable_edc52b0c-fc50-408c-be07-da45bbdd3893
+ref table LocalDateTable_ea3cb71d-3d4b-4475-b79b-bd819f678e0a
+ref table LocalDateTable_36caeb19-994f-4f88-acf8-ef6f034233c4
+ref table LocalDateTable_0aa62ab2-5c9f-474a-b064-c50665393118
+ref table Localizacao_Obras
+ref table PWA_Calendario_ProMorar
+ref table LocalDateTable_c103f4f8-c110-411a-bb0d-31196e5544bd
+ref table LocalDateTable_ec28f4bc-db2b-4c18-97db-a9f2db68e430
+ref table LocalDateTable_d4dc5590-6b47-4141-8a90-c82b81aaa9a1
+ref table LocalDateTable_3df47940-23b7-43cd-8432-a611656234aa
+ref table 'Licenças Ambientais - PROMORAR'
+ref table LocalDateTable_f3361f58-a56f-4683-aac2-b1149595beb0
+ref table LocalDateTable_13e62f0a-084f-4854-928d-8680518d21a9
+ref table LocalDateTable_bac72522-bfc5-497d-b9fa-0b839ac3a0f4
+ref table LocalDateTable_beb1dc0c-65c6-48ec-9e52-add281745f0a
+ref table LocalDateTable_b5d8498c-2ad1-4d57-be52-fc17cd3a711b
+ref table LocalDateTable_c72e68cc-91aa-4679-a14f-f04dfe856261
+ref table LocalDateTable_829d7806-135b-4d97-abba-304cc8afa7db
+ref table LocalDateTable_43f180cc-6d67-4a12-866f-d7efc460e628
+ref table PWA_ELEGIBILIDADE_TAREFAS
+ref table 'Tipo Checklist'
+ref table PWA_ELEGIBILIDADE_RESPONSAVEIS_PACOTES
+ref table 'Classificação Ambiental'
+ref table LocalDateTable_3a7a3ee3-e3ea-488a-b29d-1fa444216036
+ref table LocalDateTable_e0b1dbda-fe03-4827-ad90-3d2391c04e9f
+ref table LocalDateTable_1cfbce7d-3175-4879-9c51-f8d01c9d786b
+ref table LocalDateTable_c6b89d6a-fa3d-4a51-907e-c3bc6cb8eba8
+ref table LocalDateTable_2a69de7f-7c63-4be1-855d-aa1de7276e46
+ref table LocalDateTable_7018b2c8-06ae-449d-ae49-b053282ef735
+ref table LocalDateTable_b01c414a-63ef-4633-a1e7-97bc1748190f
+ref table LocalDateTable_4b1f69f0-67c9-4cb1-841d-87f3c9c54c50
+ref table LocalDateTable_113c96d0-3b5a-4893-b91b-7e654bf42fde
+ref table LocalDateTable_59c174fe-734e-4da3-8be0-e0950c98bce3
+ref table PWA_ELEGIBILIDADE_TAREFAS_CS_Plan_Replan_Ação
+ref table PWA_ELEGIBILIDADE_PREDECESSORAS_TAREFAS
+ref table RDO_Relatorio_Mao_de_Obra_Agrupado
+ref table LocalDateTable_66d23391-0b6f-4368-948f-3717aa97c6e0
+ref table LocalDateTable_11acad46-7cf4-4b05-93c5-22900c6e755e
+ref table LocalDateTable_d412708a-d2e3-4aab-91c3-d823d5e35cdc
+ref table LocalDateTable_9190c9f8-3bad-41f6-acea-a017570d5c6f
+ref table LocalDateTable_5f467cc0-ff30-4405-903c-e4ebdc7f12ec
+ref table LocalDateTable_7cfb5d72-3a2a-4747-8ec5-55b2ca513f3d
+ref table LocalDateTable_10d7c5c5-da94-4fee-9d4e-f44b6f5c008c
+ref table 'Status Obras'
+ref table LocalDateTable_34c03c4f-2705-416c-8b70-c819b9efe322
+ref table LocalDateTable_22ed70d2-f1fb-4acb-90e0-43ae60026362
+ref table 'DiasDigitados (termino em x dias)'
+ref table 'DiasDigitados (inicio em x dias)'
+ref table PWA_ELEGIBILIDADE_TAREFAS_CS_Plan_Replan_Programa
+ref table Calendario_Gantt
+ref table LocalDateTable_1778e124-de80-4d92-a2ca-c0707e37b3ab
+ref table Info_Coordenacoes_ProMorar
+ref table LocalDateTable_ca6d3d23-2047-448c-972b-e6b4f9c1326c
+ref table LocalDateTable_6c4b7b8c-6cc4-4ff5-8ee5-b9c8d11601a7
+ref table LocalDateTable_78089c27-bd84-4773-93ce-e2ebe5ac1cde
+ref table 'Panorama de Projetos'
+ref table PWA_ELEGIBILIDADE_TAREFAS_CS_Real_Ação
+ref table DataHoje
+ref table LocalDateTable_dd364073-5cd0-481b-9aa4-390a14b57e65
+ref table Avanco_Real_Hoje_Ação
+ref table PWA_ELEGIBILIDADE_TAREFAS_CS_Real_Programa
+ref table LocalDateTable_105e04cd-c353-4743-bd28-64cae25b0ae7
+ref table LocalDateTable_2bd6926c-ef2b-4551-b79d-c5cf2178cced
+ref table LocalDateTable_22c92a15-c958-4f0e-80e6-7c8c1c22cf9a
+ref table Contratos
+ref table Gestao_de_licencas
+ref table LocalDateTable_56f9b90b-9f3a-467b-b417-87e74460ea22
+ref table Panorama_Projetos_Data_Modificacao
+ref table LocalDateTable_90077333-df90-4a72-909f-02c7dbb1c50c
+ref table LocalDateTable_cbf343f2-51b0-4c33-a746-c9f04fdf260c
+ref table PWA_PROBLEMAS
+ref table LocalDateTable_da129161-d650-4c01-ac2e-5c7dbc692619
+ref table LocalDateTable_c13f582d-4e9c-47a4-8643-4d195bf4f94a
+ref table LocalDateTable_0ef71cf9-e909-4683-aebf-4b9a8a4df895
+ref table Tabela_1
+ref table CONDICIONANTES_OBSOLETO
+ref table 'CONTROLE DE DATAS'
+ref table ELEGIBILIDADE
+ref table LICITAÇÃO
+ref table NO_PARA_OS
+ref table RESPONSÁVEIS
+ref table RESUMO
+ref table LocalDateTable_50b5494d-a854-4e54-836f-e047fff4480c
+ref table LocalDateTable_e7649319-e662-4b74-8391-1baed659833a
+ref table LocalDateTable_3f375435-a3dd-401d-ba61-5341a9404514
+ref table LocalDateTable_bb816c27-6f68-4569-84ea-8f445c53251b
+ref table LocalDateTable_b345170d-62ab-4676-b9ac-a818291c3af6
+ref table LocalDateTable_e6fd06ff-e376-41bb-a5f7-63d7e2d0fb23
+ref table LocalDateTable_509aa44f-2ac6-43d3-8441-0d44a8c93c22
+ref table LocalDateTable_4dea4fca-f99e-4cd1-b1ff-ec0826d273a7
+ref table LocalDateTable_87ccd648-7797-42ec-8ba3-abec540de16b
+ref table LocalDateTable_423fe0f4-09c1-4113-8bd5-b7a3b7957bb9
+ref table LocalDateTable_9b34c92f-0f4c-4669-8e92-ce8c2fda69ed
+ref table LocalDateTable_ebde0092-1ea2-4610-bd05-708b9aaa5e0b
+ref table LocalDateTable_f19b124a-c1b0-4ad9-9cae-f530fbb05084
+ref table LocalDateTable_7ede494d-39ac-437c-b4c5-580133d5887a
+ref table LocalDateTable_04881e33-90e9-4165-b8fd-68036a3b9220
+ref table LocalDateTable_7817c8e6-87dc-4d3a-bf5e-bf9e047b1827
+ref table LocalDateTable_356981da-959e-45d2-843e-b6b46b7494b6
+ref table LocalDateTable_2ff67ed9-57bb-4a28-8ef7-4df2e5dbbd55
+ref table LocalDateTable_267dc200-7b7a-4cee-8f2e-5860a76ca00f
+ref table LocalDateTable_b27d1022-fa14-4c33-b262-b986ad15e920
+ref table LocalDateTable_56bc350f-5410-481c-9e8b-fe73be037053
+ref table LocalDateTable_113d67d6-2666-481e-bf52-012bd60db40d
+ref table LocalDateTable_4fc3a9c7-d038-4b97-81e5-f1435371b4aa
+ref table ContagemStatusArquivoAnexos
+ref table Etapas
+ref table 'Etapas Atualizadas'
+ref table Filtro_Tipo_Evento
+ref table 'Navegador Mes'
+ref table Seletor_Mes_Ordenado
+ref table StatusAnexoArquivo
+ref table StatusAnexoElaboracao
+ref table StatusCondicionantes
+ref table base01
+ref table LocalDateTable_5aaab685-8252-4e3a-88ea-abb41dd5b72b
+ref table LocalDateTable_2c79dcdd-d3f1-4654-9de5-d7ce3d81cbc2
+ref table LocalDateTable_1d405851-a302-417f-9014-fd5afc1407a2
+ref table LocalDateTable_e77310fb-6f19-4a08-b204-ea524794dd64
+ref table LocalDateTable_68df13b9-9742-4e00-9fd0-75ad13c81a5e
+ref table LocalDateTable_9940d882-9c27-4acf-afb8-cacf29903c55
+ref table LocalDateTable_ff4bfb7a-b523-40d7-8ce9-52341718cd4d
+ref table LocalDateTable_14319b29-f89a-44e4-8b3d-4469b63415a8
+ref table LocalDateTable_b0d3433a-996b-4e2a-a801-67cb95f23d6d
+ref table LocalDateTable_e6d124e7-052b-4c0a-a3af-2e81addd4d06
+ref table FimOS
+ref table LocalDateTable_2341ae78-7dee-4d4a-aee8-47b253fb793e
+ref table StatusLicitacao
+ref table SESAN
+ref table LocalDateTable_7a9c310d-d2dd-444c-a843-4fc318d7ee92
+ref table LocalDateTable_5cce21a5-faa5-411d-92ff-844eb08e831e
+ref table LocalDateTable_92972d72-09a7-40b2-a979-493c54d4eca2
+ref table LocalDateTable_98de1486-fab3-4d53-86ac-796f0325b486
+ref table LocalDateTable_219e7c10-8e45-497c-ab0e-381d335943f1
+ref table LocalDateTable_e1b9cab9-80aa-4823-9886-ad19489a9b22
+ref table LocalDateTable_f4ec5b93-8fa6-4b09-b1b6-6c51d2d1d6e0
+ref table LocalDateTable_e78de6da-7ad8-41ed-a055-073fd728a6c5
+ref table LocalDateTable_41958d48-e81f-408d-a12c-5dd256277eae
+ref table LocalDateTable_179b5611-d474-4710-8e97-b6ae9fca2977
+ref table LocalDateTable_97c71bb8-0dbf-40cf-9da5-17a9f549b627
+ref table DB_PLUG
+ref table LocalDateTable_2ea6a0cc-c470-41be-99bd-4bcf0c7dc121
+ref table LocalDateTable_19a05db2-a426-48c9-8c2d-c40f30514666
+ref table LocalDateTable_2bd4782c-2841-4cab-aff5-ff7a74d4cd8e
+ref table LocalDateTable_305fa234-e34d-4bff-87c1-29aa7ef2ffe5
+ref table LocalDateTable_3723eadc-2544-45f7-8fd6-f01d2556d219
+ref table LocalDateTable_6cb397ca-a875-4c66-a9db-298144ab3a64
+ref table PWA_FLUXO_BID
+ref table LocalDateTable_af99dedc-b6aa-4ff4-9c52-caf2abb72940
+ref table LocalDateTable_553e8ba6-a31f-4238-8d79-46b2e7f23282
+ref table LocalDateTable_2b2342b3-7593-4310-9087-7d4dfdaf1f95
+ref table LocalDateTable_00e4c34b-03e7-4ff1-9c5b-1afa69a596f2
+ref table LocalDateTable_e1c8aca5-e9c4-4b6e-b9bf-7c8ff6902181
+ref table LocalDateTable_dfe46273-6c7b-4c01-9b1a-ea2566089c08
+ref table LocalDateTable_a8e52c2a-e64c-403a-8f2d-8a2f671a9cd1
+ref table LocalDateTable_4c13afb2-c15a-49ec-afe8-2fa2a45274e3
+ref table LocalDateTable_c58100e1-0d09-4111-8593-57e79253d598
+ref table LocalDateTable_c94f832d-36a9-4d2b-8247-563cd56dacbd
+ref table LocalDateTable_035d8faa-a130-456f-8eff-890838b5169d
+ref table LocalDateTable_e001e648-5e2c-439d-8177-134b6316341f
+ref table Info_Extras_Ações_EL_OS
+ref table LocalDateTable_1dfdd78d-f883-44f5-b183-9d3d807568ed
+ref table LocalDateTable_47f54e65-4263-4bed-b323-cf2b23a0313d
+ref table LocalDateTable_5f436985-d7bf-47e1-a596-1db52929a6ec
+ref table LocalDateTable_ad286bac-1ff2-4bce-93d9-043ccf94bb40
+ref table LocalDateTable_0f859ef2-6da2-47e5-95c2-e12c458ddfc0
+ref table LocalDateTable_7aa2ced6-720c-469c-964f-a345b712ab8b
+ref table LocalDateTable_acd0535c-7f3e-4aa9-b13e-8d9e91d72897
+ref table PWA_ELEGIBILIDADE_TAREFAS_N0
+ref table LocalDateTable_b51ff7d4-72d1-4e40-b8b1-ed536404e705
+ref table LocalDateTable_d4bcdfa9-9b13-4ad0-81c8-df28a8c53500
+ref table LocalDateTable_ca198567-c7e5-41db-8c72-cc78adcbfa52
+ref table LocalDateTable_aacb7148-b13b-464d-9b91-3ff794393cde
+ref table LocalDateTable_5e05756a-18b2-4f09-a5b3-df790b182742
+ref table LocalDateTable_f150eb51-97e0-419e-8743-b3cfeabb7a56
+ref table Tabela_CadastroComponente
+ref table Tabela_CadastroSubcomponente
+ref table Tabela_CadastroProduto
+ref table Atualização_BI
+ref table LocalDateTable_cd3dd904-e724-4e4d-93eb-e3fbf5795ab9
+ref table TabelaCadastroStatusAquisicoes
+ref table Tabela_Explicacao_Status_Etapa
+ref table Tabela_PANORAMA_PROMORAR
+ref table LocalDateTable_fe8a6141-dab7-49ce-9fec-3743b09b86d2
+ref table LocalDateTable_16471a18-ef15-4618-a95a-375406c6a3a2
+ref table LocalDateTable_75b8247d-3200-4cc8-a293-50c4fdaea7f8
+ref table LocalDateTable_f51f444d-06fa-4761-b1ca-afadb1c9f08b
+ref table LocalDateTable_fbf1f339-9c17-40bd-92e6-ee8a7647d622
+ref table LocalDateTable_cb7a8e91-e3b0-43be-8d8d-75cae8eecc26
+ref table Fonte_MdR
+ref table MdR_Produtos_Fisico
+ref table MdR_Produtos_Fin
+ref table MdR_Resultados
+ref table MdR_Impactos
+ref table MdR_Produtos_Fin_Custo_Total
+ref table 'Tabela_Grupo Encostas - NO para OS'
+ref table MdR_Produtos_Fisico_Cadastro
+ref table MdR_Produtos_Fin_Cadastro
+ref table LocalDateTable_7cec296c-7b7c-4cde-9d65-eb4daa0eeb50
+ref table LocalDateTable_35e5a7e4-6a2e-4108-a918-0058a4d849a7
+ref table 'Tabela_Grupo Encostas - NO para OS_N0'
+ref table PWA_ELEGIBILIDADE_Tipo_Proj_3
+ref table Dim_Etapa_2
+ref table LocalDateTable_b109bf39-33d1-41f9-b2c7-0c49fbe5fd5e
+ref table LocalDateTable_5993b874-bf19-4864-96dd-95de45799265
+ref table Calendário
+ref table LocalDateTable_4b3fbf9d-2e52-4765-89ff-04f62a6ecf92
+ref table LINHA_DO_TEMPO
+ref table LocalDateTable_5e538c7f-9d97-4d91-a05f-6b7658d09159
+ref table LocalDateTable_1294cf98-61d0-4b45-b3ee-4e980b8b43cc
+ref table LocalDateTable_821ab51e-7f80-4772-a900-e11f5c8b47c5
+ref table Calendario_LINHA_DO_TEMPO
+ref table LocalDateTable_3864eb4c-1e6d-4d0f-ad56-017b66225152
+ref table CadastroMes_Calendario_LINHA_DO_TEMPO
+ref table CadastroSemana_Calendario_LINHA_DO_TEMPO
+ref table SEPE_Planejamento_Entregaveis
+ref table LocalDateTable_9624d478-a58f-47b5-8cce-c67fe5dd0481
+ref table LocalDateTable_50ce4ba4-1a69-482b-92ec-c05db7f16911
+ref table LocalDateTable_35fef276-42c0-4936-854f-83faa03c7650
+ref table LocalDateTable_3591f76a-5613-4840-b0ac-466a43651c4f
+ref table LocalDateTable_381c7f87-eb6f-4a03-9654-2e6bc8d98e6f
+ref table LocalDateTable_d93e2a99-6691-45b7-8684-a441226184ff
+ref table Linha_do_tempo_2
+ref table LocalDateTable_b102140a-c701-4089-8b8b-6f8b369a1d61
+ref table LocalDateTable_2294244a-c114-4bb9-9ea0-1edacafe6a36
+ref table LocalDateTable_414b6a87-e058-444e-8c12-b76474f4fe7b
+ref table LocalDateTable_15f448ce-04a9-47e6-9167-f5a2ee09ea1f
+ref table LocalDateTable_d5b740b2-e50f-44d8-ba72-acea596339d1
+ref table Cadastro_Intervalo_Semana
+ref table PWA_ELEGIBILIDADE_PREDECESSORAS_Concluidas
+ref table LocalDateTable_f75b4dbb-0786-45d2-b38e-223c2943a3e0
+ref table LocalDateTable_fb747ff9-a2c1-4d63-b5f8-7b5b07c87573
+ref table LocalDateTable_0471375d-9700-4e51-b997-1de35dedf52f
+ref table PWA_FLUXO_BID_ANEXOS
+ref table LocalDateTable_efe77642-992e-44fa-9f1e-aa98ee4e1bc3
+ref table ADD_VINCULO
+ref table RDO_Obras
+ref table LocalDateTable_6bfe216a-9fc4-4289-9ec4-7bfcffc93681
+ref table LocalDateTable_1b3f7552-5be4-43cc-ad3b-fed067bd005c
+ref table 'Licenças Ambientais_Regra_Quantidade Licenças'
+ref table Condicionantes
+ref table PWA_ELEGIBILIDADE_TAREFAS_PROJETOS
+ref table LocalDateTable_3a0402aa-2131-4370-be96-4cf47e90abfb
+ref table LocalDateTable_25fb5bb9-a424-4324-b5e9-17b12642ac92
+ref table LocalDateTable_e77abe5a-f8b0-423d-8af4-aa83735d2c28
+ref table LocalDateTable_657eba6b-4056-41a3-90b4-bd75809375eb
+ref table Grafico_Barras_Visao_Geral_Acoes
+ref table LocalDateTable_c1e03e39-f60a-4702-b76c-f6ba85d35032
+ref table Cad_Status_Grafico_Visao_Geral_Acoes
+ref table Filtro_Etapa_Autal_Gantt
+ref table Cad_Filtro_Etapa_Atual_Gantt
+ref table PWA_ELEGIBILIDADE_TAREFAS_PROJETOS_APROVAÇÃO
+ref table LocalDateTable_ffea497f-d40a-4b4f-b9ec-f99bd67f6ae7
+ref table LocalDateTable_4033c16f-a9fe-4b6a-803e-4b242fa64380
+ref table LocalDateTable_8ceb4936-70d7-4f36-840f-1f63659a0e66
+ref table LocalDateTable_2e830ef8-d85b-411c-8e5a-c5d625e10a23
+ref table 'PWA_ELEGIBILIDADE_TAREFAS_PROJETOS baseCompleta'
+ref table LocalDateTable_f267564d-e8a7-4bce-add9-6a731aa03001
+ref table LocalDateTable_68473b8b-bd85-48c0-a2c3-8db5e20f6b09
+ref table LocalDateTable_9e53c9d4-4299-4ddc-bb28-a346d4e32222
+ref table LocalDateTable_7d560d79-87df-4a52-acb8-65e216ce9dbe
+ref table PWA_ELEGIBILIDADE_TAREFAS_PROJETOS_PROJ_
+ref table LocalDateTable_78728a98-09f6-412f-b71d-be38b96956be
+ref table LocalDateTable_4bdb4fd0-2ee6-462b-a28d-1e6a7805130f
+ref table LocalDateTable_de5770b0-ea68-4c6a-885a-4b15f4a19177
+ref table LocalDateTable_fc3f29fc-9e6c-4133-acc1-1d49b8f12641
+ref table PWA_ELEGIBILIDADE_TAREFAS_PROJETOS_GGP
+ref table LocalDateTable_11874ced-b3d1-4015-8ed4-b389d51d086f
+ref table LocalDateTable_ca381e8b-7f6e-4d73-855e-2e30b3f3557b
+ref table LocalDateTable_6bb218f3-d4e9-495f-9768-f1b1d4537ed5
+ref table LocalDateTable_a6ad33fc-6f05-49f0-bfc3-ca7f4d029336
+ref table PWA_ELEGIBILIDADE_TAREFAS_PROJETOS_ORGAO
+ref table LocalDateTable_41f616b0-51fb-4d96-bb71-e4416def86cf
+ref table LocalDateTable_92926d43-e042-4cf7-b1d9-3e8b7aa0f001
+ref table LocalDateTable_9d9bef01-1704-4a00-ae10-65157dc7cb5b
+ref table LocalDateTable_b4269180-2bea-4f6f-a5f8-807037c8ae1d
+ref table Avanço_Calendário_Mês_Ordem
+ref table Avanço_Produtividade_Urbanização
+ref table Avanço_Evolução_Urbanização
+ref table LocalDateTable_4b3c33ef-10fa-4877-8862-dab37a13544e
+ref table LocalDateTable_dfd0415f-15b9-4093-8cab-c0b73de165f5
+ref table Avanço_Evolução_Reassentamento
+ref table Avanço_Evolução_Total_Reassentamento
+ref table Avanço_Produtividade_Reassentamento
+
+ref cultureInfo pt-BR
+

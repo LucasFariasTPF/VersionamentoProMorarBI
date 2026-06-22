@@ -1,0 +1,117 @@
+table BD_CFIN
+	lineageTag: 161c57ba-46e1-4af0-a1e4-5da851f9311d
+
+	column Id_Contrato
+		dataType: int64
+		formatString: 0
+		lineageTag: c2de2bda-9b36-462e-b92f-e50b59333262
+		summarizeBy: sum
+		sourceColumn: Id_Contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumContrato
+		dataType: string
+		lineageTag: d660c760-80a7-4924-a061-8434cb61ef4c
+		summarizeBy: none
+		sourceColumn: NumContrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column Versao
+		dataType: int64
+		formatString: 0
+		lineageTag: 01253ca7-fc9e-4000-ba27-a3fa8dffb1f6
+		summarizeBy: sum
+		sourceColumn: Versao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: 6ea23eeb-b21d-4467-a721-ea2131aa9e15
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descricao_PO
+		dataType: string
+		lineageTag: 6976c866-dae2-4008-9370-9ec042e0e384
+		summarizeBy: none
+		sourceColumn: Descricao_PO
+
+		annotation SummarizationSetBy = Automatic
+
+	column Und
+		dataType: string
+		lineageTag: 2eaa656d-8242-438d-b94b-054e02b12072
+		summarizeBy: none
+		sourceColumn: Und
+
+		annotation SummarizationSetBy = Automatic
+
+	column QtdPrevista_PO
+		dataType: double
+		lineageTag: 7a91c429-6748-46a4-adbc-894754386e6a
+		summarizeBy: sum
+		sourceColumn: QtdPrevista_PO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PrecoUnitario_PO
+		dataType: double
+		lineageTag: add1bc20-3808-4a40-9be4-771356bcdd6e
+		summarizeBy: sum
+		sourceColumn: PrecoUnitario_PO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PrecoTotalPrevisto_PO
+		dataType: double
+		lineageTag: 030736f9-49d4-4f2c-aa28-e92d56cea1de
+		summarizeBy: sum
+		sourceColumn: PrecoTotalPrevisto_PO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Prev_Atual
+		dataType: double
+		lineageTag: edcf2551-9d3f-4373-b89b-46821187c4e5
+		summarizeBy: sum
+		sourceColumn: Prev_Atual
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Real_Atual
+		dataType: double
+		lineageTag: a45c1503-4efa-42c4-ab2d-79a780a99dde
+		summarizeBy: sum
+		sourceColumn: Real_Atual
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition BD_CFIN = m
+		mode: import
+		queryGroup: BD_
+		source =
+				let
+				    Fonte = DB_PLUG,
+				    dbo_BD_CFIN = Fonte{[Schema="dbo",Item="BD_CFIN"]}[Data]
+				in
+				    dbo_BD_CFIN
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

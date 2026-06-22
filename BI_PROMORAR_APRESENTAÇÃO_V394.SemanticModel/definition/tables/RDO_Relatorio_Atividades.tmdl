@@ -1,0 +1,147 @@
+table RDO_Relatorio_Atividades
+	lineageTag: 3db1af7e-e3fe-4b36-b990-8e6f1edb93a2
+
+	column ID_da_Obra
+		dataType: string
+		lineageTag: 32316ec9-4b9c-408c-996c-0ad6c5653ba3
+		summarizeBy: none
+		sourceColumn: ID_da_Obra
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Relatorio
+		dataType: string
+		lineageTag: 02949dde-d891-4930-9a1a-20b683614a58
+		summarizeBy: none
+		sourceColumn: ID_Relatorio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Num_Relatorio
+		dataType: string
+		lineageTag: 996fed6b-9a88-433f-8772-8df74358706e
+		summarizeBy: none
+		sourceColumn: Num_Relatorio
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Atividade
+		dataType: string
+		lineageTag: 9e8802db-952b-42e6-adbf-e5965882af75
+		summarizeBy: none
+		sourceColumn: ID_Atividade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Relatorio
+		dataType: string
+		lineageTag: 33e5d31d-784c-4ce2-a31f-a7033f158227
+		summarizeBy: none
+		sourceColumn: Data_Relatorio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Atividades
+		dataType: string
+		lineageTag: 93ff7ce4-f74d-4596-8447-40fb969c6e5a
+		summarizeBy: none
+		sourceColumn: Atividades
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_Atividade
+		dataType: string
+		lineageTag: 6ca2ceb4-1213-40cc-80e5-961f4d711b29
+		summarizeBy: none
+		sourceColumn: Status_Atividade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Etapas
+		dataType: string
+		lineageTag: 51840eea-6582-4ef7-a1ec-fcc3904b21d0
+		summarizeBy: none
+		sourceColumn: Etapas
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unidades
+		dataType: string
+		lineageTag: 2c518a71-e48f-4739-b067-2a3d6195e006
+		summarizeBy: none
+		sourceColumn: Unidades
+
+		annotation SummarizationSetBy = Automatic
+
+	column QtdPrevista
+		dataType: string
+		lineageTag: 7db0f3b7-3265-4934-8772-315290dbf1b2
+		summarizeBy: none
+		sourceColumn: QtdPrevista
+
+		annotation SummarizationSetBy = Automatic
+
+	column QtdRealizada
+		dataType: string
+		lineageTag: e977490a-a4b4-400f-a347-18d64e405763
+		summarizeBy: none
+		sourceColumn: QtdRealizada
+
+		annotation SummarizationSetBy = Automatic
+
+	column Porcentagem
+		dataType: double
+		lineageTag: d6a63636-9dbf-4cfd-955e-43b09a508cb1
+		summarizeBy: sum
+		sourceColumn: Porcentagem
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HorarioInicio
+		dataType: string
+		lineageTag: 2f919264-da15-4833-83dd-7e8ee02a36ab
+		summarizeBy: none
+		sourceColumn: HorarioInicio
+
+		annotation SummarizationSetBy = Automatic
+
+	column HorarioFim
+		dataType: string
+		lineageTag: c0eab1e0-8776-4aa1-ae5e-68788977091c
+		summarizeBy: none
+		sourceColumn: HorarioFim
+
+		annotation SummarizationSetBy = Automatic
+
+	column Observacao
+		dataType: string
+		lineageTag: 0cf9090b-c282-4889-b5e9-201c0e72f05b
+		summarizeBy: none
+		sourceColumn: Observacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item_Atividade
+		dataType: string
+		lineageTag: f68322d2-4097-4bf4-a58e-4bd1a83c6580
+		summarizeBy: none
+		sourceColumn: Item_Atividade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RDO_Relatorio_Atividades = m
+		mode: import
+		queryGroup: 'RDO''s'
+		source =
+				let
+				    Fonte = DB_PLUG,
+				    dbo_RDO_Relatorio_Atividades = Fonte{[Schema="dbo",Item="RDO_Relatorio_Atividades"]}[Data]
+				in
+				    dbo_RDO_Relatorio_Atividades
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

@@ -1,0 +1,35 @@
+table Avanço_Calendário_Mês_Ordem
+	lineageTag: 8bbd06cf-a67f-4a44-be0d-3f294bf9ab43
+
+	column Ordem
+		dataType: string
+		lineageTag: 00bae702-0fd7-4478-899a-545644ae52f1
+		summarizeBy: none
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: string
+		lineageTag: 5e35bfb1-7e1c-4a60-adb2-65b6f40a549e
+		summarizeBy: none
+		sourceColumn: Mês
+		sortByColumn: Ordem
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Avanço_Calendário_Mês_Ordem = m
+		mode: import
+		queryGroup: 'Avanço Físico das Obras'
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUfJKzEvNLMpXitWJVjIC8t1Sy1KL4CLGQBHfxKLDyyFcEyDXMakoMwfMMwVLZkKkzEBmleZlQHjmYF4OlGcB0paeX1wC4VoCucGpJam5SVBbDA2AIv6lJaVwAZDL/PLLkJSA3OaSWgUViQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Ordem = _t, Mês = _t])
+				in
+				    Fonte
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

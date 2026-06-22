@@ -1,0 +1,37 @@
+table 'Tabela_Grupo Encostas - NO para OS_N0'
+	lineageTag: 8914fe8f-d082-4d32-a3eb-f8718a24bc35
+
+	column Id
+		dataType: int64
+		formatString: 0
+		lineageTag: a2cff5b2-fac8-41c5-b814-cd00b897765a
+		summarizeBy: none
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grupo Encostas - NO para OS_N0'
+		dataType: string
+		lineageTag: 60f1d31b-930e-427e-bfee-d36ce3627b3c
+		summarizeBy: none
+		sourceColumn: Grupo Encostas - NO para OS_N0
+		sortByColumn: Id
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Tabela_Grupo Encostas - NO para OS_N0' = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("bc67DsIwDAXQX7Eyw0B5rrwGFhqoxFJ1cFurihQlVZIy8DsMSF3ZGMmPkUawsdm+R9bNczZlI8YlKg01ATfatlT5h79rVoxyloR0L7HUBuMRarSQaVVjQ8pGMglke+Jxng3PSNW+V5UIcnPYxft8MFrZTjoE7l+lFBXGZBGSM0l0/mlE7PDfLYNbd04bcfs1Ici61pC1w3ahhhzKaFeDbY2+fmVoAWNI3j0cU2jRIKQZK4oP", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Id = _t, #"Grupo Encostas - NO para OS_N0" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Id", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

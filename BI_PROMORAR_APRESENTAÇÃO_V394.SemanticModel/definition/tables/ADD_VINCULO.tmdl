@@ -1,0 +1,51 @@
+table ADD_VINCULO
+	lineageTag: e6d6e9cd-00f4-43f2-a3f0-d4d74924845e
+
+	column Id
+		dataType: int64
+		formatString: 0
+		lineageTag: 63c3a58f-f650-4404-9e24-2fc36fda6a25
+		summarizeBy: count
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Id_Contrato
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d8d9ff2-dccc-45a7-8a04-74629a8c6302
+		summarizeBy: sum
+		sourceColumn: Id_Contrato
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_Unidade
+		dataType: string
+		lineageTag: b257331f-64d9-486f-a287-baa26c4a97b3
+		summarizeBy: none
+		sourceColumn: Nome_Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Id_Unidade
+		dataType: string
+		lineageTag: 471397b0-c1cc-4dfc-8e2e-176d5b63267d
+		summarizeBy: none
+		sourceColumn: Id_Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ADD_VINCULO = m
+		mode: import
+		queryGroup: CHECKLIST
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMjQwMFDSAVLGQDIotTi1qCyx5PDmosz8YgXP3KTMosyk1MyiRAVdBdeSxIJEBQMjoDpTExNTYxMLpdhYAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Id = _t, Id_Contrato = _t, Nome_Unidade = _t, Id_Unidade = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Id", Int64.Type}, {"Id_Contrato", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

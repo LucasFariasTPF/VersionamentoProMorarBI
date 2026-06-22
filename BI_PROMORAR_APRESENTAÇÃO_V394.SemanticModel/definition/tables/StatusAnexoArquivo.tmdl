@@ -1,0 +1,46 @@
+table StatusAnexoArquivo
+	lineageTag: 98e38804-8fca-4139-a161-73261c9e64d7
+
+	column Status
+		lineageTag: 12d491ca-b6fa-4602-81f8-6f8dbe26ea37
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Status]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cor
+		lineageTag: 4bb0f2e5-a5ba-4eb6-8beb-4307cbf4bdb3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Cor]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Icone
+		lineageTag: b1201c57-b97f-404f-83a5-c781e135af68
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Icone]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition StatusAnexoArquivo = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE (
+				    "Status", STRING,
+				    "Cor", STRING,
+				    "Icone", STRING,
+				    {
+				        { "INSERIDO", "#28A745", "📁" },
+				        { "EM FALTA", "#DC3545", "❌" },
+				        { "NÃO SE APLICA", "#999999", " " }
+				    }
+				)
+				
+				```
+
+	annotation PBI_Id = ec07e3b26a3e4e508441c7cf2a78a3d3
+

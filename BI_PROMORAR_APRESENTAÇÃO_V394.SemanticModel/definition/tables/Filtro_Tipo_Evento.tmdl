@@ -1,0 +1,37 @@
+table Filtro_Tipo_Evento
+	lineageTag: be201194-8600-47fa-93e8-2fbb7286ef86
+
+	column TipoEvento
+		lineageTag: b2427086-6477-4541-9d3c-d92b88425f2f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [TipoEvento]
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeExibicao
+		lineageTag: 6a57b30a-2681-4465-8a05-9d2afbcff560
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [NomeExibicao]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Filtro_Tipo_Evento = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "TipoEvento", STRING,
+				    "NomeExibicao", STRING,
+				    {
+				        {"TODOS", "Todos os Tipos"},
+				        {"CS", "Cadastro Socioeconômico"},
+				        {"PER", "PER"},
+				        {"PGAS", "PGAS & AIAs"},
+				        {"CP", "Consulta Pública"}
+				    }
+				)
+
+	annotation PBI_Id = 0752fe1a5c1944809479e504144fa011
+

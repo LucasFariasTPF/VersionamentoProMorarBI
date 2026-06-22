@@ -1,0 +1,532 @@
+table PWA_ELEGIBILIDADE_TAREFAS_BASE
+	lineageTag: 2b14922d-0a80-4068-9ec2-6669490876fa
+
+	measure 'Data - Publicação do edital' = ```
+			
+			
+			VAR ProjetoSelecionado =
+			    SELECTEDVALUE(PWA_ELEGIBILIDADE[IddeProjeto])
+			
+			VAR Data_de_Termino = 
+			    CALCULATE(
+			        MAX(PWA_ELEGIBILIDADE_TAREFAS_BASE[DatadeTérminodaTarefa]),
+			        PWA_ELEGIBILIDADE_TAREFAS_BASE[IddeProjeto] = ProjetoSelecionado,
+			        PWA_ELEGIBILIDADE_TAREFAS_BASE[NomedaTarefa] = "Publicação do edital"
+			    )
+			
+			RETURN
+			    IF(Data_de_Termino = BLANK(), "Data de publicação do edital: -- / -- / ----", "Data de publicação do edital: " & FORMAT(Data_de_Termino, "dd/MM/yyyy"))
+			    --Data_de_Termino
+			```
+		lineageTag: 3abbee45-9e31-490f-954b-ad3b9c3773bc
+
+	measure 'Data de Atualização Elegibilidade Visão Geral - Cartão' = ```
+			
+			
+			VAR ProjetoSelecionado =
+			    SELECTEDVALUE(PWA_ELEGIBILIDADE[IddeProjeto])
+			
+			VAR Data_de_Atualizacao = 
+			    CALCULATE(
+			        MAX(PWA_ELEGIBILIDADE[ÚltimaDataDePublicaçãoDoProjeto]),
+			        PWA_ELEGIBILIDADE[IddeProjeto] = ProjetoSelecionado
+			    )
+			
+			RETURN
+			    IF(Data_de_Atualizacao = BLANK(), "Data da atualização da ação: -- / -- / ----", "Data da atualização da ação: " & FORMAT(Data_de_Atualizacao, "dd/MM/yyyy"))
+			```
+		lineageTag: 3e86f4ef-1295-48b3-a954-9372b274a452
+
+	measure 'Data de Atualização Obra Financeiro - Cartão' = ```
+			
+			
+			VAR ProjetoSelecionado =
+			    SELECTEDVALUE(PWA_OBRA[IddeProjeto])
+			
+			VAR Data_de_Atualizacao = 
+			    CALCULATE(
+			        MAX(PWA_OBRA[ÚltimaDataDePublicaçãoDoProjeto]),
+			        PWA_OBRA[IddeProjeto] = ProjetoSelecionado
+			    )
+			
+			RETURN
+			    IF(OR(Data_de_Atualizacao = BLANK(),PWA_OBRA[%Realizado]=0), "Data da atualização do BM: -- / -- / ----", "Data da atualização do BM: " & FORMAT(Data_de_Atualizacao, "dd/MM/yyyy"))
+			```
+		lineageTag: 76e5645a-1090-44f6-8361-bb7927ecc484
+
+	column IddeProjeto
+		dataType: string
+		lineageTag: 45638caf-0fe7-4bdc-91f2-816f46684063
+		summarizeBy: none
+		sourceColumn: IddeProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedoProjeto
+		dataType: string
+		lineageTag: 4bd4b7cb-9bf3-4f22-b3b7-0798207c8339
+		summarizeBy: none
+		sourceColumn: NomedoProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column IddeTarefa
+		dataType: string
+		lineageTag: cdd4e183-02dd-41b6-975f-976ab792b4f7
+		summarizeBy: none
+		sourceColumn: IddeTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedaTarefa
+		dataType: string
+		lineageTag: ad758d9a-48cc-4cb7-a1e0-4a210edfa6c5
+		summarizeBy: none
+		sourceColumn: NomedaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column IddeTarefaPai
+		dataType: string
+		lineageTag: 77e6a001-b50b-4538-a1d4-2f70b5e78de6
+		summarizeBy: none
+		sourceColumn: IddeTarefaPai
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedeTarefaPai
+		dataType: string
+		lineageTag: f037bcba-7b19-4892-a55e-fc8dc5203f68
+		summarizeBy: none
+		sourceColumn: NomedeTarefaPai
+
+		annotation SummarizationSetBy = Automatic
+
+	column NúmerodeLinhadeBase
+		dataType: int64
+		formatString: 0
+		lineageTag: 6765e1cb-b56b-4d12-9f40-45179ce1b4ef
+		summarizeBy: sum
+		sourceColumn: NúmerodeLinhadeBase
+
+		annotation SummarizationSetBy = Automatic
+
+	column DuraçãodeLinhadeBasedeTarefa
+		dataType: double
+		lineageTag: 0dfb7aa7-4ef7-449a-9c51-6e33dcc87613
+		summarizeBy: sum
+		sourceColumn: DuraçãodeLinhadeBasedeTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DatadeIníciodeLinhadeBasedeTarefa
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 16b1b2c3-aec4-4fb6-995a-ab89fe3522d1
+		summarizeBy: none
+		sourceColumn: DatadeIníciodeLinhadeBasedeTarefa
+
+		variation Variation
+			isDefault
+			relationship: d72bd9cb-c6fc-47ce-8928-51a8cd0e9157
+			defaultHierarchy: LocalDateTable_114b5ff2-ae87-4097-9afc-a0fdce5583dd.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DatadeTérminodeLinhadeBasedeTarefa
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: eada74c7-0c43-47fa-83fa-ba9acd554315
+		summarizeBy: none
+		sourceColumn: DatadeTérminodeLinhadeBasedeTarefa
+
+		variation Variation
+			isDefault
+			relationship: 410b444c-b354-4b39-9f64-3d4f73ad01cc
+			defaultHierarchy: LocalDateTable_6af435d3-6f87-4541-96ed-0e8d962d3009.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DuraçãodaTarefa
+		dataType: double
+		lineageTag: 0bd746f4-aec8-4566-bae6-1cef2bf3ea65
+		summarizeBy: sum
+		sourceColumn: DuraçãodaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DatadeIníciodaTarefa
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c2d4dc58-1835-4c53-a0ff-52553bc38887
+		summarizeBy: none
+		sourceColumn: DatadeIníciodaTarefa
+
+		variation Variation
+			isDefault
+			relationship: c686064c-960c-4f21-bc04-1c844c3a30f0
+			defaultHierarchy: LocalDateTable_f15f512a-b70d-4b30-818b-1e918a58ea48.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DatadeTérminodaTarefa
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 920b9956-bcbd-4cd7-9e9a-10ce7a6ab62a
+		summarizeBy: none
+		sourceColumn: DatadeTérminodaTarefa
+
+		variation Variation
+			isDefault
+			relationship: 78fe0586-ff6e-464b-ad8b-aa06ce6f7ddb
+			defaultHierarchy: LocalDateTable_6fd50520-37df-4c62-ba80-e2841b293feb.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ÍndicedaTarefa
+		dataType: int64
+		formatString: 0
+		lineageTag: aa192cf9-9fd3-46e9-813c-390f912b436d
+		summarizeBy: sum
+		sourceColumn: ÍndicedaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column TarefaÉResumo
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: eba0ba35-6d7b-42dc-8ff2-2fdb443bd683
+		summarizeBy: none
+		sourceColumn: TarefaÉResumo
+
+		annotation SummarizationSetBy = Automatic
+
+	column TarefaÉResumodoProjeto
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 163c1240-8636-4e7e-83e0-b8865be37522
+		summarizeBy: none
+		sourceColumn: TarefaÉResumodoProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column TarefaÉMarco
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ff21bd48-54a6-41cc-b238-51104bb41f74
+		summarizeBy: none
+		sourceColumn: TarefaÉMarco
+
+		annotation SummarizationSetBy = Automatic
+
+	column TarefaÉExterna
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e0393a5e-22f4-4053-a4ba-9dd37429c6c8
+		summarizeBy: none
+		sourceColumn: TarefaÉExterna
+
+		annotation SummarizationSetBy = Automatic
+
+	column TarefaÉCrítica
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d65c7873-474f-4493-a6ec-b2d80b027128
+		summarizeBy: none
+		sourceColumn: TarefaÉCrítica
+
+		annotation SummarizationSetBy = Automatic
+
+	column TarefaEstáAtiva
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 66a73100-7748-4d24-a14c-51ba9fa17a1c
+		summarizeBy: none
+		sourceColumn: TarefaEstáAtiva
+
+		annotation SummarizationSetBy = Automatic
+
+	column NíveldaEstruturadeTópicosdaTarefa
+		dataType: int64
+		formatString: 0
+		lineageTag: e18fbf7f-4e30-4135-83ed-5fdb64e98d92
+		summarizeBy: sum
+		sourceColumn: NíveldaEstruturadeTópicosdaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column NúmerodaEstruturadeTópicosdaTarefa
+		dataType: string
+		lineageTag: 6f7b63d1-8793-4c1b-9d71-9877bfbd994c
+		summarizeBy: none
+		sourceColumn: NúmerodaEstruturadeTópicosdaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column WBSdaTarefa
+		dataType: string
+		lineageTag: 5a0b827f-87db-4d13-ae15-0fabed77a317
+		summarizeBy: none
+		sourceColumn: WBSdaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column Peso
+		dataType: double
+		lineageTag: d44d8af8-8724-4362-89d7-a0b2e5e7d6a1
+		summarizeBy: sum
+		sourceColumn: Peso
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PorcFisicaPlanejada
+		dataType: double
+		lineageTag: 68600ad7-9541-4f63-9871-6e9afc0107fa
+		summarizeBy: sum
+		sourceColumn: PorcFisicaPlanejada
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PorcFisicaRealizada
+		dataType: double
+		lineageTag: f18b535f-4fa8-4abd-904e-037cd6dde327
+		summarizeBy: sum
+		sourceColumn: PorcFisicaRealizada
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VariaçãodeDuraçãodaTarefa
+		dataType: double
+		lineageTag: 601f76a6-bccc-4ca3-842a-f63bada98aae
+		summarizeBy: sum
+		sourceColumn: VariaçãodeDuraçãodaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VariaçãodeTérminodaTarefa
+		dataType: double
+		lineageTag: 9f073914-73d6-4727-8b6a-8fbf7e97e23c
+		summarizeBy: sum
+		sourceColumn: VariaçãodeTérminodaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'PWA_ELEGIBILIDADE.IddeProjeto'
+		dataType: string
+		lineageTag: faf2325b-aa59-4a88-b458-8c6384d274cc
+		summarizeBy: none
+		sourceColumn: PWA_ELEGIBILIDADE.IddeProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatadeInícioRealdaTarefa
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 603e9c31-9582-4196-afd2-69466b7c36d1
+		summarizeBy: none
+		sourceColumn: DatadeInícioRealdaTarefa
+
+		variation Variation
+			isDefault
+			relationship: c7911409-edd0-4ac8-8f83-3cc0f97b3a8d
+			defaultHierarchy: LocalDateTable_54c96408-306a-469c-8d20-75e93e0c1186.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatadeTérminoRealdaTarefa
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 98dd86a1-56e6-422d-b235-a07967610e46
+		summarizeBy: none
+		sourceColumn: DatadeTérminoRealdaTarefa
+
+		variation Variation
+			isDefault
+			relationship: 7de8ca67-ad85-4b5b-8f92-be2601c11d03
+			defaultHierarchy: LocalDateTable_3f2a2894-58f2-48f0-83de-ddc6aae938af.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column DuraçãoRealdaTarefa
+		dataType: double
+		lineageTag: f0dc9e89-f260-4bd3-8ec8-61996ba1b560
+		summarizeBy: sum
+		sourceColumn: DuraçãoRealdaTarefa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Tipo_Proj
+		dataType: string
+		lineageTag: 89f22050-469c-40cf-8f2f-d1c4fcbc98ee
+		summarizeBy: none
+		sourceColumn: Tipo_Proj
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomedoProjeto_Tratado
+		dataType: string
+		lineageTag: 6eff3ff5-166d-4766-878a-e7563023193b
+		summarizeBy: none
+		sourceColumn: NomedoProjeto_Tratado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Contrato'
+		dataType: double
+		lineageTag: 9049dc36-61f3-455f-8d5d-bd51d263e419
+		summarizeBy: sum
+		sourceColumn: Valor Contrato
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Valor Aditivos'
+		dataType: double
+		lineageTag: 260882f6-ba6e-49b4-ad61-3c66e94a5fde
+		summarizeBy: sum
+		sourceColumn: Valor Aditivos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Observação
+		dataType: string
+		lineageTag: ec653ec1-3a26-4b51-8193-f008159b6c81
+		summarizeBy: none
+		sourceColumn: Observação
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatadeModificaçãodaTarefa
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9d8598ff-0c81-4002-ad7f-3d6724e09ea7
+		summarizeBy: none
+		sourceColumn: DatadeModificaçãodaTarefa
+
+		variation Variation
+			isDefault
+			relationship: df4fb3ad-92ca-4a09-ac6c-39329ec0bd23
+			defaultHierarchy: LocalDateTable_7018b2c8-06ae-449d-ae49-b053282ef735.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Analista
+		dataType: string
+		lineageTag: 6b9b0b53-ddf8-4abb-956f-d0f1e377501f
+		summarizeBy: none
+		sourceColumn: Analista
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlanodeAção
+		dataType: string
+		lineageTag: 4c86e4af-4db3-4a47-b038-7a1c9a530d9e
+		summarizeBy: none
+		sourceColumn: PlanodeAção
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrazodeAtendimento
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7928fc6d-1f14-477c-9a16-3de7ae3cb3d7
+		summarizeBy: none
+		sourceColumn: PrazodeAtendimento
+
+		variation Variation
+			isDefault
+			relationship: e2bb2486-71e0-4b12-8507-5309fd32e9fa
+			defaultHierarchy: LocalDateTable_d4bcdfa9-9b13-4ad0-81c8-df28a8c53500.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column PontodeAtenção
+		dataType: string
+		lineageTag: 686360c8-820a-4a2f-9710-fe7ef80df3c8
+		summarizeBy: none
+		sourceColumn: PontodeAtenção
+
+		annotation SummarizationSetBy = Automatic
+
+	column CoordenaçãoGeral
+		dataType: string
+		lineageTag: 5a2c9ec8-e93e-4b73-ba92-faac9d6093d8
+		summarizeBy: none
+		sourceColumn: CoordenaçãoGeral
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrdemdeServiço
+		dataType: string
+		lineageTag: 7ade48b6-a97b-40d1-b2a2-9c8bacd7dcf7
+		summarizeBy: none
+		sourceColumn: OrdemdeServiço
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PWA_ELEGIBILIDADE_TAREFAS_BASE = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+		source =
+				let
+				    Fonte = DB_PWA,
+				    Tarefas_table = Fonte{[Name="Tarefas",Signature="table"]}[Data],
+				    #"Colunas Removidas" = Table.RemoveColumns(Tarefas_table,{"Atribuições", "LinhasdeBasedeAtribuições", "DadosDivididosemFasesdeLinhadeBasedeAtribuiçãos", "LinhasdeBase", "ConjuntodeDadosDivididoemFasesdeLinhasdeBase", "Problemas", "Projeto", "Riscos", "InformaçõesDivididasemFases"}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Colunas Removidas",{"IddeProjeto", "NomedoProjeto", "IddeTarefa", "IddeTarefaPai", "NomedeTarefaPai", "CustoRealdaTarefa", "DuraçãoRealdaTarefa", "DatadeTérminoRealdaTarefa", "CustoFixoRealdaTarefa", "CustoRealdeHorasExtrasdaTarefa", "TrabalhoRealdeHorasExtrasdaTarefa", "CustoRegularRealdaTarefa", "TrabalhoRegularRealdaTarefa", "DatadeInícioRealdaTarefa", "TrabalhoRealdaTarefa", "CRdaTarefa", "VAdaTarefa", "BCWSdaTarefa", "CustodeOrçamentodaTarefa", "TrabalhodeOrçamentodaTarefa", "IDExclusivadoClientedaTarefa", "CustodaTarefa", "VariaçãodeCustodaTarefa", "CPIdaTarefa", "DatadeCriaçãodaTarefa", "ContadordeRevisãoCriadoPelaTarefa", "CVdaTarefa", "CVPdaTarefa", "DataLimitedaTarefa", "DatadeTérminodaEntregadaTarefa", "DatadeIníciodaEntregadaTarefa", "DuraçãodaTarefa", "DuraçãodaTarefaÉEstimada", "CadeiadeDuraçãodaTarefa", "VariaçãodeDuraçãodaTarefa", "EACdaTarefa", "TérminoAntecipadodaTarefa", "InícioAntecipadodaTarefa", "DatadeTérminodaTarefa", "CadeiadaDatadeTérminodaTarefa", "VariaçãodeTérminodaTarefa", "CustoFixodaTarefa", "IddeAtribuiçãodeCustoFixodeTarefa", "MargemdeAtrasoPermitidadaTarefa", "EndereçodoHiperLinkdaTarefa", "NomeAmigáveldoHiperLinkdaTarefa", "SubendereçodoHiperLinkdaTarefa", "TarefaIgnoraCalendáriodoRecurso", "ÍndicedaTarefa", "TarefaEstáAtiva", "TarefaÉCrítica", "TarefaÉControladaPeloEmpenho", "TarefaÉExterna", "TarefaAgendadaManualmente", "TarefaEstáMarcada", "TarefaÉMarco", "TarefaEstáSuperalocada", "TarefaÉResumodoProjeto", "TarefaÉRecorrente", "TarefaÉResumo", "TérminoAtrasadodaTarefa", "InícioAtrasadodaTarefa", "AtrasodoNivelamentodaTarefa", "DatadeModificaçãodaTarefa", "ContadordeRevisãoModificadodaTarefa", "NomedaTarefa", "NíveldaEstruturadeTópicosdaTarefa", "NúmerodaEstruturadeTópicosdaTarefa", "CustodeHorasExtrasdaTarefa", "TrabalhodeHorasExtrasdaTarefa", "PorcentagemdaTarefaConcluída", "TrabalhoPercentualdaTarefaConcluído", "PorcentagemFísicadaTarefaConcluída", "PrioridadedaTarefa", "CustoRegulardaTarefa", "TrabalhoRegulardaTarefa", "CustoRestantedaTarefa", "DuraçãoRestantedaTarefa", "CustoRestantedeHorasExtrasdaTarefa", "TrabalhoRestantedeHorasExtrasdaTarefa", "CustoRegularRestantedaTarefa", "TrabalhoRegularRestantedaTarefa", "TrabalhoRestantedaTarefa", "TrabalhodoPlanodeRecursodaTarefa", "SPIdaTarefa", "DatadeIníciodaTarefa", "CadeiadeDatadeIníciodaTarefa", "VariaçãoInicialdaTarefa", "TaskStatusManagerUID", "VCdaTarefa", "SVPdaTarefa", "TCPIdaTarefa", "MargemdeAtrasoTotaldaTarefa", "VACdaTarefa", "WBSdaTarefa", "TrabalhodaTarefa", "VariaçãodeTrabalhodaTarefa", "Integridade", "StatusdoSinalizador", "Peso", "PorcFisicaPlanejada", "PorcFisicaRealizada", "IndicadorSituacao", "IndicadorTendencia"}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Colunas Reordenadas", {"IddeProjeto"}, #"Projetos_Desconsiderar", {"IddeProjeto"}, "Projetos_Desconsiderar", JoinKind.LeftOuter),
+				    #"Projetos_Desconsiderar Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "Projetos_Desconsiderar", {"IddeProjeto"}, {"Projetos_Desconsiderar.IddeProjeto"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Projetos_Desconsiderar Expandido", each ([Projetos_Desconsiderar.IddeProjeto] = null)),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Linhas Filtradas",{"Projetos_Desconsiderar.IddeProjeto"}),
+				    #"Colunas Reordenadas1" = Table.ReorderColumns(#"Colunas Removidas1",{"IddeProjeto", "NomedoProjeto", "IddeTarefa","NomedaTarefa","IddeTarefaPai", "NomedeTarefaPai", "CustoRealdaTarefa", "DuraçãoRealdaTarefa", "DatadeTérminoRealdaTarefa", "CustoFixoRealdaTarefa", "CustoRealdeHorasExtrasdaTarefa", "TrabalhoRealdeHorasExtrasdaTarefa", "CustoRegularRealdaTarefa", "TrabalhoRegularRealdaTarefa", "DatadeInícioRealdaTarefa", "TrabalhoRealdaTarefa", "CRdaTarefa", "VAdaTarefa", "BCWSdaTarefa", "CustodeOrçamentodaTarefa", "TrabalhodeOrçamentodaTarefa", "IDExclusivadoClientedaTarefa", "CustodaTarefa", "VariaçãodeCustodaTarefa", "CPIdaTarefa", "DatadeCriaçãodaTarefa", "ContadordeRevisãoCriadoPelaTarefa", "CVdaTarefa", "CVPdaTarefa", "DataLimitedaTarefa", "DatadeTérminodaEntregadaTarefa", "DatadeIníciodaEntregadaTarefa", "DuraçãodaTarefa", "DuraçãodaTarefaÉEstimada", "CadeiadeDuraçãodaTarefa", "VariaçãodeDuraçãodaTarefa", "EACdaTarefa", "TérminoAntecipadodaTarefa", "InícioAntecipadodaTarefa", "DatadeTérminodaTarefa", "CadeiadaDatadeTérminodaTarefa", "VariaçãodeTérminodaTarefa", "CustoFixodaTarefa", "IddeAtribuiçãodeCustoFixodeTarefa", "MargemdeAtrasoPermitidadaTarefa", "EndereçodoHiperLinkdaTarefa", "NomeAmigáveldoHiperLinkdaTarefa", "SubendereçodoHiperLinkdaTarefa", "TarefaIgnoraCalendáriodoRecurso", "ÍndicedaTarefa", "TarefaEstáAtiva", "TarefaÉCrítica", "TarefaÉControladaPeloEmpenho", "TarefaÉExterna", "TarefaAgendadaManualmente", "TarefaEstáMarcada", "TarefaÉMarco", "TarefaEstáSuperalocada", "TarefaÉResumodoProjeto", "TarefaÉRecorrente", "TarefaÉResumo", "TérminoAtrasadodaTarefa", "InícioAtrasadodaTarefa", "AtrasodoNivelamentodaTarefa", "DatadeModificaçãodaTarefa", "ContadordeRevisãoModificadodaTarefa", "NíveldaEstruturadeTópicosdaTarefa", "NúmerodaEstruturadeTópicosdaTarefa", "CustodeHorasExtrasdaTarefa", "TrabalhodeHorasExtrasdaTarefa", "PorcentagemdaTarefaConcluída", "TrabalhoPercentualdaTarefaConcluído", "PorcentagemFísicadaTarefaConcluída", "PrioridadedaTarefa", "CustoRegulardaTarefa", "TrabalhoRegulardaTarefa", "CustoRestantedaTarefa", "DuraçãoRestantedaTarefa", "CustoRestantedeHorasExtrasdaTarefa", "TrabalhoRestantedeHorasExtrasdaTarefa", "CustoRegularRestantedaTarefa", "TrabalhoRegularRestantedaTarefa", "TrabalhoRestantedaTarefa", "TrabalhodoPlanodeRecursodaTarefa", "SPIdaTarefa", "DatadeIníciodaTarefa", "CadeiadeDatadeIníciodaTarefa", "VariaçãoInicialdaTarefa", "TaskStatusManagerUID", "VCdaTarefa", "SVPdaTarefa", "TCPIdaTarefa", "MargemdeAtrasoTotaldaTarefa", "VACdaTarefa", "WBSdaTarefa", "TrabalhodaTarefa", "VariaçãodeTrabalhodaTarefa", "Integridade", "StatusdoSinalizador", "Peso", "PorcFisicaPlanejada", "PorcFisicaRealizada", "IndicadorSituacao", "IndicadorTendencia"}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Colunas Reordenadas1",{"IddeProjeto", "NomedoProjeto", "IddeTarefa", "NomedaTarefa", "IddeTarefaPai", "NomedeTarefaPai", "DuraçãodaTarefa", "DatadeTérminodaTarefa", "ÍndicedaTarefa", "TarefaÉResumo", "TarefaÉResumodoProjeto", "TarefaÉMarco", "TarefaÉExterna", "TarefaÉCrítica", "TarefaEstáAtiva", "NíveldaEstruturadeTópicosdaTarefa", "DatadeInícioRealdaTarefa",  "DatadeTérminoRealdaTarefa", "DuraçãoRealdaTarefa","NúmerodaEstruturadeTópicosdaTarefa", "DatadeIníciodaTarefa", "WBSdaTarefa", "Peso", "PorcFisicaPlanejada", "PorcFisicaRealizada", "VariaçãodeDuraçãodaTarefa", "VariaçãodeTérminodaTarefa","Observação","DatadeModificaçãodaTarefa","Analista","PlanodeAção","PrazodeAtendimento","PontodeAtenção","CoordenaçãoGeral","OrdemdeServiço"}),
+				    #"Consultas Mescladas1" = Table.NestedJoin(#"Outras Colunas Removidas", {"IddeTarefa"}, #"PWA_LB_TAREFA", {"IddeTarefa"}, "PWA_LB_TAREFA", JoinKind.LeftOuter),
+				    #"PWA_LB_TAREFA Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas1", "PWA_LB_TAREFA", {"NúmerodeLinhadeBase", "DuraçãodeLinhadeBasedeTarefa", "DatadeTérminodeLinhadeBasedeTarefa", "DatadeIníciodeLinhadeBasedeTarefa", "Valor Contrato", "Valor Aditivos"}, {"NúmerodeLinhadeBase", "DuraçãodeLinhadeBasedeTarefa", "DatadeTérminodeLinhadeBasedeTarefa", "DatadeIníciodeLinhadeBasedeTarefa", "Valor Contrato", "Valor Aditivos"}),
+				    #"Colunas Reordenadas2" = Table.ReorderColumns(#"PWA_LB_TAREFA Expandido",{"IddeProjeto", "NomedoProjeto", "IddeTarefa", "NomedaTarefa", "IddeTarefaPai", "NomedeTarefaPai", "NúmerodeLinhadeBase", "DuraçãodeLinhadeBasedeTarefa", "DatadeTérminodeLinhadeBasedeTarefa", "DatadeIníciodeLinhadeBasedeTarefa", "DuraçãodaTarefa", "DatadeIníciodaTarefa", "DatadeTérminodaTarefa", "ÍndicedaTarefa", "TarefaÉResumo", "TarefaÉResumodoProjeto", "TarefaÉMarco", "TarefaÉExterna", "TarefaÉCrítica", "TarefaEstáAtiva", "NíveldaEstruturadeTópicosdaTarefa", "NúmerodaEstruturadeTópicosdaTarefa", "WBSdaTarefa", "Peso", "PorcFisicaPlanejada", "PorcFisicaRealizada", "VariaçãodeDuraçãodaTarefa", "VariaçãodeTérminodaTarefa"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Reordenadas2",{{"DatadeTérminodeLinhadeBasedeTarefa", type date}, {"DatadeIníciodeLinhadeBasedeTarefa", type date}}),
+				    #"Colunas Reordenadas3" = Table.ReorderColumns(#"Tipo Alterado",{"IddeProjeto", "NomedoProjeto", "IddeTarefa", "NomedaTarefa", "IddeTarefaPai", "NomedeTarefaPai", "NúmerodeLinhadeBase", "DuraçãodeLinhadeBasedeTarefa", "DatadeIníciodeLinhadeBasedeTarefa", "DatadeTérminodeLinhadeBasedeTarefa", "DuraçãodaTarefa", "DatadeIníciodaTarefa", "DatadeTérminodaTarefa", "ÍndicedaTarefa", "TarefaÉResumo", "TarefaÉResumodoProjeto", "TarefaÉMarco", "TarefaÉExterna", "TarefaÉCrítica", "TarefaEstáAtiva", "NíveldaEstruturadeTópicosdaTarefa", "NúmerodaEstruturadeTópicosdaTarefa", "WBSdaTarefa", "Peso", "PorcFisicaPlanejada", "PorcFisicaRealizada", "VariaçãodeDuraçãodaTarefa", "VariaçãodeTérminodaTarefa"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Reordenadas3",{{"DatadeIníciodaTarefa", type date}, {"DatadeTérminodaTarefa", type date}}),
+				    #"Consultas Mescladas2" = Table.NestedJoin(#"Tipo Alterado1", {"IddeProjeto"}, PWA_ELEGIBILIDADE, {"IddeProjeto"}, "PWA_ELEGIBILIDADE", JoinKind.LeftOuter),
+				    #"PWA_ELEGIBILIDADE Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas2", "PWA_ELEGIBILIDADE", {"IddeProjeto"}, {"PWA_ELEGIBILIDADE.IddeProjeto"}),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"PWA_ELEGIBILIDADE Expandido", each ([PWA_ELEGIBILIDADE.IddeProjeto] <> null)),
+				    #"Coluna Duplicada" = Table.DuplicateColumn(#"Linhas Filtradas1", "NomedoProjeto", "NomedoProjeto - Copiar"),
+				    #"Dividir Coluna por Delimitador" = Table.SplitColumn(#"Coluna Duplicada", "NomedoProjeto - Copiar", Splitter.SplitTextByEachDelimiter({" - "}, QuoteStyle.Csv, false), {"NomedoProjeto - Copiar.1", "NomedoProjeto - Copiar.2"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Dividir Coluna por Delimitador",{{"NomedoProjeto - Copiar.2", "NomedoProjeto_Tratado"}, {"NomedoProjeto - Copiar.1", "Tipo_Proj"}}),
+				    #"Linhas Filtradas2" = Table.SelectRows(#"Colunas Renomeadas", each ([Tipo_Proj] = "Elegibilidade")),
+				    #"Linhas Classificadas" = Table.Sort(#"Linhas Filtradas2",{{"IddeProjeto", Order.Ascending}, {"ÍndicedaTarefa", Order.Ascending}}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Linhas Classificadas",{{"DatadeModificaçãodaTarefa", type date}})
+				in
+				    #"Tipo Alterado2"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

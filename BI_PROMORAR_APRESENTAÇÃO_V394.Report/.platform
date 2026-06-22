@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "BI_PROMORAR_APRESENTAÇÃO_V394"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "98ee6cef-509b-49ac-bf7e-40c448e9b721"
+  }
+}

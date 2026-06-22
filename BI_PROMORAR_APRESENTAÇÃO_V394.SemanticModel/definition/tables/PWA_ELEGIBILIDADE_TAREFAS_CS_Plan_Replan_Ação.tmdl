@@ -1,0 +1,95 @@
+table PWA_ELEGIBILIDADE_TAREFAS_CS_Plan_Replan_Ação
+	lineageTag: 98f8aa8b-2cb0-4915-8e0c-2eecfd0740bc
+
+	measure Curva_S_LB =
+			
+			CALCULATE(SUM('PWA_ELEGIBILIDADE_TAREFAS_CS_Plan_Replan_Ação'[Valor_Curva_S_Plan_Replan]),'PWA_ELEGIBILIDADE_TAREFAS_CS_Plan_Replan_Ação'[Atributo] = "Tabela_Correcao_LB_Completa")
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b59a0029-9f21-4680-93a7-66f76f2311d4
+
+	measure Curva_S_Replan =
+			
+			CALCULATE(SUM('PWA_ELEGIBILIDADE_TAREFAS_CS_Plan_Replan_Ação'[Valor_Curva_S_Plan_Replan]),'PWA_ELEGIBILIDADE_TAREFAS_CS_Plan_Replan_Ação'[Atributo] = "Tabela_Correcao_Replan_Completa")
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 503dfb48-c9c4-4663-b880-376856a65f5d
+
+	column IddeProjeto
+		dataType: string
+		lineageTag: d5d7ed2c-fbcb-4e0e-830f-5d0d96256d08
+		summarizeBy: none
+		sourceColumn: IddeProjeto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3bd35edb-ec4d-48d3-9c41-04ce9e7b9f52
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Valor_Curva_S_Plan_Replan
+		dataType: double
+		lineageTag: df7df8ee-6343-4373-b5cd-0d15b5f302dc
+		summarizeBy: sum
+		sourceColumn: Valor_Curva_S_Plan_Replan
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Atributo
+		dataType: string
+		lineageTag: 1ba3fd49-3a7f-4fc7-80bd-3d791886e3ef
+		summarizeBy: none
+		sourceColumn: Atributo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contagem
+		dataType: double
+		lineageTag: e18461e6-0356-489d-823d-db075066c99a
+		summarizeBy: sum
+		sourceColumn: Contagem
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition PWA_ELEGIBILIDADE_TAREFAS_CS_Plan_Replan_Ação = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+		source =
+				let
+				    Fonte = PWA_ELEGIBILIDADE_TAREFAS_CS_Plan_Replan_BASE,
+				    Pre_Calculo_por_Acao = Fonte{0}[Pre_Calculo_por_Acao],
+				    #"Linhas Agrupadas1" = Table.Group(Pre_Calculo_por_Acao, {"IddeProjeto", "IddeTarefaPai", "Atributo", "Data"}, {{"Soma_N1", each List.Sum([Correcao]), type nullable number}, {"Linhas", each _, type table [IddeProjeto=text, Data Minima LB Proj=nullable date, Data Maxima LB Proj=nullable date, Data Minima Replan Proj=nullable date, Data Maxima Replan Proj=nullable date, NomedoProjeto=nullable text, IddeTarefa=nullable text, NomedaTarefa=nullable text, IddeTarefaPai=nullable text, NomedeTarefaPai=nullable text, NúmerodeLinhadeBase=nullable number, ÍndicedaTarefa=nullable number, TarefaÉResumo=nullable logical, TarefaÉResumodoProjeto=nullable logical, TarefaÉMarco=nullable logical, TarefaÉExterna=nullable logical, TarefaÉCrítica=nullable logical, TarefaEstáAtiva=nullable logical, NíveldaEstruturadeTópicosdaTarefa=nullable number, NúmerodaEstruturadeTópicosdaTarefa=nullable text, WBSdaTarefa=nullable text, Observação=nullable text, DatadeModificaçãodaTarefa=nullable date, Peso=nullable number, VariaçãodeDuraçãodaTarefa=nullable number, VariaçãodeTérminodaTarefa=nullable number, Valor Contrato=nullable number, Valor Aditivos=nullable number, PWA_ELEGIBILIDADE.IddeProjeto=nullable text, Tipo_Proj=nullable text, NomedoProjeto_Tratado=nullable text, Índice=nullable number, ÚltimaDataDePublicaçãoDoProjeto=nullable date, PWA_ELEGIBILIDADE.IdentificadorDoProjeto=nullable text, Contrato Obra=nullable text, DuraçãodeLinhadeBasedeTarefa=nullable number, DatadeIníciodeLinhadeBasedeTarefa=nullable date, DatadeTérminodeLinhadeBasedeTarefa=nullable date, DuraçãodaTarefa=nullable number, DatadeIníciodaTarefa=nullable date, DatadeTérminodaTarefa=nullable date, DuraçãoRealdaTarefa=nullable number, DatadeInícioRealdaTarefa=nullable date, DatadeTérminoRealdaTarefa=nullable date, PorcFisicaPlanejada=nullable number, PorcFisicaRealizada=nullable number, Atributo=text, Data=nullable date, Correcao=nullable number]}}),
+				    #"Linhas Agrupadas2" = Table.Group(#"Linhas Agrupadas1", {"IddeProjeto", "IddeTarefaPai", "Atributo"}, {{"Denominador", each List.Max([Soma_N1]), type nullable number}, {"Linhas", each _, type table [IddeProjeto=text, IddeTarefaPai=nullable text, Atributo=text, Data=nullable date, Soma_N1=nullable number, Linhas=table]}}),
+				    #"Linhas Agrupadas3" = Table.Group(#"Linhas Agrupadas2", {"IddeTarefaPai", "IddeProjeto"}, {{"Contagem", each Table.RowCount(Table.Distinct(_)), Int64.Type}, {"Linhas", each _, type table [IddeTarefaPai=nullable text, Atributo=text, Data=nullable date, Soma_N1=nullable number, IddeProjeto=nullable text, Data Minima LB Proj=nullable date, Data Maxima LB Proj=nullable date, Data Minima Replan Proj=nullable date, Data Maxima Replan Proj=nullable date, NomedoProjeto=nullable text, IddeTarefa=nullable text, NomedaTarefa=nullable text, NomedeTarefaPai=nullable text, NúmerodeLinhadeBase=nullable number, ÍndicedaTarefa=nullable number, TarefaÉResumo=nullable logical, TarefaÉResumodoProjeto=nullable logical, TarefaÉMarco=nullable logical, TarefaÉExterna=nullable logical, TarefaÉCrítica=nullable logical, TarefaEstáAtiva=nullable logical, NíveldaEstruturadeTópicosdaTarefa=nullable number, NúmerodaEstruturadeTópicosdaTarefa=nullable text, WBSdaTarefa=nullable text, Observação=nullable text, DatadeModificaçãodaTarefa=nullable date, Peso=nullable number, VariaçãodeDuraçãodaTarefa=nullable number, VariaçãodeTérminodaTarefa=nullable number, Valor Contrato=nullable number, Valor Aditivos=nullable number, PWA_ELEGIBILIDADE.IddeProjeto=nullable text, Tipo_Proj=nullable text, NomedoProjeto_Tratado=nullable text, Índice=nullable number, ÚltimaDataDePublicaçãoDoProjeto=nullable date, PWA_ELEGIBILIDADE.IdentificadorDoProjeto=nullable text, Contrato Obra=nullable text, DuraçãodeLinhadeBasedeTarefa=nullable number, DatadeIníciodeLinhadeBasedeTarefa=nullable date, DatadeTérminodeLinhadeBasedeTarefa=nullable date, DuraçãodaTarefa=nullable number, DatadeIníciodaTarefa=nullable date, DatadeTérminodaTarefa=nullable date, DuraçãoRealdaTarefa=nullable number, DatadeInícioRealdaTarefa=nullable date, DatadeTérminoRealdaTarefa=nullable date, PorcFisicaPlanejada=nullable number, PorcFisicaRealizada=nullable number]}}),
+				    #"Linhas Agrupadas4" = Table.Group(#"Linhas Agrupadas3", {"IddeProjeto"}, {{"Contagem", each Table.RowCount(_), Int64.Type}, {"Linhas", each _, type table [IddeTarefaPai=nullable text, IddeProjeto=nullable text, Contagem=number, Linhas=table]}}),
+				    #"Linhas Expandido1" = Table.ExpandTableColumn(#"Linhas Agrupadas4", "Linhas", {"IddeTarefaPai", "Linhas"}, {"IddeTarefaPai", "Linhas.1"}),
+				    #"Linhas.1 Expandido" = Table.ExpandTableColumn(#"Linhas Expandido1", "Linhas.1", {"Atributo", "Denominador", "Linhas"}, {"Atributo", "Denominador", "Linhas"}),
+				    #"Linhas Expandido2" = Table.ExpandTableColumn(#"Linhas.1 Expandido", "Linhas", {"Data", "Soma_N1"}, {"Data", "Soma_N1"}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Linhas Expandido2",{"IddeProjeto", "IddeTarefaPai", "Contagem", "Atributo", "Denominador", "Data", "Soma_N1"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Reordenadas",{{"Atributo", type text}, {"Denominador", type number}, {"Data", type date}, {"Soma_N1", type number}}),
+				    #"Personalização Adicionada12" = Table.AddColumn(#"Tipo Alterado1", "Curva_S_N1", each [Soma_N1]/[Denominador]),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Personalização Adicionada12",{{"Curva_S_N1", type number}}),
+				    #"Linhas Agrupadas5" = Table.Group(#"Tipo Alterado2", {"IddeProjeto", "Data", "Atributo"}, {{"Numerador_Curva_S", each List.Sum([Curva_S_N1]), type nullable number}, {"Linhas", each _, type table [IddeProjeto=text, IddeTarefaPai=nullable text, Contagem=number, Atributo=nullable text, Denominador=nullable number, Data=nullable date, Soma_N1=nullable number, Curva_S_N1=nullable number]}}),
+				    #"Linhas Expandido3" = Table.ExpandTableColumn(#"Linhas Agrupadas5", "Linhas", {"Contagem"}, {"Contagem"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Linhas Expandido3"),
+				    #"Personalização Adicionada13" = Table.AddColumn(#"Duplicatas Removidas", "Valor_Curva_S_Plan_Replan", each [Numerador_Curva_S]/[Contagem]),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Personalização Adicionada13",{{"Valor_Curva_S_Plan_Replan", type number}}),
+				    #"Colunas Reordenadas1" = Table.ReorderColumns(#"Tipo Alterado3",{"IddeProjeto", "Atributo", "Data", "Numerador_Curva_S", "Contagem", "Valor_Curva_S_Plan_Replan"}),
+				    #"Colunas Removidas2" = Table.RemoveColumns(#"Colunas Reordenadas1",{"Numerador_Curva_S"}),
+				    #"Colunas Reordenadas2" = Table.ReorderColumns(#"Colunas Removidas2",{"IddeProjeto", "Data", "Valor_Curva_S_Plan_Replan", "Atributo"})
+				in
+				    #"Colunas Reordenadas2"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

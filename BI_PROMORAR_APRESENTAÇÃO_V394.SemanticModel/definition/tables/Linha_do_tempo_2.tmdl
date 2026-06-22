@@ -1,0 +1,181 @@
+table Linha_do_tempo_2
+	lineageTag: dd9589a5-dbbe-4419-9222-faa95c57e5da
+
+	column Ação
+		dataType: string
+		lineageTag: 204c2488-a10e-43c5-bf64-441f51dda822
+		summarizeBy: none
+		sourceColumn: Ação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Etapa
+		dataType: string
+		lineageTag: 8b2a5e57-bc6a-4eb6-8de8-2668acd02744
+		summarizeBy: none
+		sourceColumn: Etapa
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataMinFiltro
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6a452de3-db17-4cf4-b8fa-742e3a62cd91
+		summarizeBy: none
+		sourceColumn: DataMinFiltro
+
+		variation Variation
+			isDefault
+			relationship: 95f62ad5-28df-4905-af68-e20541f79f41
+			defaultHierarchy: LocalDateTable_b102140a-c701-4089-8b8b-6f8b369a1d61.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DataInicio
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 49101dbe-bc90-4881-ae58-8a2799f252ec
+		summarizeBy: none
+		sourceColumn: DataInicio
+
+		variation Variation
+			isDefault
+			relationship: d15c025c-51f0-41f5-ba41-56220513467f
+			defaultHierarchy: LocalDateTable_2294244a-c114-4bb9-9ea0-1edacafe6a36.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DataTermino
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ada2f21c-9d7d-4ae6-8551-0c19b31414d0
+		summarizeBy: none
+		sourceColumn: DataTermino
+
+		variation Variation
+			isDefault
+			relationship: 2c8bf89d-97fe-47de-868a-d341267e2fa4
+			defaultHierarchy: LocalDateTable_414b6a87-e058-444e-8c12-b76474f4fe7b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column valor_teste_
+		dataType: double
+		lineageTag: 341c5a07-39c9-4f63-9723-e739398fd88c
+		summarizeBy: sum
+		sourceColumn: valor_teste_
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valor_teste
+		dataType: double
+		lineageTag: 52319907-0e22-4ef1-98fd-40dfec110dfd
+		summarizeBy: sum
+		sourceColumn: valor_teste
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0423c655-0d3f-4250-b999-2ab3482c0b4f
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Semana do Mês'
+		dataType: double
+		lineageTag: d6f38d33-b066-48b9-bdab-7cb264c265f8
+		summarizeBy: sum
+		sourceColumn: Semana do Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Personalizar
+		dataType: string
+		lineageTag: a9e7f903-7333-42ad-a683-668b39da803f
+		summarizeBy: none
+		sourceColumn: Personalizar
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PWA_ELEGIBILIDADE.1.Componente'
+		dataType: string
+		lineageTag: 678f88d7-bf5a-4456-bae1-06387666b966
+		summarizeBy: none
+		sourceColumn: PWA_ELEGIBILIDADE.1.Componente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PWA_ELEGIBILIDADE.1.Subcomponente'
+		dataType: string
+		lineageTag: 93e0b037-8284-4333-b073-ba7e91249c20
+		summarizeBy: none
+		sourceColumn: PWA_ELEGIBILIDADE.1.Subcomponente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PWA_ELEGIBILIDADE.1.Produto'
+		dataType: string
+		lineageTag: fa7d8a59-0217-4fc7-82be-c404a0425a44
+		summarizeBy: none
+		sourceColumn: PWA_ELEGIBILIDADE.1.Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Linha_do_tempo_2 = m
+		mode: import
+		queryGroup: PWA_PROMORAR\MODELO_PWA\ELEGIBILIDADE
+		source =
+				let
+				    Fonte = PWA_ELEGIBILIDADE_TAREFAS_N1,
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"IddeProjeto", "NomedaTarefa", "DatadeIníciodaTarefa", "DatadeTérminodaTarefa", "DatadeTérminoRealdaTarefa", "NomedoProjeto_Tratado", "Tipo_Proj"}),
+				    #"Linhas Filtradas2" = Table.SelectRows(#"Outras Colunas Removidas", each ([Tipo_Proj] = "Elegibilidade")),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Linhas Filtradas2",{"IddeProjeto"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Colunas Removidas", each ([DatadeTérminoRealdaTarefa] = null)),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Linhas Filtradas",{"DatadeTérminoRealdaTarefa"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas1",{{"NomedoProjeto_Tratado", "Ação"}, {"NomedaTarefa", "Etapa"}, {"DatadeIníciodaTarefa", "DataInicio"}, {"DatadeTérminodaTarefa", "DataTermino"}}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Colunas Renomeadas", {"Ação"}, PWA_PROJETOS_ELEGIBILIDADE, {"Ação"}, "PWA_PROJETOS_ELEGIBILIDADE", JoinKind.LeftOuter),
+				    #"PWA_PROJETOS_ELEGIBILIDADE Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "PWA_PROJETOS_ELEGIBILIDADE", {"Índice"}, {"Índice"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"PWA_PROJETOS_ELEGIBILIDADE Expandido",{{"Índice", "valor_teste"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas1",{{"valor_teste", Int64.Type}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Tipo Alterado", "Valor eixo y", each Number.Mod([valor_teste], 2) + 1),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"Valor eixo y", Int64.Type}}),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Tipo Alterado1",{{"valor_teste", "valor_teste_"}, {"Valor eixo y", "valor_teste"}}),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Colunas Renomeadas2", "Data", each List.Dates([DataInicio], Duration.Days([DataTermino] - [DataInicio]) + 1, #duration(1, 0, 0, 0))),
+				    #"Data Expandido" = Table.ExpandListColumn(#"Personalização Adicionada1", "Data"),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Data Expandido",{{"Data", type date}}),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Tipo Alterado2", each Date.IsInNextNMonths([Data], 6)),
+				    #"Semana do Mês Inserida" = Table.AddColumn(#"Linhas Filtradas1", "Semana do Mês", each Date.WeekOfMonth([Data]), Int64.Type),
+				    #"Ano Inserido" = Table.AddColumn(#"Semana do Mês Inserida", "Ano", each Date.Year([Data]), Int64.Type),
+				    #"Mês Inserido" = Table.AddColumn(#"Ano Inserido", "Mês", each Date.Month([Data]), Int64.Type),
+				    #"Coluna Mesclada Inserida" = Table.AddColumn(#"Mês Inserido", "CONCAT", each Text.Combine({Text.From([Ano], "pt-BR"), Text.From([Mês], "pt-BR"), Text.From([Semana do Mês], "pt-BR")}, "-"), type text),
+				    #"Linhas Agrupadas" = Table.Group(#"Coluna Mesclada Inserida", {"Ação", "Etapa"}, {{"DataMinFiltro", each List.Min([Data]), type nullable date}, {"Linhas", each _, type table [Etapa=nullable text, DataInicio=nullable date, DataTermino=nullable date, Ação=nullable text, valor_teste_=nullable number, valor_teste=nullable number, Data=nullable date, Semana do Mês=number, Ano=number, Mês=number, CONCAT=text]}}),
+				    #"Linhas Expandido" = Table.ExpandTableColumn(#"Linhas Agrupadas", "Linhas", {"DataInicio", "DataTermino", "valor_teste_", "valor_teste", "Data", "Semana do Mês", "Ano", "Mês", "CONCAT"}, {"DataInicio", "DataTermino", "valor_teste_", "valor_teste", "Data", "Semana do Mês", "Ano", "Mês", "CONCAT"}),
+				    #"Personalização Adicionada2" = Table.AddColumn(#"Linhas Expandido", "Personalizar", each if [DataMinFiltro] = [Data] then [Ação] else null),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Personalização Adicionada2",{{"Personalizar", type text}}),
+				    #"Colunas Removidas2" = Table.RemoveColumns(#"Tipo Alterado3",{"Ano", "Mês", "CONCAT"}),
+				    #"Consultas Mescladas2" = Table.NestedJoin(#"Colunas Removidas2", {"Ação"}, PWA_ELEGIBILIDADE, {"TítulodoProjeto_Tratado"}, "PWA_ELEGIBILIDADE.1", JoinKind.LeftOuter),
+				    #"PWA_ELEGIBILIDADE.1 Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas2", "PWA_ELEGIBILIDADE.1", {"Componente", "Subcomponente", "Produto"}, {"PWA_ELEGIBILIDADE.1.Componente", "PWA_ELEGIBILIDADE.1.Subcomponente", "PWA_ELEGIBILIDADE.1.Produto"})
+				in
+				    #"PWA_ELEGIBILIDADE.1 Expandido"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

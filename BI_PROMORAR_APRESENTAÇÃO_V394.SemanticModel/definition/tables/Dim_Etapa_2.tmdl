@@ -1,0 +1,36 @@
+table Dim_Etapa_2
+	lineageTag: 3a8a26d2-5130-4409-b10c-364b304ed512
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 516cee3a-6ed6-427d-aba0-f8a73f825ea6
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Etapa_2
+		dataType: string
+		lineageTag: 10a56a1a-e7b2-49f8-b8cb-60fe05fb6d6d
+		summarizeBy: none
+		sourceColumn: Etapa_2
+		sortByColumn: ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Etapa_2 = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUQooys9KLclXitWJVjIC8l1zUtMzkzJzMlMSU1IVnDxdwDLGQBnHgqL8ssTDyw8vhqg2AYq55CeX5qbmleQXKwTnJ2fmJ+YmZQK5iZnFYCWmQCU+mcmZJRBtCqkKCv7BYBkzkFUVqcmlEImURAX/pKJEpdhYAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [ID = _t, Etapa_2 = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"ID", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

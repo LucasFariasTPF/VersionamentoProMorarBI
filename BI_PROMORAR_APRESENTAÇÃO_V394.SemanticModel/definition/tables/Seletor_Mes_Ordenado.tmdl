@@ -1,0 +1,140 @@
+table Seletor_Mes_Ordenado
+	lineageTag: b5e64a36-94a4-4090-9c2c-81ce9401939e
+
+	measure Filtro_Meses_Com_Eventos = ```
+			
+			VAR AcaoSelecionada = SELECTEDVALUE(base01[AÇÃO])
+			
+			// Se não há ação selecionada, mostrar todos os meses
+			VAR MostrarTodos = ISBLANK(AcaoSelecionada)
+			
+			// Verificar se o mês atual tem eventos da ação selecionada
+			VAR MesAtual = SELECTEDVALUE(Seletor_Mes_Ordenado[MesNumero])
+			VAR AnoAtual = SELECTEDVALUE(Seletor_Mes_Ordenado[Ano])
+			
+			VAR TemEventosCS = 
+			    COUNTROWS(
+			        FILTER(
+			            base01,
+			            base01[AÇÃO] = AcaoSelecionada &&
+			            NOT(ISBLANK(base01[previsãode conclusãoCS])) &&
+			            MONTH(base01[previsãode conclusãoCS]) = MesAtual &&
+			            YEAR(base01[previsãode conclusãoCS]) = AnoAtual
+			        )
+			    ) > 0
+			
+			VAR TemEventosPER = 
+			    COUNTROWS(
+			        FILTER(
+			            base01,
+			            base01[AÇÃO] = AcaoSelecionada &&
+			            NOT(ISBLANK(base01[previsãode envio BID(calendário PER)])) &&
+			            MONTH(base01[previsãode envio BID(calendário PER)]) = MesAtual &&
+			            YEAR(base01[previsãode envio BID(calendário PER)]) = AnoAtual
+			        )
+			    ) > 0
+			
+			VAR TemEventosPGAS = 
+			    COUNTROWS(
+			        FILTER(
+			            base01,
+			            base01[AÇÃO] = AcaoSelecionada &&
+			            NOT(ISBLANK(base01[previsãode envio BID(calendário PGAS)])) &&
+			            MONTH(base01[previsãode envio BID(calendário PGAS)]) = MesAtual &&
+			            YEAR(base01[previsãode envio BID(calendário PGAS)]) = AnoAtual
+			        )
+			    ) > 0
+			
+			// Mostrar o mês se não há filtro OU se tem eventos da ação
+			RETURN IF(MostrarTodos || TemEventosCS || TemEventosPER || TemEventosPGAS, 1, 0)
+			```
+		formatString: 0
+		lineageTag: 6ebcd54b-1e80-4a25-8318-43ae82131f14
+
+	column OrdemCronologica
+		formatString: 0
+		lineageTag: d7ae90df-58b4-4c06-bdc0-5948fb57b0b8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [OrdemCronologica]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesNumero
+		formatString: 0
+		lineageTag: a3acc1d8-5c58-4311-8b5c-1df0ffd5676d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [MesNumero]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesNome
+		lineageTag: a060ed96-17a9-486b-ba7d-cb3aa6c79189
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MesNome]
+		sortByColumn: OrdemCronologica
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		formatString: 0
+		lineageTag: f2203f77-2037-44dd-a046-de55a629c424
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Seletor_Mes_Ordenado = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "OrdemCronologica", INTEGER,
+				    "MesNumero", INTEGER,
+				    "MesNome", STRING,
+				    "Ano", INTEGER,
+				    {
+				        {202401, 1, "Janeiro 2024", 2024},
+				        {202402, 2, "Fevereiro 2024", 2024},
+				        {202403, 3, "Março 2024", 2024},
+				        {202404, 4, "Abril 2024", 2024},
+				        {202405, 5, "Maio 2024", 2024},
+				        {202406, 6, "Junho 2024", 2024},
+				        {202407, 7, "Julho 2024", 2024},
+				        {202408, 8, "Agosto 2024", 2024},
+				        {202409, 9, "Setembro 2024", 2024},
+				        {202410, 10, "Outubro 2024", 2024},
+				        {202411, 11, "Novembro 2024", 2024},
+				        {202412, 12, "Dezembro 2024", 2024},
+				        {202501, 1, "Janeiro 2025", 2025},
+				        {202502, 2, "Fevereiro 2025", 2025},
+				        {202503, 3, "Março 2025", 2025},
+				        {202504, 4, "Abril 2025", 2025},
+				        {202505, 5, "Maio 2025", 2025},
+				        {202506, 6, "Junho 2025", 2025},
+				        {202507, 7, "Julho 2025", 2025},
+				        {202508, 8, "Agosto 2025", 2025},
+				        {202509, 9, "Setembro 2025", 2025},
+				        {202510, 10, "Outubro 2025", 2025},
+				        {202511, 11, "Novembro 2025", 2025},
+				        {202512, 12, "Dezembro 2025", 2025},
+				        {202601, 1, "Janeiro 2026", 2026},
+				        {202602, 2, "Fevereiro 2026", 2026},
+				        {202603, 3, "Março 2026", 2026},
+				        {202604, 4, "Abril 2026", 2026},
+				        {202605, 5, "Maio 2026", 2026},
+				        {202606, 6, "Junho 2026", 2026},
+				        {202607, 7, "Julho 2026", 2026},
+				        {202608, 8, "Agosto 2026", 2026},
+				        {202609, 9, "Setembro 2026", 2026},
+				        {202610, 10, "Outubro 2026", 2026},
+				        {202611, 11, "Novembro 2026", 2026},
+				        {202612, 12, "Dezembro 2026", 2026}
+				    }
+				)
+
+	annotation PBI_Id = 09a2544ba6034730a40f47369e6b4fce
+
